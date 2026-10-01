@@ -1,0 +1,175 @@
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-F_Paste.gtp' ----   Thu Oct  1 14:52:22 2026
+
+D10   --> D100
+D11   --> D101
+D12   --> D102
+D13   --> D103
+D14   --> D104
+D15   --> D105
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-F_Mask.gts' ----   Thu Oct  1 14:52:22 2026
+
+D10   --> D106
+D11   --> D107
+D12   --> D108
+D13   --> D109
+D14   --> D110
+D15   --> D111
+D16   --> D112
+D17   --> D113
+D18   --> D114
+D19   --> D115
+D20   --> D116
+D21   --> D117
+D22   --> D118
+D23   --> D119
+D24   --> D120
+D25   --> D121
+D26   --> D122
+D27   --> D123
+D28   --> D124
+D29   --> D125
+D30   --> D126
+D31   --> D127
+D32   --> D128
+D33   --> D129
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-F_Cu.gtl' ----   Thu Oct  1 14:52:22 2026
+
+D10   --> D130
+D11   --> D131
+D12   --> D132
+D13   --> D133
+D14   --> D134
+D15   --> D135
+D16   --> D136
+D17   --> D137
+D18   --> D138
+D19   --> D139
+D20   --> D140
+D21   --> D141
+D22   --> D142
+D23   --> D143
+D24   --> D144
+D25   --> D145
+D26   --> D146
+D27   --> D147
+D28   --> D148
+D29   --> D149
+D30   --> D150
+D31   --> D151
+D32   --> D152
+D33   --> D153
+D34   --> D154
+D35   --> D155
+D36   --> D156
+D37   --> D157
+D38   --> D158
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-B_Cu.gbl' ----   Thu Oct  1 14:52:22 2026
+
+D10   --> D159
+D11   --> D160
+D12   --> D161
+D13   --> D162
+D14   --> D163
+D15   --> D164
+D16   --> D165
+D17   --> D166
+D18   --> D167
+D19   --> D168
+D20   --> D169
+D21   --> D170
+D22   --> D171
+D23   --> D172
+D24   --> D173
+D25   --> D174
+D26   --> D175
+D27   --> D176
+D28   --> D177
+D29   --> D178
+D30   --> D179
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-B_Mask.gbs' ----   Thu Oct  1 14:52:23 2026
+
+D10   --> D180
+D11   --> D181
+D12   --> D182
+D13   --> D183
+D14   --> D184
+D15   --> D185
+D16   --> D186
+D17   --> D187
+D18   --> D188
+D19   --> D189
+D20   --> D190
+D21   --> D191
+D22   --> D192
+D23   --> D193
+D24   --> D194
+D25   --> D195
+D26   --> D196
+D27   --> D197
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-B_Silkscreen.gbo' ----   Thu Oct  1 14:52:23 2026
+
+D10   --> D198
+D11   --> D199
+D12   --> D200
+D13   --> D201
+D14   --> D202
+D15   --> D203
+D16   --> D204
+D17   --> D205
+D18   --> D206
+D19   --> D207
+D20   --> D208
+D21   --> D209
+D22   --> D210
+D23   --> D211
+D24   --> D212
+D25   --> D213
+D26   --> D214
+D27   --> D215
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-Edge_Cuts.gm1' ----   Thu Oct  1 14:52:23 2026
+
+D10   --> D216
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-NPTH-drl_map.gbr' ----   Thu Oct  1 14:52:23 2026
+
+D10   --> D217
+D11   --> D218
+D12   --> D219
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-PTH-drl_map.gbr' ----   Thu Oct  1 14:52:23 2026
+
+D10   --> D220
+D11   --> D221
+D12   --> D222
+-----------------------------------------------------------------
+
+
+   ---- Transcoding 'C:\Users\Kiwi\AppData\Local\Temp\PentaLogix\ImportZip\1d70b5a0-86d1-4332-b1d1-262d672dc8dd\DPI-1-NPTH.drl' ----   Thu Oct  1 14:52:23 2026
+
+T1   --> T8
+T2   --> T9
+-----------------------------------------------------------------

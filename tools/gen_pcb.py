@@ -56,7 +56,7 @@ PLACE = {
     'D2': (145.0, 148.0, 270),
     'C14': (142.5, 166.0, 270),
     # SD card at the front edge (below the Pico, leaving a routing channel under the Pico end)
-    'J2': (190.0, 124.0, 90),
+    'J2': (193.5, 124.0, 270),   # card opening at the front edge, card sticks out ~3 mm
     'RN3': (165.0, 112.0, 0),
     'C15': (176.0, 117.0, 270),
     # user I/O at the front edge

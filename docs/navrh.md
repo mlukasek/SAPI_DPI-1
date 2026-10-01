@@ -137,6 +137,7 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 - ERC: 0 chyb, 17 varování. Jde o očekávané pin_to_pin: nepoužité vstupy '245 na GND, sdílení MAP1/MAP2
   (OC výstup U11 + čtení U6) a DAT3 microSD na GND.
 - DRC: 0 chyb, 2 varování. Potisk obrysu Pico zasahuje do výřezu pro anténu (kosmetické).
+- microSD (J2) je otvorem k přední hraně, karta vyčnívá asi 3 mm za hranu desky.
 - Výstupy v `docs/`: `DPI-1_schema.pdf`, `DPI-1_BOM.csv`, `DPI-1_top.png`, `DPI-1_bottom.png`.
 
 ## Otevřené body / k ověření
