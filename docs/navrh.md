@@ -1,0 +1,148 @@
+# DPI-1 – návrh hardware
+
+Stav: rev 1.0 (návrh), 2026-10. Podklady a rešerše viz [podklady.md](podklady.md).
+
+## Rozhodnutí (odsouhlaseno s autorem)
+
+| Téma | Rozhodnutí |
+|---|---|
+| Modul | **Raspberry Pi Pico 2 W** (RP2350A + CYW43439). Pinově kompatibilní i s Pico W, firmware cílí na RP2350. |
+| Rozsah | Plný přístup na sběrnici: **A0–A15, D0–D7, /MR, /MW, /IOR, /IOW**, /M1, /INTA, přerušení /INT0 a /INT1, RDY (WAIT), reset /RTL, čtení /RES, **bus master** (/HOLD, /HLDA, buzení adres i strobů), MAP1 a MAP2. |
+| Převod úrovní | Buffery **74LVC245** (napájené 3,3 V, vstupy 5 V tolerantní). Výstupy na sběrnici přes **74HCT574/273** (5 V). Open-collector výstupy přes **74LS05**. |
+| Montáž | Vše **THT, logika v DIL** (SAPI styl). Výjimka: slot microSD je SMD. |
+| Pico | V patici (2× dutá lišta 1×20). **Anténa k přední hraně** karty, pod anténou je výřez v desce. |
+| Extra | Žádný OLED ani UART. Ovládání přes WiFi a USB (CDC/MSC). |
+| Přední hrana | Bez konektoru. Jsou tam jen Pico, SD karta, LED a tlačítka. |
+| Nástroj | KiCad 10, projektové knihovny `lib/SAPI.kicad_sym` a `lib/SAPI.pretty`, jinak standardní knihovny KiCad. |
+
+## Blokové zapojení
+
+Pico 2 W má jen 26 volných GPIO (GP23–25 a GP29 používá WiFi modul). Adresa a data proto sdílí
+8bitovou „vnitřní“ sběrnici **PB0–PB7 = GP0–GP7** a jednotlivé buffery se na ni připínají přes /OE
+(časový multiplex řízený PIO, stejně jako MZPico Deluxe).
+
+| Ref | Obvod | Strana A (sběrnice SAPI) | Strana B (Pico) | DIR | /OE |
+|---|---|---|---|---|---|
+| U1 | 74LVC245 | A0–A7 | PB0–7 | 3V3 (A→B) | ~OE_AL (GP8) |
+| U2 | 74LVC245 | A8–A15 | PB0–7 | 3V3 | ~OE_AH (GP9) |
+| U3 | 74LVC245 | D0–D7 | PB0–7 | DIR_D (GP11), H = sběrnice→Pico | ~OE_D (GP10) |
+| U4 | 74LVC245 | **A = Pico** GP12–15, **B = sběrnice** /MR, /MW, /IOR, /IOW | (obráceně!) | MASTER (L = sběrnice→Pico, H = Pico budí) | GND |
+| U5 | 74LVC245 | /M1, /INTA | GP16, GP17 | 3V3 | GND |
+| U6 | 74LVC245 | stav: /RES, /HLDA, /AEN, MAP1, MAP2, ~BTN, CFG1, CFG2 | PB0–7 | 3V3 | ~OE_ST (GP22) |
+| U7 | 74HCT574 | → A0–A7 (bus master) | D = PB0–7 | – | ~MASTER, CLK = CLK_AL (GP19) |
+| U8 | 74HCT574 | → A8–A15 (bus master) | D = PB0–7 | – | ~MASTER, CLK = CLK_AH (GP20) |
+| U9 | 74HCT273 | řídicí latch (viz níže) | D = PB0–7 | – | CLK = CLK_CTL (GP21), /MR = ~POR |
+| U10 | 74LS05 | OC: ~MASTER, /HOLD, /RTL, /INT0, /INT1, RDY | | | |
+| U11 | 74LS05 | OC: MAP1, MAP2 (4 hradla rezerva) | | | |
+
+### Řídicí latch U9 (74HCT273, po zapnutí vynulován RC obvodem)
+
+| Bit | Signál | Význam při log. 1 |
+|---|---|---|
+| Q0 | MASTER | Pico je bus master: povolí U7 a U8 (adresa) a otočí U4 (Pico budí /MR, /MW, /IOR, /IOW). Pouze po /HLDA = L! U4 má DIR přímo z MASTER, takže při chybějícím +5 V (Pico jen z USB) zůstává ve směru sběrnice→Pico. |
+| Q1 | HOLD_O | /HOLD = L (žádost o sběrnici → Z80 /BUSRQ) |
+| Q2 | RTL_O | /RTL = L (reset SAPI) |
+| Q3 | INT0_O | /INT0 = L (→ Z80 /INT) |
+| Q4 | INT1_O | /INT1 = L (→ Z80 /NMI) |
+| Q5 | MAP1_O | MAP1 = L |
+| Q6 | MAP2_O | MAP2 = L |
+| Q7 | LED_O | LED D3 (uživatelská) svítí |
+
+Nulový stav (po zapnutí) = vše neaktivní. ~MASTER vzniká z MASTER přes 74LS05 (OC) s pull-upem 4k7 na +5 V.
+
+### Stavový registr U6 (čtení: ~OE_ST = L, DIR_D jedno, ostatní /OE = H)
+
+| PB | Signál |
+|---|---|
+| 0 | /RES |
+| 1 | /HLDA |
+| 2 | /AEN |
+| 3 | MAP1 |
+| 4 | MAP2 |
+| 5 | ~BTN (tlačítko SW2, L = stisknuto) |
+| 6 | CFG1 (jumper JP1, L = osazen) |
+| 7 | CFG2 (jumper JP2, L = osazen) |
+
+## Přiřazení GPIO (Pico 2 W)
+
+| GPIO | Signál | Pozn. |
+|---|---|---|
+| GP0–GP7 | PB0–PB7 | sdílená sběrnice adresa/data/stav/latche |
+| GP8 | ~OE_AL | pull-up 10k (po resetu buffery vypnuté) |
+| GP9 | ~OE_AH | pull-up 10k |
+| GP10 | ~OE_D | pull-up 10k |
+| GP11 | DIR_D | H = čtení ze sběrnice, L = Pico budí D0–D7 |
+| GP12 | ~P_MR | /MR (vstup; výstup v režimu master) |
+| GP13 | ~P_MW | /MW |
+| GP14 | ~P_IOR | /IOR |
+| GP15 | ~P_IOW | /IOW |
+| GP16 | ~P_M1 | /M1 |
+| GP17 | ~P_INTA | /INTA |
+| GP18 | WAIT | H = RDY na sběrnici L (vloží WAIT). Pull-down 1k. |
+| GP19 | CLK_AL | náběžná hrana zapíše PB → U7. Pull-down 4k7. |
+| GP20 | CLK_AH | náběžná hrana zapíše PB → U8. Pull-down 4k7. |
+| GP21 | CLK_CTL | náběžná hrana zapíše PB → U9. Pull-down 4k7. |
+| GP22 | ~OE_ST | pull-up 10k |
+| GP26 | SD_SCK | SPI1 SCK |
+| GP27 | SD_MOSI | SPI1 TX (CMD) |
+| GP28 | SD_MISO | SPI1 RX (DAT0) |
+| RUN | ~RUN | tlačítko SW1 = reset Pico |
+| VSYS | VSYS | z +5 V sběrnice přes 1N5817. USB a sběrnici lze připojit současně. |
+
+Vlastnosti využívané PIO:
+- Side-set GP8–11 (4 piny za sebou) řídí multiplex.
+- `in pins` / `wait` na GP12–15 (stroby) a GP0–7 (data).
+
+SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeho `hw_config`).
+
+## Bezpečnost a časování (poznámky pro firmware)
+
+- Smí být aktivní **vždy jen jeden** z ~OE_AL, ~OE_AH, ~OE_D, ~OE_ST, jinak vznikne zkrat na PB.
+  Když je PB výstupem Pico (zápis do latchí, budí D), musí být všechny ~OE v H. Výjimka: ~OE_D = L s DIR_D = L.
+- Do režimu bus master vstupovat v tomto pořadí:
+  1. HOLD_O = 1
+  2. čekat na /HLDA = L (s timeoutem!)
+  3. připravit adresu v U7 a U8
+  4. MASTER = 1
+  5. Pico budí GP12–15 (nejdřív všechny H, pak stroby)
+
+  Při ukončení: GP12–15 = H a vstup, MASTER = 0, HOLD_O = 0.
+- **Backplane ARB-1C: jumper JP3 musí být v poloze /AEN**, aby se adresní latche 8282 při HOLD odpojily.
+  Jinak by bus master kolidoval s adresou z CPU.
+- Dlouhý HOLD/WAIT zastaví refresh DRAM (RAM-1Z/RAM-1V přes /REF). DMA dávky proto krátké.
+- RDY (WAIT) aktivovat rychle po sestupné hraně strobu. Uvolnit, až jsou data na sběrnici.
+- U5 nemá /OE: /M1 a /INTA jsou vidět trvale.
+
+## Napájení
+
+- +5 V ze sběrnice (piny 15–18), GND (19, 20, 53, 54). ±12 V, −5 V ani S3–S6 se nepoužívají.
+- Na 5 V: U7, U8, U9, U10, U11, pull-up ~MASTER a POR.
+- Na 3V3 z Pico (pin 36, max cca 300 mA): U1–U6, SD karta, pull-upy.
+
+## Mechanika
+
+- Karta 150 × 140 mm, 2 vrstvy, konektor FRB TY 517 6211 (rozteč 2,5 mm), klíč C6. Detaily viz podklady.md.
+- Výška součástek ≤ 15 mm (rozteč slotů 20 mm). Pico v patici má cca 13–14 mm.
+- Anténa Pico u přední hrany (x = 150) nad výřezem v DPS. Pod anténou ani u ní žádná měď.
+
+## DPS rev 1.0 – stav
+
+- Schéma `DPI-1.kicad_sch` (A3, 1 list) a DPS `DPI-1.kicad_pcb` jsou vygenerované skripty v `tools/`.
+  Od teď se upravují ručně v KiCadu.
+- DPS: 150 × 140 mm, 2 vrstvy, signály 0,25 mm, napájení (+5V, +3V3, GND, VSYS) 0,6 mm,
+  prokovy 0,7/0,35 mm (napájení 1,0/0,5 mm), min. šířka 0,15 mm (krk u microSD), GND polygon na obou vrstvách.
+  Routing: Freerouting 2.4.1, 100 % spojů.
+- ERC: 0 chyb, 17 varování. Jde o očekávané pin_to_pin: nepoužité vstupy '245 na GND, sdílení MAP1/MAP2
+  (OC výstup U11 + čtení U6) a DAT3 microSD na GND.
+- DRC: 0 chyb, 2 varování. Potisk obrysu Pico zasahuje do výřezu pro anténu (kosmetické).
+- Výstupy v `docs/`: `DPI-1_schema.pdf`, `DPI-1_BOM.csv`, `DPI-1_top.png`, `DPI-1_bottom.png`.
+
+## Otevřené body / k ověření
+
+- [ ] Footprint FRB TY 517 6211 (`lib/SAPI.pretty`) porovnat s reálným konektorem: rozteč 2,5 mm,
+  vrtání 0,85 mm, montážní díry M1,6 NPTH 2,0 mm, poloha vůči hraně desky (pin 1: x = 10 mm od hrany).
+- [ ] Polarita a význam MAP1/MAP2 na RAM-1Z/RAM-1V (DTR-1 držel MAP1 trvale v L).
+- [ ] Ověřit, že RDY přes 74LS05 stihne vložit WAIT u paměťových cyklů při 4 MHz (TURBO JPR-1V).
+  Případně pro emulaci paměti TURBO vypnout.
+- [ ] Mechanika: výška Pico v patici (~14 mm) vůči rozteči slotů 20 mm. Přístup k USB (konektor Pico míří dovnitř karty).
+- [ ] Před výrobou: gerbery a vrtací data (`kicad-cli pcb export gerbers/drill`), kontrola v prohlížeči.

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "SAPI")(type "KiCad")(uri "${KIPRJMOD}/lib/SAPI.pretty")(options "")(descr "SAPI-1 projektova knihovna"))
+)

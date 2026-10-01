@@ -1,0 +1,92 @@
+# DPI-1 – souhrn práce a předávka (stav k 2026-10-01)
+
+Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
+- [navrh.md](navrh.md) – rozhodnutí, bloky, mapa GPIO, bity latche, pravidla pro firmware, otevřené body
+- [podklady.md](podklady.md) – rešerše
+
+## Co je hotové (rev 1.0, první verze)
+
+1. **Rešerše.** Sběrnice ARB-1C a JPR-1V (Z80, sběrnice 2 MHz, CPU 2/4 MHz), pinout FRB 62 pin, formát karty 150 × 140 mm,
+   mapa I/O a paměti, rozbor DTR-1 (PSoC) a MZPico Frugal/Deluxe včetně firmwaru. Vše je v `podklady.md`.
+2. **Rozhodnutí s autorem.**
+   - Pico 2 W (RP2350).
+   - Plný přístup na sběrnici: A0–A15, D0–D7, stroby, WAIT, INT0/INT1, RTL, MAP1/2, bus master.
+   - 74LVC245 a další logika v DIL. microSD je SMD.
+   - Pico v patici, anténa k přední hraně nad výřezem v DPS.
+   - Bez OLED a UART, bez konektoru na přední hraně.
+3. **Projektová knihovna `lib/`.**
+   - Symbol `SAPI:SAPI_Bus_62`.
+   - Footprint `SAPI:FRB_TY5176211_SAPI`: rozteč 2,5 mm, řady 5 mm, pin 1 je 10 mm od hrany, díry M1,6.
+4. **Schéma `DPI-1.kicad_sch`.** A3, ERC 0 chyb (17 očekávaných varování).
+5. **DPS `DPI-1.kicad_pcb`.**
+   - 2 vrstvy, nařoutováno Freeroutingem na 100 %, GND polygony na obou vrstvách.
+   - DRC 0 chyb (2 kosmetická varování potisku u výřezu antény).
+6. **Výstupy v `docs/`.** Schéma PDF, BOM CSV, 3D náhledy top/bottom.
+
+## Klíčové technické informace (rychlý přehled)
+
+- **GPIO Pico 2 W:**
+
+  | GPIO | Funkce |
+  |---|---|
+  | GP0–7 | PB0–7, sdílená sběrnice |
+  | GP8 | ~OE_AL |
+  | GP9 | ~OE_AH |
+  | GP10 | ~OE_D |
+  | GP11 | DIR_D |
+  | GP12–15 | /MR, /MW, /IOR, /IOW |
+  | GP16 | /M1 |
+  | GP17 | /INTA |
+  | GP18 | WAIT |
+  | GP19–21 | CLK_AL, CLK_AH, CLK_CTL |
+  | GP22 | ~OE_ST |
+  | GP26–28 | SD SPI1 (SCK, MOSI, MISO; CS trvale na GND) |
+
+- **Buffery:**
+
+  | Ref | Obvod | Funkce |
+  |---|---|---|
+  | U1, U2 | '245 | A0–7 / A8–15 → PB |
+  | U3 | '245 | D ↔ PB |
+  | U4 | '245 | stroby, A = Pico, B = sběrnice, DIR = MASTER |
+  | U5 | '245 | /M1, /INTA |
+  | U6 | '245 | stavový registr |
+  | U7, U8 | HCT574 | adresa pro bus master |
+  | U9 | HCT273 | řídicí latch |
+  | U10, U11 | LS05 | OC výstupy |
+
+- **Řídicí latch U9 (Q0..Q7):** MASTER, HOLD, RTL, INT0, INT1, MAP1, MAP2, LED. Po zapnutí se vynuluje (RC obvod POR).
+- **Stavový registr U6 (PB0..7):** /RES, /HLDA, /AEN, MAP1, MAP2, ~BTN, CFG1, CFG2.
+- **Bus master vyžaduje jumper JP3 na ARB-1C v poloze /AEN.**
+- **Napájení:** +5 V sběrnice → 1N5817 → VSYS. USB a sběrnici lze připojit současně.
+
+## Jak pokračovat na jiném počítači
+
+1. `git clone https://github.com/mlukasek/SAPI_DPI-1` (nebo `git pull`) a otevřít `DPI-1.kicad_pro` v KiCad 10.
+   Projektové knihovny se načtou přes `sym-lib-table` a `fp-lib-table` (`${KIPRJMOD}/lib`). Ostatní jsou standardní knihovny KiCad.
+2. Při prvním uložení KiCad 10 povýší formát schématu (bylo zapsáno ve formátu 9), to je v pořádku.
+3. **Úpravy dělat ručně v KiCadu.** Skripty v `tools/` sloužily k vygenerování rev 1.0.
+   `tools/build_pcb.sh` desku kompletně přegeneruje a ruční změny DPS ztratí. Popis skriptů je v `tools/README.md`.
+4. Ruční úprava zapojení: změnit schéma, v DPS spustit „Update PCB from Schematic“ (F8) a doroutovat ručně.
+   Pro autorouting lze použít Freerouting:
+   - Freerouting 2.4.x potřebuje **Javu 25** (např. přenosná Temurin JRE).
+   - V DPS: File → Export → Specctra DSN, pak `java -jar freerouting.jar -de x.dsn -do x.ses`, pak File → Import → Specctra Session.
+5. Netclassy (Default 0,25 mm, Power 0,6 mm pro +5V, +3V3, GND, /VSYS) jsou v `DPI-1.kicad_pro`.
+   Skripty je nastavují přes `tools/rules.py`.
+6. Pro Claude Code: kontext je v `CLAUDE.md` a v `docs/`.
+
+## Otevřené body před výrobou
+
+Viz `navrh.md`, sekce „Otevřené body“. Hlavně:
+- ověřit footprint FRB konektoru proti skutečnému dílu,
+- MAP1/MAP2 polarita,
+- WAIT při 4 MHz,
+- výška Pico,
+- pak gerbery.
+
+## Další krok
+
+Firmware pro RP2350 na základě MZPico-firmware. Ten je zatím jen pro RP2040 a potřebuje port:
+- `PICO_BOARD=pico2_w`,
+- bez `hardware_rtc`,
+- jiný multiplex sběrnice podle `navrh.md`.
