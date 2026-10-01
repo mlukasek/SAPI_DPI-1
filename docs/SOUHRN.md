@@ -57,7 +57,8 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 
 - **Řídicí latch U9 (Q0..Q7):** MASTER, HOLD, RTL, INT0, INT1, MAP1, MAP2, LED. Po zapnutí se vynuluje (RC obvod POR).
 - **Stavový registr U6 (PB0..7):** /RES, /HLDA, /AEN, MAP1, MAP2, ~BTN, CFG1, CFG2.
-- **Bus master vyžaduje jumper JP3 na ARB-1C v poloze /AEN.**
+- **Bus master:** JP3 na ARB-1C musí být v poloze /AEN (2–3). To je standardní poloha pro JPR-1V v X1: 8282 se při HOLD odpojí.
+  Poloha 1–2 drží výstupy 8282 trvale v Z a je určena pro CPU desky v běžném slotu.
 - **Napájení:** +5 V sběrnice → 1N5817 → VSYS. USB a sběrnici lze připojit současně.
 
 ## Jak pokračovat na jiném počítači

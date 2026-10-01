@@ -107,8 +107,10 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
   5. Pico budí GP12–15 (nejdřív všechny H, pak stroby)
 
   Při ukončení: GP12–15 = H a vstup, MASTER = 0, HOLD_O = 0.
-- **Backplane ARB-1C: jumper JP3 musí být v poloze /AEN**, aby se adresní latche 8282 při HOLD odpojily.
-  Jinak by bus master kolidoval s adresou z CPU.
+- **Backplane ARB-1C, jumper JP3** (ověřeno ve schématu ARB-1C). Střední pin vede na /OE adresních latchí 8282
+  pro slot X1, jejichž STB drží R5 v H, takže jsou trvale průchozí.
+  - Poloha 2–3 = /AEN: standardní poloha pro JPR-1V v X1. Při HOLD jde /AEN do H a 8282 se odpojí, bus master pak funguje.
+  - Poloha 1–2: /OE trvale H (výstupy v Z). Slouží pro CPU desky zasunuté v běžném slotu.
 - Dlouhý HOLD/WAIT zastaví refresh DRAM (RAM-1Z/RAM-1V přes /REF). DMA dávky proto krátké.
 - RDY (WAIT) aktivovat rychle po sestupné hraně strobu. Uvolnit, až jsou data na sběrnici.
 - U5 nemá /OE: /M1 a /INTA jsou vidět trvale.
