@@ -11,3 +11,5 @@ __pycache__/
 # výstupy autorouteru (generují se)
 *.dsn
 *.ses
+# reporty prohlížečů gerberů
+Transcode Report.txt
