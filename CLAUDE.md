@@ -36,7 +36,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 ## Stav a další kroky
 
 - HW rev 1.0 je hotový a pushnutý (ERC/DRC bez chyb), připravený k objednání.
-- Před objednáním ověřit footprint FRB TY 517 6211 proti skutečnému konektoru a čísla Mouseru v košíku.
+- Footprint FRB TY 517 6211 ověřen podle katalogu TESLA a DTR-1 (`docs/podklady.md`), kupovat TY 517 6211/62.
+  Před objednáním ověřit čísla Mouseru v košíku.
 - **Další krok: firmware** pro RP2350 na základě MZPico-firmware (https://github.com/MZPico/MZPico-firmware,
   zatím jen RP2040). Port vyžaduje:
   - `PICO_BOARD=pico2_w`,

@@ -95,7 +95,7 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 ## Otevřené body před výrobou
 
 Viz `navrh.md`, sekce „Otevřené body“. Hlavně:
-- ověřit footprint FRB konektoru proti skutečnému dílu,
+- ~~ověřit footprint FRB konektoru~~ ověřeno 2026-10-01 podle katalogu TESLA a DTR-1 (podklady.md), kupovat TY 517 6211/62,
 - MAP1/MAP2 polarita,
 - WAIT při 4 MHz,
 - výška Pico,

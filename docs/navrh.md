@@ -145,8 +145,9 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 
 ## Otevřené body / k ověření
 
-- [ ] Footprint FRB TY 517 6211 (`lib/SAPI.pretty`) porovnat s reálným konektorem: rozteč 2,5 mm,
-  vrtání 0,85 mm, montážní díry M1,6 NPTH 2,0 mm, poloha vůči hraně desky (pin 1: x = 10 mm od hrany).
+- [x] Footprint FRB TY 517 6211 (`lib/SAPI.pretty`) ověřen 2026-10-01 podle katalogu TESLA (sv. 3, str. 620–626)
+  a desky DTR-1: rozteč 2,5/5 mm, L 75, M 85, tělísko 93 × 8 mm, řady 10 a 15 mm od hrany, díry M1,6. Viz podklady.md.
+  Kupovat **TY 517 6211/62** (varianta 6241 má matici M2,5 a do děr 2,0 mm nepasuje).
 - [ ] Polarita a význam MAP1/MAP2 na RAM-1Z/RAM-1V (DTR-1 držel MAP1 trvale v L).
 - [ ] Ověřit, že RDY přes 74LS05 stihne vložit WAIT u paměťových cyklů při 4 MHz (TURBO JPR-1V).
   Případně pro emulaci paměti TURBO vypnout.

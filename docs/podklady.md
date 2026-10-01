@@ -57,6 +57,32 @@ Konektor karty: **Tesla FRB TY 517 6211** (alt. TY5256211), 62 pin, vidlice úhl
 
 I/O adresy: Z80 dekóduje jen A0–A7 spolu s /IOR, /IOW (na sběrnici není /IORQ ani /RD,/WR).
 
+### Ověření footprintu FRB podle katalogu TESLA (2026-10-01)
+
+Zdroj: `..\FRB_sken_katalogu_TESLA_svazek_3\` (katalog TESLA, sv. 3, kap. 9, str. 620–626), kontrola i proti desce
+DTR-1 (`SAPI_DTR-1/HW/Eagle/DTR-1_v2021-05-06.brd`, balíček TY5176211/DTR-1_X1).
+
+- **Typové označení TY 517 62 11/62:** TY = vidlice, 517 = tělísko 62 otvorů s vodicími kolíky, 62 = osazeno 62 kontaktů,
+  1 = vodicí kolík WA 013 18 se **šroubem M1,6×10 a maticí M1,6**, 1 = vývody pro pájení do DPS
+  rovnoběžně s osou kontaktů (úhlové), /62 = osazeny všechny kontakty (tab. 5).
+  - Pozor: varianta s 6. číslicí **4** (TY 517 6241) má kolík WA 013 48 s maticí **M2,5**. Do děr 2,0 mm by nepasovala.
+  - Jiná začíslí (např. /12 = jen sudé) mají jen část kontaktů. Pro SAPI kupovat /62.
+
+| Parametr | Katalog | DTR-1 (Eagle) | Footprint `FRB_TY5176211_SAPI` |
+|---|---|---|---|
+| Rozteč kontaktů | 2,5 mm | 2,5 mm | 2,5 mm |
+| Rozteč řad | 5 mm | 5 mm | 5 mm |
+| Délka kontaktního pole L | 75,0 mm (30 × 2,5) | 75 mm | 75 mm (pin 1 y 107,5 až pin 61 y 32,5) |
+| Rozteč montážních děr M | **85,0 ± 0,2 mm** | 85 mm | 85 mm (y 112,5 a 27,5) |
+| Délka tělíska C | 93,0 mm | 93 mm | 93 mm (y 23,5…116,5) |
+| Hloubka tělíska | 8 mm | 8 mm | 8 mm (x 0…8) |
+| Řady vývodů za zadní stěnou tělíska | 2 a 7 mm (tab. 4, vývod 1) | x 10 a 15 od hrany | x 10 a 15 od hrany |
+| Průměr vývodu | 0,6 mm | vrták 0,81 | vrták 0,85, pad 1,5 |
+| Montážní díra | šroub M1,6 | PTH 1,78, pad 3,81 | NPTH 2,0 + keepout r = 3 mm |
+| Montážní díra od hrany | – (katalog neuvádí) | x 5 | x 5 (shodně s JPR-1V a DTR-1) |
+
+**Závěr: footprint odpovídá katalogu i ověřené desce DTR-1.** Totéž platí pro DPI-1L, která má stejný footprint.
+
 ## 3. Formát karty
 
 - **150 × 140 mm**, 2 vrstvy. Konektor sběrnice na hraně 140 mm (vlevo, x=0), přední hrana x=150
