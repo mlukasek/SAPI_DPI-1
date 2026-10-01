@@ -192,7 +192,6 @@ def main():
     text(board, 'rev 1.0  2026-10  8bity.cz', 112.0, 63.8, 1.2, thick=0.18)
     text(board, 'SBERNICE', 69.0, 170.0, 1.2, rot=90, thick=0.18)
     text(board, 'anténa', 196.5, 71.1, 1.0, rot=90, thick=0.15)
-    text(board, 'JP3 na ARB-1C v poloze /AEN (bus master)', 112.0, 186.5, 1.0, thick=0.15)
 
     path = os.path.join(ROOT, 'DPI-1.kicad_pcb')
     apply_rules(board)
