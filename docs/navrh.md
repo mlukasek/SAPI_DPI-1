@@ -200,3 +200,20 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
   Ladění firmwaru: J5 slouží ke kontrole časování strobů a RDY proti sběrnici. J3 a J4 ukazují, co dělá
   Pico (multiplex PB, /OE, CLK, WAIT). J6 a J7 slouží k ověření dat a adres na sběrnici.
 - Schéma je kvůli lištám na formátu **A2**.
+
+## Poznámky k PIO (pro firmware)
+
+- Všechny sběrnicové SM musí být v **jednom PIO bloku** (např. pio0, 4 SM). Funkce pinu se volí pro celý blok.
+- `in pins, 18` s IN_BASE = 0 sejme jedním čtením PB0–7, GP8–11 (stav bran), stroby GP12–15, /M1 a /INTA.
+  Na RP2350 jde maskovat počet vstupních pinů (IN_COUNT) pro `mov x, pins`.
+- Čekání na začátek cyklu: smyčka `mov x, pins` (IN_BASE = 12, 4 piny) + `jmp x!=y` (y = 0b1111),
+  nebo `wait 0 gpio 12..15` v samostatných SM.
+- Multiplex bufferů: side-set 4 bity na GP8–11 (~OE_AL, ~OE_AH, ~OE_D, DIR_D) → zbývá 1 bit pro zpoždění.
+- Data na sběrnici: `out pins, 8` + `out pindirs, 8` (OUT_BASE = 0), U3 se otáčí side-setem ve stejné instrukci.
+- WAIT (GP18): `set pins` se SET_BASE = 18. Není v side-setu, side-set s 5 piny by sebral všechny bity zpoždění.
+- Bus master: `out pins, 16` nastaví PB, brány i stroby GP12–15 najednou (GP12–15 přepnout na výstup).
+  Hodiny latchí GP19–21 a ~OE_ST GP22 jsou souvislé, takže jdou ovládat side-setem jiného SM.
+- /RES je jen ve stavovém registru U6, reset SAPI se proto zjišťuje dotazováním mezi cykly (není na GPIO).
+- **RP2350-E9:** na PB (GP0–7) nezapínat vnitřní pull-down, PB je ve stavu Z, když není povolen žádný buffer.
+- Pro rychlost použít INPUT_SYNC_BYPASS na vstupech sběrnice (jinak přidává 2 takty zpoždění).
+- SD karta: hardwarové SPI1 (GP26 SCK, GP27 TX, GP28 RX), CS trvale aktivní.
