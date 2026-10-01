@@ -1,4 +1,4 @@
-# DPI-1 – souhrn práce a předávka (stav k 2026-10-01)
+# DPI-1 – souhrn práce a předávka (stav k 2026-10-01, večer)
 
 Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, bloky, mapa GPIO, bity latche, pravidla pro firmware, otevřené body
@@ -60,6 +60,22 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - **Bus master:** JP3 na ARB-1C musí být v poloze /AEN (2–3). To je standardní poloha pro JPR-1V v X1: 8282 se při HOLD odpojí.
   Poloha 1–2 drží výstupy 8282 trvale v Z a je určena pro CPU desky v běžném slotu.
 - **Napájení:** +5 V sběrnice → 1N5817 → VSYS. USB a sběrnici lze připojit současně.
+
+## Změny po první verzi (2026-10-01)
+
+- POR: RC + dioda nahrazeny supervisorem **U12 MCP100-450DI/TO** (TO-92).
+- +5V a VSYS mají 1,0 mm, +3V3 a GND 0,6 mm.
+- microSD otvorem k přední hraně. Keepout r = 3 mm kolem montážních děr FRB (matice M1,6 zespodu).
+- Čelní panel: pravoúhlá tlačítka Omron B3F-3150, pravoúhlé 3mm LED.
+- Měřicí lišty J3/J4 (souběžně s Pico), J5 (řídicí signály sběrnice), J6–J8 (D, A0–7, A8–15) a očka TP1–TP4.
+  Popisky pinů jsou na potisku.
+- Zrušeny montážní díry H1–H4. Pico je o 3 mm níž. Prostor před USB je volný.
+- Název „DPI-1“ je svisle u sběrnicové hrany (jako AND-1Z).
+- Elektrolyty mají rozteč 2,0 mm.
+- BOM pro Mouser: `production/DPI-1_BOM_Mouser.csv`. Pole Manufacturer, MPN a Mouser jsou ve schématu.
+- Schéma je A2.
+- Generování desky: `tools/build_pcb.sh`. Freerouting je deterministický; když zůstane chyba, pomůže nepatrně
+  posunout některou součástku a spustit znovu.
 
 ## Jak pokračovat na jiném počítači
 
