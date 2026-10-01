@@ -62,7 +62,26 @@ def main():
             ref.SetTextThickness(mm(0.25))
             placed.append(box(ref.GetBoundingBox(), 0.1))
             continue
-        if name.startswith('RaspberryPi_Pico') or name.startswith('FRB_'):
+        if name.startswith('RaspberryPi_Pico'):
+            ref.SetPosition(pcbnew.VECTOR2I(mm(cx - 3.6), mm(cy - 8.9)))
+            ref.SetTextAngleDegrees(90)
+            placed.append(box(ref.GetBoundingBox(), 0.1))
+            continue
+        r = fp.GetReference()
+        fixed = None
+        if r in ('J3', 'J4'):      # Pico parallel headers: ref left of the 'GP' label
+            fixed = (cx - 1.6, cy + (4.4 if r == 'J3' else -4.3), 'r')
+        elif r in ('J5', 'J6', 'J7', 'J8'):
+            fixed = (cx - 1.6, cy, 'r')
+        elif r.startswith('TP'):
+            fixed = (cx, cy - 2.4, 'c')
+        if fixed:
+            ref.SetTextAngleDegrees(0)
+            ref.SetHorizJustify({'r': pcbnew.GR_TEXT_H_ALIGN_RIGHT, 'c': pcbnew.GR_TEXT_H_ALIGN_CENTER}[fixed[2]])
+            ref.SetPosition(pcbnew.VECTOR2I(mm(fixed[0]), mm(fixed[1])))
+            placed.append(box(ref.GetBoundingBox(), 0.1))
+            continue
+        if name.startswith('FRB_'):
             placed.append(box(ref.GetBoundingBox(), 0.1))
             continue
         bb = box(fp.GetBoundingBox(False), 0.0)

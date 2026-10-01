@@ -130,7 +130,7 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 
 ## DPS rev 1.0 – stav
 
-- Schéma `DPI-1.kicad_sch` (A3, 1 list) a DPS `DPI-1.kicad_pcb` jsou vygenerované skripty v `tools/`.
+- Schéma `DPI-1.kicad_sch` (A2, 1 list) a DPS `DPI-1.kicad_pcb` jsou vygenerované skripty v `tools/`.
   Od teď se upravují ručně v KiCadu.
 - DPS: 150 × 140 mm, 2 vrstvy, signály 0,25 mm, +5V a VSYS 1,0 mm, +3V3 a GND 0,6 mm,
   prokovy 0,7/0,35 mm (napájení 1,0/0,5 mm), min. šířka 0,15 mm (krk u microSD), GND polygon na obou vrstvách.
@@ -175,3 +175,28 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
   - SW1 resetuje Pico (RUN), spolu s BOOTSEL slouží k nahrání firmwaru.
   - SW2 je uživatelské tlačítko, JP1 a JP2 konfigurační jumpery. Obojí firmware čte přes U6.
   - D3 je uživatelská LED (bit Q7 latche U9), D4 indikuje napájení 3,3 V.
+
+## Čelní panel a měřicí body (změny po rev 1.0 – návrh)
+
+- **Čelní hrana = ovládací panel:**
+  - Tlačítka SW1 (RESET Pico) a SW2 (BTN) jsou pravoúhlá **Omron B3F-3150**, hmatník přesahuje hranu asi o 0,5 mm.
+  - LED D3 a D4 jsou pravoúhlé 3 mm (footprint `LED_D3.0mm_Horizontal_O3.81mm_Z2.0mm`, vývody ohnuté 3,81 mm
+    od těla, osa 2 mm nad DPS).
+  - microSD je otvorem k hraně.
+- **Montážní díry H1–H4 zrušeny** (nejsou potřeba).
+- **Pico** je posunuté o 3 mm níž (řady pinů y = 65,22 a 83), výřez pro anténu se posunul s ním.
+- **Měřicí lišty pro logický analyzátor** (piny 2,54 mm, na potisku jsou popisky ke každému pinu):
+
+  | Lišta | Piny | Obsah |
+  |---|---|---|
+  | J3 | 1×20 | souběžně s Pico piny 1–20 (GP0–GP15 + GND), 5,08 mm od řady patice, takže se vejdou konektory Dupont |
+  | J4 | 1×20 | souběžně s Pico piny 40–21 (VBUS, VSYS, 3V3, 3V3_EN, GP16–22, GP26–28, RUN, GND). ADC_VREF nezapojen |
+  | J5 | 1×12 | strana sběrnice: GND, /MR, /MW, /IOR, /IOW, /M1, RDY, /INTA, /INT0, /RES, /HOLD, /HLDA |
+  | J6 | 1×10 | GND, D0–D7, GND |
+  | J7 | 1×10 | GND, A0–A7, GND |
+  | J8 | 1×10 | GND, A8–A15, GND |
+  | TP1–TP4 | očka | +5V, +3V3, GND, GND |
+
+  Ladění firmwaru: J5 slouží ke kontrole časování strobů a RDY proti sběrnici. J3 a J4 ukazují, co dělá
+  Pico (multiplex PB, /OE, CLK, WAIT). J6 a J7 slouží k ověření dat a adres na sběrnici.
+- Schéma je kvůli lištám na formátu **A2**.

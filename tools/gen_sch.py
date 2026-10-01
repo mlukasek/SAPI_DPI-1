@@ -350,8 +350,8 @@ def build():
             '15': 'DIR_D', '16': '~{P_MR}', '17': '~{P_MW}', '18': 'GND', '19': '~{P_IOR}', '20': '~{P_IOW}',
             '21': '~{P_M1}', '22': '~{P_INTA}', '23': 'GND', '24': 'WAIT', '25': 'CLK_AL', '26': 'CLK_AH',
             '27': 'CLK_CTL', '28': 'GND', '29': '~{OE_ST}', '30': '~{RUN}', '31': 'SD_SCK', '32': 'SD_MOSI',
-            '33': 'GND', '34': 'SD_MISO', '35': None, '36': '+3V3', '37': None, '38': 'GND', '39': 'VSYS',
-            '40': None}
+            '33': 'GND', '34': 'SD_MISO', '35': None, '36': '+3V3', '37': '3V3_EN', '38': 'GND', '39': 'VSYS',
+            '40': 'VBUS'}
     place('MCU_Module:RaspberryPi_Pico_W', 'A1', 'Raspberry Pi Pico 2 W', 381.0, 101.6, pico,
           fp='Module:RaspberryPi_Pico_Common_THT', ref_at=(363.22, 60.96, 'left'), val_at=(386.08, 60.96, 'left'))
     add_text('Pico 2 W v patici (2x dutá lišta 1x20), anténa k přední hraně', 381.0, 146.05)
@@ -397,9 +397,9 @@ def build():
 
     # ---- user I/O
     place('Switch:SW_Push', 'SW1', 'RESET Pico', 50.8, 190.5, {'1': '~{RUN}', '2': 'GND'},
-          fp='Button_Switch_THT:SW_PUSH_6mm', ref_at=(50.8, 186.69), val_at=(50.8, 194.31))
+          fp='Button_Switch_THT:SW_SPST_Omron_B3F-315x_Angled', props={'MPN': 'Omron B3F-3150'}, ref_at=(50.8, 186.69), val_at=(50.8, 194.31))
     place('Switch:SW_Push', 'SW2', 'BTN', 50.8, 205.74, {'1': '~{BTN}', '2': 'GND'},
-          fp='Button_Switch_THT:SW_PUSH_6mm', ref_at=(50.8, 201.93), val_at=(50.8, 209.55))
+          fp='Button_Switch_THT:SW_SPST_Omron_B3F-315x_Angled', props={'MPN': 'Omron B3F-3150'}, ref_at=(50.8, 201.93), val_at=(50.8, 209.55))
     place('Connector_Generic:Conn_01x02', 'JP1', 'CFG1', 50.8, 223.52, {'1': 'CFG1', '2': 'GND'},
           fp='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', rot=180,
           ref_at=(43.18, 222.25, 'right'), val_at=(43.18, 224.79, 'right'))
@@ -409,11 +409,11 @@ def build():
     place('Device:R', 'R4', '1k', 81.28, 190.5, {'1': 'LED_O', '2': 'LED_A'}, fp=FP_R,
           ref_at=(83.82, 189.23, 'left'), val_at=(83.82, 191.77, 'left'))
     place('Device:LED', 'D3', 'LED zelená (uživ.)', 81.28, 203.2, {'2': 'LED_A', '1': 'GND'}, rot=90,
-          fp='LED_THT:LED_D3.0mm', ref_at=(85.09, 201.93, 'left'), val_at=(85.09, 204.47, 'left'))
+          fp='LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z2.0mm', ref_at=(85.09, 201.93, 'left'), val_at=(85.09, 204.47, 'left'))
     place('Device:R', 'R5', '680', 81.28, 226.06, {'1': '+3V3', '2': 'PWR_A'}, fp=FP_R,
           ref_at=(83.82, 224.79, 'left'), val_at=(83.82, 227.33, 'left'))
     place('Device:LED', 'D4', 'LED žlutá (napájení)', 81.28, 238.76, {'2': 'PWR_A', '1': 'GND'}, rot=90,
-          fp='LED_THT:LED_D3.0mm', ref_at=(85.09, 237.49, 'left'), val_at=(85.09, 240.03, 'left'))
+          fp='LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z2.0mm', ref_at=(85.09, 237.49, 'left'), val_at=(85.09, 240.03, 'left'))
     add_text('Ovládání a indikace', 50.8, 180.34, 1.5)
 
     # ---- SD card
@@ -429,18 +429,47 @@ def build():
           ref_at=(396.24, 234.95, 'left'), val_at=(396.24, 237.49, 'left'))
     add_text('SD karta na SPI1 (GP26-28), CS trvale aktivní (kompatibilní s MZPico)', 381.0, 182.88)
 
-    # ---- mounting holes
-    for i, x in enumerate((116.84, 129.54, 142.24, 154.94)):
-        add_symbol('Mechanical:MountingHole', 'H%d' % (i + 1), 'MountingHole_3mm', x, 271.78,
-                   fp='MountingHole:MountingHole_3mm', ref_at=(x, 267.97), val_at=(x, 275.59), in_bom=False,
-                   hide_val=True)
+    # ---- debug / measurement headers (logic analyser)
+    PICO_NAMES = {}
+    for k, v in pico.items():
+        PICO_NAMES[k] = v
+    # J3 parallel to Pico pins 1..20, J4 parallel to Pico pins 40..21 (same physical order on the PCB)
+    place('Connector:Conn_01x20_Pin', 'J3', 'Pico 1-20', 444.5, 101.6,
+          {str(i): pico[str(i)] for i in range(1, 21)}, fp='Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical',
+          ref_at=(444.5, 73.66), val_at=(444.5, 129.54))
+    place('Connector:Conn_01x20_Pin', 'J4', 'Pico 40-21', 495.3, 101.6,
+          {str(i): pico[str(41 - i)] for i in range(1, 21)},
+          fp='Connector_PinHeader_2.54mm:PinHeader_1x20_P2.54mm_Vertical',
+          ref_at=(495.3, 73.66), val_at=(495.3, 129.54))
+    add_text('Měřicí lišty souběžně s paticí Pico (logický analyzátor)', 469.9, 66.04, 1.5)
+    hdr = {
+        'J5': ('BUS CTRL', ['GND', '~{MR}', '~{MW}', '~{IOR}', '~{IOW}', '~{M1}', 'RDY', '~{INTA}', '~{INT0}',
+                            '~{RES}', '~{HOLD}', '~{HLDA}']),
+        'J6': ('D0-D7', ['GND'] + ['D%d' % i for i in range(8)] + ['GND']),
+        'J7': ('A0-A7', ['GND'] + ['A%d' % i for i in range(8)] + ['GND']),
+        'J8': ('A8-A15', ['GND'] + ['A%d' % i for i in range(8, 16)] + ['GND']),
+    }
+    for i, (ref, (val, nets)) in enumerate(hdr.items()):
+        x = 436.88 + i * 35.56
+        n = len(nets)
+        y = 182.88
+        place('Connector:Conn_01x%02d_Pin' % n, ref, val, x, y, {str(k + 1): nets[k] for k in range(n)},
+              fp='Connector_PinHeader_2.54mm:PinHeader_1x%02d_P2.54mm_Vertical' % n,
+              ref_at=(x, y - 17.78), val_at=(x, y + 17.78))
+    add_text('Měřicí lišty na straně sběrnice SAPI', 487.68, 157.48, 1.5)
+    for i, (ref, net) in enumerate((('TP1', '+5V'), ('TP2', '+3V3'), ('TP3', 'GND'), ('TP4', 'GND'))):
+        x = 441.96 + i * 15.24
+        place('Connector:TestPoint', ref, net, x, 223.52, {'1': net},
+              fp='TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm', ref_at=(x + 1.27, 218.44, 'left'),
+              val_at=(x + 1.27, 220.98, 'left'))
+    add_text('Měřicí očka', 464.82, 213.36, 1.5)
 
 
 def write():
     build()
     lib_syms = [S('lib_symbols')] + [lib_symbol(l) for l in used_libs]
     sch = [S('kicad_sch'), [S('version'), 20250114], [S('generator'), 'eeschema'], [S('generator_version'), '9.0'],
-           [S('uuid'), ROOT_UUID], [S('paper'), 'A3'],
+           [S('uuid'), ROOT_UUID], [S('paper'), 'A2'],
            [S('title_block'), [S('title'), 'DPI-1 - Raspberry Pi Pico 2 W pro SAPI-1'], [S('date'), '2026-10-01'],
             [S('rev'), '1.0'], [S('company'), 'SAPI-1 / 8bity.cz'],
             [S('comment'), 1, 'Karta na sběrnici ARB-1C (JPR-1V, Z80). Popis: docs/navrh.md'],

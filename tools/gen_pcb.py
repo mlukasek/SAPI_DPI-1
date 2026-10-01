@@ -34,40 +34,48 @@ ROW = (90.0, 125.0, 160.0)
 PLACE = {
     'J1': (60.0, 82.5, 0),
     # Pico 2 W: rotated 90 deg, pins 1-20 on y=80 row, antenna end flush with the front edge
-    'A1': (150.0, 80.0, 90),
+    'A1': (150.0, 83.0, 90),
     # 74LVC245 bus buffers
     'U1': (80.0, ROW[0], 0), 'U2': (80.0, ROW[1], 0), 'U3': (80.0, ROW[2], 0),
     'U4': (100.0, ROW[0], 0), 'U5': (100.0, ROW[1], 0), 'U6': (100.0, ROW[2], 0),
     # 74HCT574 address out (rotated 180: Q towards bus), 74HCT273
     'U7': (127.62, ROW[0] + 22.86, 180), 'U8': (127.62, ROW[1] + 22.86, 180), 'U9': (120.0, ROW[2], 0),
     # 74LS05
-    'U10': (140.0, ROW[0], 0), 'U11': (140.0, ROW[1], 0),
+    'U10': (137.0, ROW[0], 0), 'U11': (137.0, ROW[1], 0),
     # power
     'C1': (71.5, 96.0, 270),
     'D1': (145.0, 55.0, 180),
-    'C2': (164.0, 55.5, 0),
+    'C2': (143.0, 67.0, 270),
     # pull-ups / pull-downs
-    'RN1': (155.0, 87.0, 0),
-    'RN2': (170.0, 55.5, 0),
-    'R1': (123.0, 80.0, 0),
-    'R2': (103.0, 80.0, 0),
+    'RN1': (155.0, 93.5, 0),
+    'RN2': (113.0, 85.0, 0),
+    'R1': (130.0, 78.0, 0),
+    'R2': (130.0, 72.0, 0),
     # power-on reset supervisor
     'U12': (141.0, 150.0, 0),
     # SD card at the front edge (below the Pico, leaving a routing channel under the Pico end)
-    'J2': (193.5, 124.0, 270),   # card opening at the front edge, card sticks out ~3 mm
-    'RN3': (165.0, 112.0, 0),
-    'C15': (176.0, 117.0, 270),
-    # user I/O at the front edge
-    'SW1': (188.0, 141.0, 0),
-    'SW2': (188.0, 152.0, 0),
-    'JP1': (183.0, 164.0, 90),
-    'JP2': (183.0, 168.5, 90),
-    'R4': (165.0, 172.0, 0),
-    'D3': (194.5, 172.0, 0),
-    'R5': (165.0, 178.0, 0),
-    'D4': (194.5, 178.0, 0),
-    # mounting holes (same as ZRD-1V)
-    'H1': (53.125, 56.25, 0), 'H2': (53.125, 183.75, 0), 'H3': (194.375, 56.25, 0), 'H4': (194.375, 183.75, 0),
+    'J2': (193.5, 101.0, 270),   # card opening at the front edge, card sticks out ~3 mm
+    'RN3': (166.0, 97.5, 0),
+    'C15': (180.0, 102.0, 270),
+    # user I/O at the front edge: right-angle buttons (plunger ~0.5 mm over the edge) and LEDs
+    'SW1': (194.08, 116.0, 270),
+    'SW2': (194.08, 128.0, 270),
+    'D3': (190.85, 141.0, 90),
+    'D4': (190.85, 147.0, 90),
+    'R4': (172.0, 141.0, 0),
+    'R5': (172.0, 147.0, 0),
+    'JP1': (178.0, 155.0, 90),
+    'JP2': (178.0, 160.0, 90),
+    # measurement headers: parallel to the Pico socket rows
+    'J3': (150.0, 88.08, 90),     # pin i = Pico pin i (1..20), 5.08 mm from the socket row (Dupont)
+    'J4': (150.0, 60.14, 90),     # pin i = Pico pin 41-i (40..21)
+    # bus side headers
+    'J5': (70.0, 70.0, 90),
+    'J6': (103.0, 70.0, 90),
+    'J7': (70.0, 77.5, 90),
+    'J8': (103.0, 77.5, 90),
+    # test loops
+    'TP1': (64.0, 61.0, 0), 'TP2': (72.0, 61.0, 0), 'TP3': (80.0, 61.0, 0), 'TP4': (186.0, 186.0, 0),
 }
 # decoupling capacitors: pad 1 next to VCC pin, pad 2 (GND) 5 mm away
 DECOUPLE = {'C3': 'U1', 'C4': 'U2', 'C5': 'U3', 'C6': 'U4', 'C7': 'U5', 'C8': 'U6',
@@ -93,7 +101,12 @@ def netlist():
         ref = find(c, 'ref')[1]
         sp = find(find(c, 'sheetpath'), 'tstamps')[1]
         ts = find(c, 'tstamps')[1]
-        comps[ref] = dict(value=find(c, 'value')[1], fp=find(c, 'footprint')[1], path=sp + ts)
+        fields = {}
+        fl = find(c, 'fields')
+        for f in (findall(fl, 'field') if fl else []):
+            if len(f) > 2:
+                fields[find(f, 'name')[1] if find(f, 'name') else f[1]] = f[-1]
+        comps[ref] = dict(value=find(c, 'value')[1], fp=find(c, 'footprint')[1], path=sp + ts, fields=fields)
     nets = {}
     for n in findall(find(t, 'nets'), 'net'):
         name = find(n, 'name')[1]
@@ -135,13 +148,16 @@ def text(board, t, x, y, size=1.5, layer=pcbnew.F_SilkS, thick=0.25, rot=0, just
     tx.SetTextAngleDegrees(rot)
     if justify == 'left':
         tx.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+    elif justify == 'right':
+        tx.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT)
     if layer == pcbnew.B_SilkS:
         tx.SetMirrored(True)
     board.Add(tx)
+    return tx
 
 
 # antenna notch (cut-out under the Pico 2 W antenna), from footprint keep-out zone
-NOTCH = (191.0, 64.0, 78.2)   # x start, y top, y bottom (to the front edge x=200)
+NOTCH = (191.0, 67.0, 81.2)   # x start, y top, y bottom (to the front edge x=200)
 
 
 def outline(board):
@@ -150,6 +166,38 @@ def outline(board):
     pts = [(x1, y1), (x2, y1), (x2, ny1), (nx, ny1), (nx, ny2), (x2, ny2), (x2, y2), (x1, y2), (x1, y1)]
     for a, b in zip(pts, pts[1:]):
         seg(board, a[0], a[1], b[0], b[1])
+
+
+PICO_PIN = {1: '0', 2: '1', 3: 'G', 4: '2', 5: '3', 6: '4', 7: '5', 8: 'G', 9: '6', 10: '7', 11: '8', 12: '9',
+            13: 'G', 14: '10', 15: '11', 16: '12', 17: '13', 18: 'G', 19: '14', 20: '15', 21: '16', 22: '17',
+            23: 'G', 24: '18', 25: '19', 26: '20', 27: '21', 28: 'G', 29: '22', 30: 'RN', 31: '26', 32: '27',
+            33: 'G', 34: '28', 35: 'VR', 36: '3V', 37: 'EN', 38: 'G', 39: 'VS', 40: 'VB'}
+
+
+def short(net):
+    n = net.lstrip('/')
+    if n.startswith('~{') and n.endswith('}'):
+        n = '/' + n[2:-1]
+    return n
+
+
+def pin_labels(board, nets):
+    """Silkscreen labels next to every pin of the measurement headers."""
+    # Pico parallel headers: GPIO numbers (as printed on the Pico), horizontal, 2-3 chars
+    for ref, (x0, y0, _), dy, pmap in (('J3', PLACE['J3'], 2.35, lambda i: i),
+                                       ('J4', PLACE['J4'], -2.3, lambda i: 41 - i)):
+        for i in range(1, 21):
+            text(board, PICO_PIN[pmap(i)], x0 + 2.54 * (i - 1), y0 + dy, 0.8, thick=0.12)
+    text(board, 'GP', 148.9, PLACE['J3'][1] + 2.35, 0.8, thick=0.12, justify='right')
+    text(board, 'GP', 148.9, PLACE['J4'][1] - 2.3, 0.8, thick=0.12, justify='right')
+    # bus headers: signal names, rotated, above the row
+    for ref in ('J5', 'J6', 'J7', 'J8'):
+        x0, y0, _ = PLACE[ref]
+        i = 1
+        while (ref, str(i)) in nets:
+            t = text(board, short(nets[(ref, str(i))]), x0 + 2.54 * (i - 1), y0 - 1.6, 0.8, thick=0.12, rot=90,
+                     justify='left')
+            i += 1
 
 
 def main():
@@ -169,6 +217,12 @@ def main():
         fp.SetReference(ref)
         fp.SetValue(c['value'])
         fp.SetPath(pcbnew.KIID_PATH(c['path']))
+        for k, v in c['fields'].items():
+            if k not in ('Footprint', 'Datasheet', 'Description') and isinstance(v, str):
+                fp.SetField(k, v)
+                fld = fp.GetField(k)
+                if fld:
+                    fld.SetVisible(False)
         board.Add(fp)
         if ref in DECOUPLE:
             x, y, rot = decouple_pos(DECOUPLE[ref])
@@ -183,13 +237,14 @@ def main():
             if n:
                 pad.SetNet(netinfo[n])
     outline(board)
+    pin_labels(board, nets)
 
     # texts
     text(board, 'SAPI-1  DPI-1', 112.0, 56.0, 3.0, thick=0.5)
     text(board, 'Raspberry Pi Pico 2 W interface', 112.0, 60.5, 1.5)
     text(board, 'rev 1.0  2026-10  8bity.cz', 112.0, 63.8, 1.2, thick=0.18)
     text(board, 'SBERNICE', 69.0, 170.0, 1.2, rot=90, thick=0.18)
-    text(board, 'anténa', 196.5, 71.1, 1.0, rot=90, thick=0.15)
+    text(board, 'anténa', 196.5, 74.1, 1.0, rot=90, thick=0.15)
 
     path = os.path.join(ROOT, 'DPI-1.kicad_pcb')
     apply_rules(board)
