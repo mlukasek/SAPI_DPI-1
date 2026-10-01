@@ -32,7 +32,7 @@ Pico 2 W má jen 26 volných GPIO (GP23–25 a GP29 používá WiFi modul). Adre
 | U7 | 74HCT574 | → A0–A7 (bus master) | D = PB0–7 | – | ~MASTER, CLK = CLK_AL (GP19) |
 | U8 | 74HCT574 | → A8–A15 (bus master) | D = PB0–7 | – | ~MASTER, CLK = CLK_AH (GP20) |
 | U9 | 74HCT273 | řídicí latch (viz níže) | D = PB0–7 | – | CLK = CLK_CTL (GP21), /MR = ~POR z U12 |
-| U12 | MCP100-450DI/TO (TO-92) | supervisor +5 V: ~POR = L při +5V < 4,5 V a ~350 ms po náběhu | | | |
+| U12 | MCP100-450DI/TO (TO-92) | supervisor +5 V: ~POR = L při +5V < ~4,38 V a ~350 ms po náběhu | | | |
 | U10 | 74LS05 | OC: ~MASTER, /HOLD, /RTL, /INT0, /INT1, RDY | | | |
 | U11 | 74LS05 | OC: MAP1, MAP2 (4 hradla rezerva) | | | |
 
@@ -217,3 +217,14 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 - **RP2350-E9:** na PB (GP0–7) nezapínat vnitřní pull-down, PB je ve stavu Z, když není povolen žádný buffer.
 - Pro rychlost použít INPUT_SYNC_BYPASS na vstupech sběrnice (jinak přidává 2 takty zpoždění).
 - SD karta: hardwarové SPI1 (GP26 SCK, GP27 TX, GP28 RX), CS trvale aktivní.
+
+## Úpravy rozmístění (USB, název karty, BOM)
+
+- **Prostor před USB konektorem Pico je volný** (x ~110–148, y ~66–82). Kabel jde z Pico směrem dovnitř
+  karty ve výšce ~12–15 mm. C2, R1 a R2 jsou přesunuté pod Pico, lišty sběrnice J5–J8 k horní hraně.
+- **Název karty „DPI-1“** je na potisku svisle podél sběrnicové hrany nad konektorem FRB, jako na původních
+  deskách (AND-1Z, AND-1Z/89).
+- Popis desky (SAPI-1 DPI-1, rev, 8bity.cz) je vpravo dole.
+- Elektrolyty C1 a C2 mají footprint s roztečí 2,0 mm (běžné 5mm elektrolyty).
+- Symboly ve schématu mají pole **Manufacturer, MPN, Mouser**. BOM pro Mouser: `production/DPI-1_BOM_Mouser.csv`
+  (`python tools/gen_bom.py`), včetně patic, dutinkových lišt a propojek.

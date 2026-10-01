@@ -45,12 +45,12 @@ PLACE = {
     # power
     'C1': (71.5, 96.0, 270),
     'D1': (145.0, 55.0, 180),
-    'C2': (143.0, 67.0, 270),
+    'C2': (150.0, 110.0, 0),
     # pull-ups / pull-downs
     'RN1': (155.0, 93.5, 0),
-    'RN2': (113.0, 85.0, 0),
-    'R1': (130.0, 78.0, 0),
-    'R2': (130.0, 72.0, 0),
+    'RN2': (112.0, 85.0, 0),
+    'R1': (148.0, 100.0, 0),
+    'R2': (148.0, 104.0, 0),
     # power-on reset supervisor
     'U12': (141.0, 150.0, 0),
     # SD card at the front edge (below the Pico, leaving a routing channel under the Pico end)
@@ -70,12 +70,12 @@ PLACE = {
     'J3': (150.0, 88.08, 90),     # pin i = Pico pin i (1..20), 5.08 mm from the socket row (Dupont)
     'J4': (150.0, 60.14, 90),     # pin i = Pico pin 41-i (40..21)
     # bus side headers
-    'J5': (70.0, 70.0, 90),
-    'J6': (103.0, 70.0, 90),
-    'J7': (70.0, 77.5, 90),
-    'J8': (103.0, 77.5, 90),
+    'J5': (66.0, 56.0, 90),
+    'J6': (100.0, 56.0, 90),
+    'J7': (66.0, 63.5, 90),
+    'J8': (100.0, 63.5, 90),
     # test loops
-    'TP1': (64.0, 61.0, 0), 'TP2': (72.0, 61.0, 0), 'TP3': (80.0, 61.0, 0), 'TP4': (186.0, 186.0, 0),
+    'TP1': (59.5, 57.0, 0), 'TP2': (59.5, 62.5, 0), 'TP3': (59.5, 68.0, 0), 'TP4': (186.0, 186.0, 0),
 }
 # decoupling capacitors: pad 1 next to VCC pin, pad 2 (GND) 5 mm away
 DECOUPLE = {'C3': 'U1', 'C4': 'U2', 'C5': 'U3', 'C6': 'U4', 'C7': 'U5', 'C8': 'U6',
@@ -104,8 +104,7 @@ def netlist():
         fields = {}
         fl = find(c, 'fields')
         for f in (findall(fl, 'field') if fl else []):
-            if len(f) > 2:
-                fields[find(f, 'name')[1] if find(f, 'name') else f[1]] = f[-1]
+            fields[find(f, 'name')[1]] = f[-1] if len(f) > 2 else ''
         comps[ref] = dict(value=find(c, 'value')[1], fp=find(c, 'footprint')[1], path=sp + ts, fields=fields)
     nets = {}
     for n in findall(find(t, 'nets'), 'net'):
@@ -240,10 +239,13 @@ def main():
     pin_labels(board, nets)
 
     # texts
-    text(board, 'SAPI-1  DPI-1', 112.0, 56.0, 3.0, thick=0.5)
-    text(board, 'Raspberry Pi Pico 2 W interface', 112.0, 60.5, 1.5)
-    text(board, 'rev 1.0  2026-10  8bity.cz', 112.0, 63.8, 1.2, thick=0.18)
+    text(board, 'SAPI-1  DPI-1', 157.0, 172.0, 3.0, thick=0.5)
+    text(board, 'Raspberry Pi Pico 2 W interface', 157.0, 176.5, 1.5)
+    text(board, 'rev 1.0  2026-10  8bity.cz', 157.0, 179.8, 1.2, thick=0.18)
+    text(board, 'USB', 124.0, 74.1, 1.2, thick=0.18)
     text(board, 'SBERNICE', 69.0, 170.0, 1.2, rot=90, thick=0.18)
+    # card name along the bus edge above the connector, like the original SAPI cards (AND-1Z ...)
+    text(board, 'DPI-1', 53.2, 62.0, 3.0, rot=-90, thick=0.5)
     text(board, 'anténa', 196.5, 74.1, 1.0, rot=90, thick=0.15)
 
     path = os.path.join(ROOT, 'DPI-1.kicad_pcb')

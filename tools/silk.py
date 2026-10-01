@@ -74,10 +74,11 @@ def main():
         elif r in ('J5', 'J6', 'J7', 'J8'):
             fixed = (cx - 1.6, cy, 'r')
         elif r.startswith('TP'):
-            fixed = (cx, cy - 2.4, 'c')
+            fixed = (cx + 1.6, cy - 2.6, 'l')
         if fixed:
             ref.SetTextAngleDegrees(0)
-            ref.SetHorizJustify({'r': pcbnew.GR_TEXT_H_ALIGN_RIGHT, 'c': pcbnew.GR_TEXT_H_ALIGN_CENTER}[fixed[2]])
+            ref.SetHorizJustify({'r': pcbnew.GR_TEXT_H_ALIGN_RIGHT, 'c': pcbnew.GR_TEXT_H_ALIGN_CENTER,
+                                 'l': pcbnew.GR_TEXT_H_ALIGN_LEFT}[fixed[2]])
             ref.SetPosition(pcbnew.VECTOR2I(mm(fixed[0]), mm(fixed[1])))
             placed.append(box(ref.GetBoundingBox(), 0.1))
             continue

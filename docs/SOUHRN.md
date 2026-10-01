@@ -55,7 +55,7 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
   | U9 | HCT273 | řídicí latch |
   | U10, U11 | LS05 | OC výstupy |
 
-- **Řídicí latch U9 (Q0..Q7):** MASTER, HOLD, RTL, INT0, INT1, MAP1, MAP2, LED. Nuluje ho supervisor U12 (MCP100-450): při +5V < 4,5 V a ~350 ms po zapnutí.
+- **Řídicí latch U9 (Q0..Q7):** MASTER, HOLD, RTL, INT0, INT1, MAP1, MAP2, LED. Nuluje ho supervisor U12 (MCP100-450): při +5V < ~4,38 V a ~350 ms po zapnutí.
 - **Stavový registr U6 (PB0..7):** /RES, /HLDA, /AEN, MAP1, MAP2, ~BTN, CFG1, CFG2.
 - **Bus master:** JP3 na ARB-1C musí být v poloze /AEN (2–3). To je standardní poloha pro JPR-1V v X1: 8282 se při HOLD odpojí.
   Poloha 1–2 drží výstupy 8282 trvale v Z a je určena pro CPU desky v běžném slotu.

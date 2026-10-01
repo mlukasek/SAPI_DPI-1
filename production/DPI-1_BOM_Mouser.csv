@@ -1,0 +1,29 @@
+﻿Mouser Part Number,Manufacturer,Manufacturer Part Number,Quantity,Description,References
+358-SC1634,Raspberry Pi,SC1634 (Pico 2 WH),1,Raspberry Pi Pico 2 WH (s kolíkovými lištami),A1
+667-EEU-FR1E470,Panasonic,EEU-FR1E470,1,"Elektrolyt 47u/25V 5x11, rozteč 2,0",C1
+667-EEU-FR1H100,Panasonic,EEU-FR1H100,1,"Elektrolyt 10u/50V 5x11, rozteč 2,0",C2
+80-C322C104K5R,KEMET,C322C104K5R5TA,12,"Keramický 100n/50V X7R, rozteč 5,08","C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C15"
+863-1N5817G,onsemi,1N5817G,1,1N5817,D1
+604-WP710A10GD,Kingbright,WP710A10GD,1,LED zelená (uživ.),D3
+604-WP710A10YD,Kingbright,WP710A10YD,1,LED žlutá (napájení),D4
+,Tesla,TY 517 62 11,1,"Konektor FRB 62 pin vidlice úhlová – sehnat jinde (vintage, např. ave-electro.cz)",J1
+538-104031-0811,Molex,104031-0811,1,"microSD (SPI, CS=GND)",J2
+603-MFR-25FBF52-1K,Yageo,MFR-25FBF52-1K,2,1k,"R1,R4"
+603-MFR-25FBF52-4K7,Yageo,MFR-25FBF52-4K7,1,4k7,R2
+603-MFR-25FBF52-680R,Yageo,MFR-25FBF52-680R,1,680,R5
+652-4609X-1LF-10K,Bourns,4609X-101-103LF,1,10k,RN1
+652-4605X-1LF-4.7K,Bourns,4605X-101-472LF,1,4k7,RN2
+652-4605X-1LF-10K,Bourns,4605X-101-103LF,1,10k,RN3
+653-B3F-3150,Omron,B3F-3150,2,"Tlačítko pravoúhlé (RESET Pico, BTN)","SW1,SW2"
+534-5000,Keystone,5000,2,"Měřicí očko červené (+5V, +3V3)","TP1,TP2"
+534-5001,Keystone,5001,2,Měřicí očko černé (GND),"TP3,TP4"
+595-SN74LVC245AN,Texas Instruments,SN74LVC245AN,6,SN74LVC245AN,"U1,U2,U3,U4,U5,U6"
+595-SN74LS05N,Texas Instruments,SN74LS05N,2,74LS05,"U10,U11"
+579-MCP100-450DI/TO,Microchip,MCP100-450DI/TO,1,MCP100-450DI/TO,U12
+595-CD74HCT574E,Texas Instruments,CD74HCT574E,2,74HCT574,"U7,U8"
+595-CD74HCT273E,Texas Instruments,CD74HCT273E,1,74HCT273,U9
+710-61304011121,Würth Elektronik,61304011121,3,"Kolíková lišta 1x40 2,54 mm, lámací (86 pinů potřeba)","J3,J4,J5,J6,J7,J8,JP1,JP2"
+571-1-2199298-6,TE Connectivity,1-2199298-6,9,Patice DIP-20 300 mil,U1-U9
+571-1-2199298-3,TE Connectivity,1-2199298-3,2,Patice DIP-14 300 mil,"U10,U11"
+200-SSW12001GS,Samtec,SSW-120-01-G-S,2,"Dutinková lišta 1x20 2,54 mm (patice Pico)",A1
+200-SNT100BKT,Samtec,SNT-100-BK-T,2,"Propojka (jumper) 2,54 mm","JP1,JP2"

@@ -22,7 +22,18 @@
 - Vrtání: Excellon mm, `DPI-1-PTH.drl` (prokovené), `DPI-1-NPTH.drl` (2× M1,6 pro konektor FRB)
 - Mapy vrtání (`*-drl_map.gbr`), job file
 
-Osazení se dělá ručně (vše THT, jen microSD SMD), BOM viz `docs/DPI-1_BOM.csv`.
+Osazení se dělá ručně (vše THT, jen microSD SMD).
+
+## BOM pro Mouser
+
+`DPI-1_BOM_Mouser.csv` se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/). Obsahuje i díly, které
+nejsou ve schématu: patice DIP, dutinkové lišty pod Pico a propojky. Generuje se skriptem
+`python tools/gen_bom.py` z polí Manufacturer, MPN a Mouser ve schématu.
+
+- Objednací čísla byla ověřena vyhledáváním 2026-10. Některá (CD74HCT273E, SC1634, odporové sítě Bourns, Yageo
+  4k7/680R) jen podle shodné řady, potvrdí je košík Mouseru.
+- Konektor FRB TY 517 62 11 Mouser nemá, je třeba ho sehnat jinde.
+- Elektrolyty 5 mm mají rozteč 2,0 mm, footprint je na to upravený.
 
 Regenerace (KiCad 10):
 ```

@@ -126,6 +126,40 @@ def eff(size=1.27, justify=None, hide=False):
     return e
 
 
+# ref -> (Manufacturer, MPN, Mouser PN)   (Mouser numbers verified 2026-10, see docs/navrh.md)
+HDR = ('Würth Elektronik', '61304011121 (lámací lišta 1x40)', '710-61304011121')
+PARTS = {}
+for _r in ('U1', 'U2', 'U3', 'U4', 'U5', 'U6'):
+    PARTS[_r] = ('Texas Instruments', 'SN74LVC245AN', '595-SN74LVC245AN')
+for _r in ('U7', 'U8'):
+    PARTS[_r] = ('Texas Instruments', 'CD74HCT574E', '595-CD74HCT574E')
+PARTS['U9'] = ('Texas Instruments', 'CD74HCT273E', '595-CD74HCT273E')
+for _r in ('U10', 'U11'):
+    PARTS[_r] = ('Texas Instruments', 'SN74LS05N', '595-SN74LS05N')
+PARTS['U12'] = ('Microchip', 'MCP100-450DI/TO', '579-MCP100-450DI/TO')
+PARTS['A1'] = ('Raspberry Pi', 'SC1634 (Pico 2 WH)', '358-SC1634')
+PARTS['J1'] = ('Tesla', 'TY 517 62 11', '')
+PARTS['J2'] = ('Molex', '104031-0811', '538-104031-0811')
+for _r in ('J3', 'J4', 'J5', 'J6', 'J7', 'J8', 'JP1', 'JP2'):
+    PARTS[_r] = HDR
+PARTS['TP1'] = PARTS['TP2'] = ('Keystone', '5000', '534-5000')
+PARTS['TP3'] = PARTS['TP4'] = ('Keystone', '5001', '534-5001')
+PARTS['SW1'] = PARTS['SW2'] = ('Omron', 'B3F-3150', '653-B3F-3150')
+PARTS['D1'] = ('onsemi', '1N5817G', '863-1N5817G')
+PARTS['D3'] = ('Kingbright', 'WP710A10GD', '604-WP710A10GD')
+PARTS['D4'] = ('Kingbright', 'WP710A10YD', '604-WP710A10YD')
+PARTS['R1'] = PARTS['R4'] = ('Yageo', 'MFR-25FBF52-1K', '603-MFR-25FBF52-1K')
+PARTS['R2'] = ('Yageo', 'MFR-25FBF52-4K7', '603-MFR-25FBF52-4K7')
+PARTS['R5'] = ('Yageo', 'MFR-25FBF52-680R', '603-MFR-25FBF52-680R')
+PARTS['RN1'] = ('Bourns', '4609X-101-103LF', '652-4609X-1LF-10K')
+PARTS['RN2'] = ('Bourns', '4605X-101-472LF', '652-4605X-1LF-4.7K')
+PARTS['RN3'] = ('Bourns', '4605X-101-103LF', '652-4605X-1LF-10K')
+PARTS['C1'] = ('Panasonic', 'EEU-FR1E470', '667-EEU-FR1E470')
+PARTS['C2'] = ('Panasonic', 'EEU-FR1H100', '667-EEU-FR1H100')
+for _i in list(range(3, 14)) + [15]:
+    PARTS['C%d' % _i] = ('KEMET', 'C322C104K5R5TA', '80-C322C104K5R')
+
+
 def add_symbol(lib_id, ref, value, x, y, rot=0, unit=1, fp='', props=None, ref_at=None, val_at=None,
                in_bom=True, hide_val=False, fields_hidden=False):
     if lib_id not in used_libs:
@@ -143,7 +177,10 @@ def add_symbol(lib_id, ref, value, x, y, rot=0, unit=1, fp='', props=None, ref_a
               eff(justify=va[2] if len(va) > 2 else None, hide=hide_val or fields_hidden)])
     e.append([S('property'), 'Footprint', fp, [S('at'), x, y, 0], eff(hide=True)])
     e.append([S('property'), 'Datasheet', '', [S('at'), x, y, 0], eff(hide=True)])
-    for kk, vv in (props or {}).items():
+    props = dict(props or {})
+    if ref in PARTS:
+        props.update(zip(('Manufacturer', 'MPN', 'Mouser'), PARTS[ref]))
+    for kk, vv in props.items():
         e.append([S('property'), kk, vv, [S('at'), x, y, 0], eff(hide=True)])
     for num in sym_pins(lib_id):
         e.append([S('pin'), num, [S('uuid'), uid(*k, 'pin', num)]])
@@ -252,7 +289,7 @@ FP_DIP20 = 'Package_DIP:DIP-20_W7.62mm_Socket'
 FP_DIP14 = 'Package_DIP:DIP-14_W7.62mm_Socket'
 FP_R = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'
 FP_C = 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm'
-FP_CP = 'Capacitor_THT:CP_Radial_D5.0mm_P2.50mm'
+FP_CP = 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm'
 G = 2.54
 
 BUSNET = {
@@ -379,7 +416,7 @@ def build():
     place('Power_Supervisor:MCP100-450D', 'U12', 'MCP100-450DI/TO', 251.46, 246.38,
           {'1': '~{POR}', '2': '+5V', '3': 'GND'}, fp='Package_TO_SOT_THT:TO-92_Inline',
           ref_at=(245.11, 243.84, 'right'), val_at=(245.11, 248.92, 'right'))
-    add_text('POR: nulování latche U9 (+5V < 4,5 V, po náběhu ~350 ms)', 248.92, 227.33)
+    add_text('POR: nulování latche U9 (+5V < 4,38 V, po náběhu ~350 ms)', 248.92, 227.33)
 
     # ---- pull-ups / pull-downs
     rn1 = {'1': '+3V3', '2': '~{OE_AL}', '3': '~{OE_AH}', '4': '~{OE_D}', '5': '~{OE_ST}', '6': '~{BTN}',
