@@ -19,7 +19,7 @@
 ## Obsah
 
 - Gerber: F/B Cu, F/B Mask, F/B Silkscreen (s odečtenou maskou), F/B Paste, Edge.Cuts (Protel přípony, bez X2)
-- Vrtání: Excellon mm, `DPI-1-PTH.drl` (prokovené), `DPI-1-NPTH.drl` (2× M1,6 konektor, 4× Ø3 montážní)
+- Vrtání: Excellon mm, `DPI-1-PTH.drl` (prokovené), `DPI-1-NPTH.drl` (2× M1,6 pro konektor FRB)
 - Mapy vrtání (`*-drl_map.gbr`), job file
 
 Osazení se dělá ručně (vše THT, jen microSD SMD), BOM viz `docs/DPI-1_BOM.csv`.

@@ -7,7 +7,7 @@ Deska připojení Raspberry Pi Pico pro počítačový systém SAPI-1.
 ovládat MAP1 a MAP2 a převzít sběrnici jako bus master (/HOLD, /HLDA). Na desce je i slot microSD.
 Logika je v DIL pouzdrech (74LVC245, 74HCT574/273, 74LS05).
 
-![DPI-1](docs/DPI-1_top.png)
+![DPI-1](docs/DPI-1_3d.png)
 
 - Hardware: KiCad 10, projekt `DPI-1.kicad_pro`. Projektová knihovna v `lib/`.
 - **Souhrn a jak navázat: [docs/SOUHRN.md](docs/SOUHRN.md)**
