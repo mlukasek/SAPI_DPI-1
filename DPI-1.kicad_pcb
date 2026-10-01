@@ -5757,7 +5757,7 @@
 		(zone
 			(layers "F.Cu" "B.Cu")
 			(uuid "b9ea6752-47b9-42ed-af28-89d609a165d5")
-			(name "M3 nut keepout 1")
+			(name "Nut keepout 1")
 			(hatch full 0.5)
 			(connect_pads
 				(clearance 0)
@@ -5794,7 +5794,7 @@
 		(zone
 			(layers "F.Cu" "B.Cu")
 			(uuid "650e3e63-7574-41fc-a558-07aef52ea316")
-			(name "M3 nut keepout 2")
+			(name "Nut keepout 2")
 			(hatch full 0.5)
 			(connect_pads
 				(clearance 0)

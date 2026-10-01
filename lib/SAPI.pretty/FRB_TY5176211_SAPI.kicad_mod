@@ -614,7 +614,7 @@
 	)
 	(zone
 		(layers "F.Cu" "B.Cu")
-		(name "M3 nut keepout 1")
+		(name "Nut keepout 1")
 		(hatch full 0.5)
 		(connect_pads
 			(clearance 0)
@@ -680,7 +680,7 @@
 	)
 	(zone
 		(layers "F.Cu" "B.Cu")
-		(name "M3 nut keepout 2")
+		(name "Nut keepout 2")
 		(hatch full 0.5)
 		(connect_pads
 			(clearance 0)
