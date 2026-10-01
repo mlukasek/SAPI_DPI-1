@@ -19,7 +19,7 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
    - Footprint `SAPI:FRB_TY5176211_SAPI`: rozteč 2,5 mm, řady 5 mm, pin 1 je 10 mm od hrany, díry M1,6.
 4. **Schéma `DPI-1.kicad_sch`.** A3, ERC 0 chyb (17 očekávaných varování).
 5. **DPS `DPI-1.kicad_pcb`.**
-   - 2 vrstvy, nařoutováno Freeroutingem na 100 %, GND polygony na obou vrstvách.
+   - 2 vrstvy, naroutováno Freeroutingem na 100 %, GND polygony na obou vrstvách.
    - DRC 0 chyb (2 kosmetická varování potisku u výřezu antény).
 6. **Výstupy v `docs/`.** Schéma PDF, BOM CSV, 3D náhledy top/bottom.
 
