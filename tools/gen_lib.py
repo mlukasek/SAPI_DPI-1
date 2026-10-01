@@ -8,7 +8,7 @@ import os
 from sexpr import Sym as S, dump
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEEPOUT_R = 4.0  # mm, around connector mounting holes
+KEEPOUT_R = 3.0  # mm, around connector mounting holes (M1.6 nut ~3.5 mm across corners)
 
 # pin -> signal name (KiCad overbar syntax), peripheral slot view
 BUS = {
@@ -157,7 +157,7 @@ def gen_footprint():
                     [S('footprints'), S('allowed')]],
                    [S('fill'), [S('thermal_gap'), 0.5], [S('thermal_bridge_width'), 0.5]],
                    [S('polygon'), [S('pts')] + pts]])
-        fp.append([S('fp_circle'), [S('center'), -5.0, y], [S('end'), -5.0 + 3.5, y],
+        fp.append([S('fp_circle'), [S('center'), -5.0, y], [S('end'), -5.0 + 1.75, y],
                    [S('stroke'), [S('width'), 0.1], [S('type'), S('solid')]], [S('fill'), S('no')],
                    [S('layer'), 'B.Fab']])
     fp.append([S('embedded_fonts'), S('no')])

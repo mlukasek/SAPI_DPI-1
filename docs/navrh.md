@@ -138,7 +138,7 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
   (OC výstup U11 + čtení U6) a DAT3 microSD na GND.
 - DRC: 0 chyb, 2 varování. Potisk obrysu Pico zasahuje do výřezu pro anténu (kosmetické).
 - Montážní díry konektoru FRB: šrouby M1,6 (díry NPTH 2,0 mm), zespodu se utahuje matice, proto je ve footprintu kolem obou děr keepout
-  r = 4 mm (F.Cu i B.Cu: žádné cesty, prokovy ani polygon).
+  r = 3 mm (F.Cu i B.Cu: žádné cesty, prokovy ani polygon).
 - microSD (J2) je otvorem k přední hraně, karta vyčnívá asi 3 mm za hranu desky.
 - Výstupy v `docs/`: `DPI-1_schema.pdf`, `DPI-1_BOM.csv`, `DPI-1_top.png`, `DPI-1_bottom.png`.
 
@@ -151,3 +151,18 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
   Případně pro emulaci paměti TURBO vypnout.
 - [ ] Mechanika: výška Pico v patici (~14 mm) vůči rozteči slotů 20 mm. Přístup k USB (konektor Pico míří dovnitř karty).
 - [ ] Před výrobou: gerbery a vrtací data (`kicad-cli pcb export gerbers/drill`), kontrola v prohlížeči.
+
+## Poznámky k volbě součástek
+
+- **Napájecí cesty** (+5V, +3V3, VSYS, GND) mají 0,6 mm. To unese přes 1 A při oteplení 10 °C, odběr desky je
+  odhadem do 0,5 A (Pico 2 W s WiFi špičkově ~300 mA, SD karta ~100 mA, logika desítky mA). GND je navíc
+  rozlitý na obou vrstvách.
+- **HCT místo LS u U7, U8, U9** ('574/'273):
+  - Jejich vstupy budí Pico 3,3 V přes sdílenou sběrnici PB. HCT má vstupy CMOS s TTL prahy, tedy nulový
+    vstupní proud. LS by každou linku PB zatěžoval proudem až 0,4 mA v úrovni L.
+  - Hodiny CLK_AL/AH/CTL drží v klidu v L pull-down 4k7. U LS vstupu by proud 0,4 mA × 4k7 dal ~1,9 V,
+    tedy neplatnou úroveň. Pull-down by musel být pod 1k.
+  - POR (10k/10µ) na /MR U9 funguje jen s CMOS vstupem. LS vstup by přes 10k nikdy nestáhl do L.
+  - Výstupy HCT jsou rail-to-rail 5 V a pro TTL vstupy karet na sběrnici stačí.
+- **74LS05** zůstává LS, protože open-collector inverter v řadě HCT běžně v DIL není. Jeho vstupy
+  (WAIT z Pico s pull-downem 1k, výstupy U9) jsou na to dimenzované.
