@@ -8,6 +8,7 @@ import os
 from sexpr import Sym as S, dump
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KEEPOUT_R = 4.0  # mm, around connector mounting holes
 
 # pin -> signal name (KiCad overbar syntax), peripheral slot view
 BUS = {
@@ -142,6 +143,23 @@ def gen_footprint():
     for y in (-5.0, 80.0):
         fp.append([S('pad'), '', S('np_thru_hole'), S('circle'), [S('at'), -5.0, y], [S('size'), 2.0, 2.0],
                    [S('drill'), 2.0], [S('layers'), '*.Cu', '*.Mask']])
+    # keep-out around the mounting holes: an M3 nut (washer up to 7 mm) is tightened from the
+    # solder side, no tracks / vias / copper pour within r = 4 mm on both layers
+    import math
+    for i, y in enumerate((-5.0, 80.0)):
+        pts = [[S('xy'), round(-5.0 + KEEPOUT_R * math.cos(a * math.pi / 16), 4),
+                round(y + KEEPOUT_R * math.sin(a * math.pi / 16), 4)] for a in range(32)]
+        fp.append([S('zone'), [S('layers'), 'F.Cu', 'B.Cu'], [S('name'), 'M3 nut keepout %d' % (i + 1)],
+                   [S('hatch'), S('full'), 0.5], [S('connect_pads'), [S('clearance'), 0]],
+                   [S('min_thickness'), 0.25],
+                   [S('keepout'), [S('tracks'), S('not_allowed')], [S('vias'), S('not_allowed')],
+                    [S('pads'), S('allowed')], [S('copperpour'), S('not_allowed')],
+                    [S('footprints'), S('allowed')]],
+                   [S('fill'), [S('thermal_gap'), 0.5], [S('thermal_bridge_width'), 0.5]],
+                   [S('polygon'), [S('pts')] + pts]])
+        fp.append([S('fp_circle'), [S('center'), -5.0, y], [S('end'), -5.0 + 3.5, y],
+                   [S('stroke'), [S('width'), 0.1], [S('type'), S('solid')]], [S('fill'), S('no')],
+                   [S('layer'), 'B.Fab']])
     fp.append([S('embedded_fonts'), S('no')])
     d = os.path.join(ROOT, 'lib', 'SAPI.pretty')
     os.makedirs(d, exist_ok=True)
