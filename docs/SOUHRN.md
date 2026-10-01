@@ -55,7 +55,7 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
   | U9 | HCT273 | řídicí latch |
   | U10, U11 | LS05 | OC výstupy |
 
-- **Řídicí latch U9 (Q0..Q7):** MASTER, HOLD, RTL, INT0, INT1, MAP1, MAP2, LED. Po zapnutí se vynuluje (RC obvod POR).
+- **Řídicí latch U9 (Q0..Q7):** MASTER, HOLD, RTL, INT0, INT1, MAP1, MAP2, LED. Nuluje ho supervisor U12 (MCP100-450): při +5V < 4,5 V a ~350 ms po zapnutí.
 - **Stavový registr U6 (PB0..7):** /RES, /HLDA, /AEN, MAP1, MAP2, ~BTN, CFG1, CFG2.
 - **Bus master:** JP3 na ARB-1C musí být v poloze /AEN (2–3). To je standardní poloha pro JPR-1V v X1: 8282 se při HOLD odpojí.
   Poloha 1–2 drží výstupy 8282 trvale v Z a je určena pro CPU desky v běžném slotu.
@@ -72,7 +72,7 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
    Pro autorouting lze použít Freerouting:
    - Freerouting 2.4.x potřebuje **Javu 25** (např. přenosná Temurin JRE).
    - V DPS: File → Export → Specctra DSN, pak `java -jar freerouting.jar -de x.dsn -do x.ses`, pak File → Import → Specctra Session.
-5. Netclassy (Default 0,25 mm, Power 0,6 mm pro +5V, +3V3, GND, /VSYS) jsou v `DPI-1.kicad_pro`.
+5. Netclassy (Default 0,25 mm, Power 0,6 mm pro +3V3 a GND, Power5V 1,0 mm pro +5V a /VSYS) jsou v `DPI-1.kicad_pro`.
    Skripty je nastavují přes `tools/rules.py`.
 6. Pro Claude Code: kontext je v `CLAUDE.md` a v `docs/`.
 

@@ -51,10 +51,8 @@ PLACE = {
     'RN2': (170.0, 55.5, 0),
     'R1': (123.0, 80.0, 0),
     'R2': (103.0, 80.0, 0),
-    # power-on reset
-    'R3': (140.0, 148.0, 270),
-    'D2': (145.0, 148.0, 270),
-    'C14': (142.5, 166.0, 270),
+    # power-on reset supervisor
+    'U12': (141.0, 150.0, 0),
     # SD card at the front edge (below the Pico, leaving a routing channel under the Pico end)
     'J2': (193.5, 124.0, 270),   # card opening at the front edge, card sticks out ~3 mm
     'RN3': (165.0, 112.0, 0),

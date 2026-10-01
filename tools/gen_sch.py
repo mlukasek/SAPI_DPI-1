@@ -375,15 +375,11 @@ def build():
               ref_at=(x + 2.54, y - 1.27, 'left'), val_at=(x + 2.54, y + 1.27, 'left'))
     add_text('Blokování U1-U6 (+3V3), U7-U11 (+5V)', 309.88, 189.23)
 
-    # ---- power-on reset of control latch
-    place('Device:R', 'R3', '10k', 254.0, 236.22, {'1': '+5V', '2': '~{POR}'}, fp=FP_R,
-          ref_at=(256.54, 234.95, 'left'), val_at=(256.54, 237.49, 'left'))
-    place('Device:C_Polarized', 'C14', '10u/10V', 254.0, 256.54, {'1': '~{POR}', '2': 'GND'}, fp=FP_CP,
-          ref_at=(256.54, 255.27, 'left'), val_at=(256.54, 257.81, 'left'))
-    place('Device:D', 'D2', '1N4148', 241.3, 246.38, {'1': '+5V', '2': '~{POR}'}, rot=90,
-          fp='Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal', ref_at=(236.22, 245.11, 'right'),
-          val_at=(236.22, 247.65, 'right'))
-    add_text('POR: nulování latche U9 po zapnutí', 248.92, 227.33)
+    # ---- power-on reset of control latch: supervisor MCP100-450 (TO-92 'D' bondout: RST, VDD, VSS)
+    place('Power_Supervisor:MCP100-450D', 'U12', 'MCP100-450DI/TO', 251.46, 246.38,
+          {'1': '~{POR}', '2': '+5V', '3': 'GND'}, fp='Package_TO_SOT_THT:TO-92_Inline',
+          ref_at=(245.11, 243.84, 'right'), val_at=(245.11, 248.92, 'right'))
+    add_text('POR: nulování latche U9 (+5V < 4,5 V, po náběhu ~350 ms)', 248.92, 227.33)
 
     # ---- pull-ups / pull-downs
     rn1 = {'1': '+3V3', '2': '~{OE_AL}', '3': '~{OE_AH}', '4': '~{OE_D}', '5': '~{OE_ST}', '6': '~{BTN}',

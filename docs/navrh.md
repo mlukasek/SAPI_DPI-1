@@ -31,11 +31,12 @@ Pico 2 W má jen 26 volných GPIO (GP23–25 a GP29 používá WiFi modul). Adre
 | U6 | 74LVC245 | stav: /RES, /HLDA, /AEN, MAP1, MAP2, ~BTN, CFG1, CFG2 | PB0–7 | 3V3 | ~OE_ST (GP22) |
 | U7 | 74HCT574 | → A0–A7 (bus master) | D = PB0–7 | – | ~MASTER, CLK = CLK_AL (GP19) |
 | U8 | 74HCT574 | → A8–A15 (bus master) | D = PB0–7 | – | ~MASTER, CLK = CLK_AH (GP20) |
-| U9 | 74HCT273 | řídicí latch (viz níže) | D = PB0–7 | – | CLK = CLK_CTL (GP21), /MR = ~POR |
+| U9 | 74HCT273 | řídicí latch (viz níže) | D = PB0–7 | – | CLK = CLK_CTL (GP21), /MR = ~POR z U12 |
+| U12 | MCP100-450DI/TO (TO-92) | supervisor +5 V: ~POR = L při +5V < 4,5 V a ~350 ms po náběhu | | | |
 | U10 | 74LS05 | OC: ~MASTER, /HOLD, /RTL, /INT0, /INT1, RDY | | | |
 | U11 | 74LS05 | OC: MAP1, MAP2 (4 hradla rezerva) | | | |
 
-### Řídicí latch U9 (74HCT273, po zapnutí vynulován RC obvodem)
+### Řídicí latch U9 (74HCT273, nulovaný supervisorem U12 MCP100-450)
 
 | Bit | Signál | Význam při log. 1 |
 |---|---|---|
@@ -118,7 +119,7 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 ## Napájení
 
 - +5 V ze sběrnice (piny 15–18), GND (19, 20, 53, 54). ±12 V, −5 V ani S3–S6 se nepoužívají.
-- Na 5 V: U7, U8, U9, U10, U11, pull-up ~MASTER a POR.
+- Na 5 V: U7, U8, U9, U10, U11, U12, pull-up ~MASTER.
 - Na 3V3 z Pico (pin 36, max cca 300 mA): U1–U6, SD karta, pull-upy.
 
 ## Mechanika
@@ -131,7 +132,7 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 
 - Schéma `DPI-1.kicad_sch` (A3, 1 list) a DPS `DPI-1.kicad_pcb` jsou vygenerované skripty v `tools/`.
   Od teď se upravují ručně v KiCadu.
-- DPS: 150 × 140 mm, 2 vrstvy, signály 0,25 mm, napájení (+5V, +3V3, GND, VSYS) 0,6 mm,
+- DPS: 150 × 140 mm, 2 vrstvy, signály 0,25 mm, +5V a VSYS 1,0 mm, +3V3 a GND 0,6 mm,
   prokovy 0,7/0,35 mm (napájení 1,0/0,5 mm), min. šířka 0,15 mm (krk u microSD), GND polygon na obou vrstvách.
   Routing: Freerouting 2.4.1, 100 % spojů.
 - ERC: 0 chyb, 17 varování. Jde o očekávané pin_to_pin: nepoužité vstupy '245 na GND, sdílení MAP1/MAP2
@@ -154,7 +155,7 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 
 ## Poznámky k volbě součástek
 
-- **Napájecí cesty** (+5V, +3V3, VSYS, GND) mají 0,6 mm. To unese přes 1 A při oteplení 10 °C, odběr desky je
+- **Napájecí cesty:** +5V a VSYS mají 1,0 mm, +3V3 a GND 0,6 mm. Už 0,6 mm unese přes 1 A při oteplení 10 °C, odběr desky je
   odhadem do 0,5 A (Pico 2 W s WiFi špičkově ~300 mA, SD karta ~100 mA, logika desítky mA). GND je navíc
   rozlitý na obou vrstvách.
 - **HCT místo LS u U7, U8, U9** ('574/'273):
@@ -162,7 +163,15 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
     vstupní proud. LS by každou linku PB zatěžoval proudem až 0,4 mA v úrovni L.
   - Hodiny CLK_AL/AH/CTL drží v klidu v L pull-down 4k7. U LS vstupu by proud 0,4 mA × 4k7 dal ~1,9 V,
     tedy neplatnou úroveň. Pull-down by musel být pod 1k.
-  - POR (10k/10µ) na /MR U9 funguje jen s CMOS vstupem. LS vstup by přes 10k nikdy nestáhl do L.
   - Výstupy HCT jsou rail-to-rail 5 V a pro TTL vstupy karet na sběrnici stačí.
 - **74LS05** zůstává LS, protože open-collector inverter v řadě HCT běžně v DIL není. Jeho vstupy
   (WAIT z Pico s pull-downem 1k, výstupy U9) jsou na to dimenzované.
+- **Nulování latche U9 po zapnutí** je nutné. Jinak by se 273 probudil v náhodném stavu a dokud ho firmware
+  nepřepíše (stovky ms, nebo vůbec, pokud chybí Pico), mohl by aktivovat MASTER (kolize s CPU), /HOLD, /RTL,
+  INT nebo MAP. Původní RC + dioda byly nahrazeny supervisorem **MCP100-450DI/TO** (TO-92, bondout D:
+  1 = /RST, 2 = VDD, 3 = VSS, push-pull, typicky 350 ms). Nulování ze sběrnicového /RES nebylo zvoleno:
+  bez CPU desky chybí a /RTL by se přes /RES sám zrušil.
+- **Doplňky:**
+  - SW1 resetuje Pico (RUN), spolu s BOOTSEL slouží k nahrání firmwaru.
+  - SW2 je uživatelské tlačítko, JP1 a JP2 konfigurační jumpery. Obojí firmware čte přes U6.
+  - D3 je uživatelská LED (bit Q7 latche U9), D4 indikuje napájení 3,3 V.

@@ -18,9 +18,17 @@ def apply_rules(board):
     nc.SetViaDiameter(mm(1.0))
     nc.SetViaDrill(mm(0.5))
     ns.SetNetclass('Power', nc)
+    n5 = pcbnew.NETCLASS('Power5V')
+    n5.SetTrackWidth(mm(1.0))
+    n5.SetClearance(mm(0.2))
+    n5.SetViaDiameter(mm(1.0))
+    n5.SetViaDrill(mm(0.5))
+    ns.SetNetclass('Power5V', n5)
     ns.ClearNetclassPatternAssignments()
-    for pat in ('+5V', '+3V3', 'GND', '/VSYS'):
+    for pat in ('+3V3', 'GND'):
         ns.SetNetclassPatternAssignment(pat, 'Power')
+    for pat in ('+5V', '/VSYS'):
+        ns.SetNetclassPatternAssignment(pat, 'Power5V')
     ds.m_MinClearance = mm(0.2)
     ds.m_TrackMinWidth = mm(0.15)
     ds.m_ViasMinSize = mm(0.6)
