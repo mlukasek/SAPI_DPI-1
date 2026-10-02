@@ -132,7 +132,7 @@ PARTS = {}
 for _r in ('U1', 'U2', 'U3', 'U4', 'U5', 'U6'):
     PARTS[_r] = ('Texas Instruments', 'SN74LVC245AN', '595-SN74LVC245AN')
 for _r in ('U7', 'U8'):
-    PARTS[_r] = ('Texas Instruments', 'CD74HCT574E', '595-CD74HCT574E')
+    PARTS[_r] = ('Texas Instruments', 'SN74HCT574N', '595-SN74HCT574N')
 PARTS['U9'] = ('Texas Instruments', 'CD74HCT273E', '595-CD74HCT273E')
 for _r in ('U10', 'U11'):
     PARTS[_r] = ('Texas Instruments', 'SN74LS05N', '595-SN74LS05N')
@@ -154,7 +154,7 @@ PARTS['R5'] = ('Yageo', 'MFR-25FBF52-680R', '603-MFR-25FBF52-680R')
 PARTS['RN1'] = ('Bourns', '4609X-101-103LF', '652-4609X-1LF-10K')
 PARTS['RN2'] = ('Bourns', '4605X-101-472LF', '652-4605X-1LF-4.7K')
 PARTS['RN3'] = ('Bourns', '4605X-101-103LF', '652-4605X-1LF-10K')
-PARTS['C1'] = ('Panasonic', 'EEU-FR1E470', '667-EEU-FR1E470')
+PARTS['C1'] = ('Panasonic', 'EEU-FC1E470H', '667-EEU-FC1E470H')
 PARTS['C2'] = ('Panasonic', 'EEU-FR1H100', '667-EEU-FR1H100')
 for _i in list(range(3, 14)) + [15]:
     PARTS['C%d' % _i] = ('KEMET', 'C322C104K5R5TA', '80-C322C104K5R')

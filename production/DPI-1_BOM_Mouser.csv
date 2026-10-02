@@ -1,6 +1,6 @@
 ﻿Mouser Part Number,Manufacturer,Manufacturer Part Number,Quantity,Description,References
 358-SC1634,Raspberry Pi,SC1634 (Pico 2 WH),1,Raspberry Pi Pico 2 WH (s kolíkovými lištami),A1
-667-EEU-FR1E470,Panasonic,EEU-FR1E470,1,"Elektrolyt 47u/25V 5x11, rozteč 2,0",C1
+667-EEU-FC1E470H,Panasonic,EEU-FC1E470H,1,"Elektrolyt 47u/25V 5x11, rozteč 2,0 (Panasonic FC, 105 °C)",C1
 667-EEU-FR1H100,Panasonic,EEU-FR1H100,1,"Elektrolyt 10u/50V 5x11, rozteč 2,0",C2
 80-C322C104K5R,KEMET,C322C104K5R5TA,12,"Keramický 100n/50V X7R, rozteč 5,08","C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C15"
 863-1N5817G,onsemi,1N5817G,1,1N5817,D1
@@ -20,7 +20,7 @@
 595-SN74LVC245AN,Texas Instruments,SN74LVC245AN,6,SN74LVC245AN,"U1,U2,U3,U4,U5,U6"
 595-SN74LS05N,Texas Instruments,SN74LS05N,2,74LS05,"U10,U11"
 579-MCP100-450DI/TO,Microchip,MCP100-450DI/TO,1,MCP100-450DI/TO,U12
-595-CD74HCT574E,Texas Instruments,CD74HCT574E,2,74HCT574,"U7,U8"
+595-SN74HCT574N,Texas Instruments,SN74HCT574N,2,74HCT574,"U7,U8"
 595-CD74HCT273E,Texas Instruments,CD74HCT273E,1,74HCT273,U9
 710-61304011121,Würth Elektronik,61304011121,3,"Kolíková lišta 1x40 2,54 mm, lámací (86 pinů potřeba)","J3,J4,J5,J6,J7,J8,JP1,JP2"
 571-1-2199298-6,TE Connectivity,1-2199298-6,9,Patice DIP-20 300 mil,U1-U9

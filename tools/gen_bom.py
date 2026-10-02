@@ -30,7 +30,7 @@ DESC = {
     '534-5001': 'Měřicí očko černé (GND)',
     '653-B3F-3150': 'Tlačítko pravoúhlé (RESET Pico, BTN)',
     '358-SC1634': 'Raspberry Pi Pico 2 WH (s kolíkovými lištami)',
-    '667-EEU-FR1E470': 'Elektrolyt 47u/25V 5x11, rozteč 2,0',
+    '667-EEU-FC1E470H': 'Elektrolyt 47u/25V 5x11, rozteč 2,0 (Panasonic FC, 105 °C)',
     '667-EEU-FR1H100': 'Elektrolyt 10u/50V 5x11, rozteč 2,0',
     '80-C322C104K5R': 'Keramický 100n/50V X7R, rozteč 5,08',
     '': 'Konektor FRB 62 pin vidlice úhlová – sehnat jinde (vintage, např. ave-electro.cz)',

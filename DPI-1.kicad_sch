@@ -15608,7 +15608,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CD74HCT574E"
+		(property "MPN" "SN74HCT574N"
 			(at 238.76 55.88 0)
 			(effects
 				(font
@@ -15617,7 +15617,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mouser" "595-CD74HCT574E"
+		(property "Mouser" "595-SN74HCT574N"
 			(at 238.76 55.88 0)
 			(effects
 				(font
@@ -16271,7 +16271,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CD74HCT574E"
+		(property "MPN" "SN74HCT574N"
 			(at 238.76 119.38 0)
 			(effects
 				(font
@@ -16280,7 +16280,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mouser" "595-CD74HCT574E"
+		(property "Mouser" "595-SN74HCT574N"
 			(at 238.76 119.38 0)
 			(effects
 				(font
@@ -21481,7 +21481,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "EEU-FR1E470"
+		(property "MPN" "EEU-FC1E470H"
 			(at 284.48 172.72 0)
 			(effects
 				(font
@@ -21490,7 +21490,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mouser" "667-EEU-FR1E470"
+		(property "Mouser" "667-EEU-FC1E470H"
 			(at 284.48 172.72 0)
 			(effects
 				(font

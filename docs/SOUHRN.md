@@ -77,6 +77,14 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - Generování desky: `tools/build_pcb.sh`. Freerouting je deterministický; když zůstane chyba, pomůže nepatrně
   posunout některou součástku a spustit znovu.
 
+## Objednávky (2026-10-02)
+
+- DPS rev 1.0 objednány u JLCPCB, v jedné zásilce s DPI-1L.
+- Součástky objednány u Mouseru, v jednom košíku se sadou pro DPI-1L. Náhrady za díly, které nebyly skladem, jsou už ve schématu i v BOM:
+  - U7, U8: **SN74HCT574N** místo CD74HCT574E. Stejná řada HCT od TI, PDIP-20, přímá náhrada.
+  - C1: **EEU-FC1E470H** místo EEU-FR1E470. Panasonic FC 47 µF/25 V, 5×11 mm, rozteč 2 mm, 105 °C.
+- **Chybí konektor FRB TY 517 6211/62**, Mouser ho nemá.
+
 ## Jak pokračovat na jiném počítači
 
 1. `git clone https://github.com/mlukasek/SAPI_DPI-1` (nebo `git pull`) a otevřít `DPI-1.kicad_pro` v KiCad 10.
