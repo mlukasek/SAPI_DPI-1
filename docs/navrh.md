@@ -154,6 +154,20 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 - [ ] Mechanika: výška Pico v patici (~14 mm) vůči rozteči slotů 20 mm. Přístup k USB (konektor Pico míří dovnitř karty).
 - [ ] Před výrobou: gerbery a vrtací data (`kicad-cli pcb export gerbers/drill`), kontrola v prohlížeči.
 
+### Zjištění při srovnání s DPI-1L (2026-10-17, pro firmware a rev 1.1)
+
+Celý rozbor: `SAPI_DPI-firmware/docs/dpi1.md`.
+
+- [ ] **Latch U9 přežije reset Pico** (pád, watchdog, nahrání firmwaru), nuluje ho jen U12 při náběhu +5 V.
+  Při MASTER = 1 by U4 budil stroby sběrnice z nenastavených GP12–15. Firmware musí U9 vynulovat jako první věc
+  po startu. Rev 1.1: zvážit nulování U9 i při resetu Pico.
+- [ ] **/RTL bez sériového odporu:** LS05 (I_OL 8 mA) vybíjí 20 µF na JPR-1V přes R13 100 Ω, špička až 50 mA, τ ≈ 2 ms.
+  Rev 1.1: 330 Ω do série jako R1 na DPI-1L.
+- [ ] **/RES je jen v U6**, takže chybí hrana pro přerušení. Pulz /RES po /RTL trvá jednotky µs, firmware ho musí
+  chytat častým čtením U6 v PIO.
+- [ ] **Rozpoznání desky firmwarem:** pull-up 10k na GP8–11 a GP22, pull-down 4k7 na GP19–21 (DPI-1L tam má
+  sběrnici). Ověřit měřením na obou deskách.
+
 ## Poznámky k volbě součástek
 
 - **Napájecí cesty:** +5V a VSYS mají 1,0 mm, +3V3 a GND 0,6 mm. Už 0,6 mm unese přes 1 A při oteplení 10 °C, odběr desky je
