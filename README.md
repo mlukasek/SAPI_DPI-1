@@ -21,7 +21,7 @@ Render shora s konektorem FRB dole (`docs/DPI-1_karta.png`) a ikona karty pro we
 - **Firmware:** [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), společný s DPI-1L (překlad
   `-DDPI_BOARD=DPI1`), verze 0.3.0. Deska je od 2026-10-17 oživená a běží v SAPI: emulace karet a Repository API
   (soubory na microSD), Wi-Fi, bus master do celé paměti (nahrání a spuštění programu z PC přes NMI), přerušení /INT0,
-  okno paměti a emulace karty RAM-1V. Repository API a síťová část vycházejí z
+  okno paměti, emulace karty RAM-1V a kontrola, že fyzické karty z `[bench]` v rámu opravdu jsou (`bench check`). Repository API a síťová část vycházejí z
   [MZPico-firmware](https://github.com/MZPico/MZPico-firmware) a Unicardu.
 
 Inspirace: [SAPI_DTR-1](https://github.com/mlukasek/SAPI_DTR-1),
