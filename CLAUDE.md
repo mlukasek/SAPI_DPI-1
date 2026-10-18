@@ -42,5 +42,7 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   `..\SAPI_DPI-firmware` (`-DDPI_BOARD=DPI1`), plán a stav po krocích v jeho `docs/dpi1.md`, měření
   v `docs/mereni.md`. Ověřeno: kontrola desky, U6 (BTN, CFG, /RES, /HLDA, /AEN, MAP), U9 (LED, /RTL), sniffer
   všech cyklů (adresy a data proti ECMON), emulace portů (IDE-1, Repository API ze Z80, cizí IN bez čekacího taktu).
-- Zbývá ve firmwaru: bus master (U7/U8, MASTER, /HOLD), /INT0, /INT1, MAP1/2 zápisem, emulace paměti.
+- Ověřen i bus master (U7/U8, MASTER, /HOLD, /HLDA a /AEN z U6: `bus peek/poke`, ZRMD-1 přes `ramdisk save`) a NMI
+  přes /INT1 (`bus nmi`, `bus run <soubor.COM>` nahraje program CP/M ze SD do TPA a spustí ho).
+- Zbývá ve firmwaru: /INT0, MAP1/2 zápisem, emulace paměti.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
