@@ -44,5 +44,6 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   všech cyklů (adresy a data proti ECMON), emulace portů (IDE-1, Repository API ze Z80, cizí IN bez čekacího taktu).
 - Ověřen i bus master (U7/U8, MASTER, /HOLD, /HLDA a /AEN z U6: `bus peek/poke`, ZRMD-1 přes `ramdisk save`) a NMI
   přes /INT1 (`bus nmi`, `bus run <soubor.COM>` nahraje program CP/M ze SD do TPA a spustí ho).
-- Zbývá ve firmwaru: /INT0, MAP1/2 zápisem, emulace paměti.
+- Ověřeno i /INT0 (`bus int0`, IM 1, /INTA za 3–4 µs). MAP1/MAP2 v této sestavě budí RAM-1V a ZRMD-1, DPI je jen čte (U6).
+- Zbývá ve firmwaru: emulace paměti (pak i zápis MAP1/MAP2), případně vektor při /INTA pro IM 2.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
