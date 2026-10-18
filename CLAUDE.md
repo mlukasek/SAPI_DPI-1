@@ -45,5 +45,9 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - Ověřen i bus master (U7/U8, MASTER, /HOLD, /HLDA a /AEN z U6: `bus peek/poke`, ZRMD-1 přes `ramdisk save`) a NMI
   přes /INT1 (`bus nmi`, `bus run <soubor.COM>` nahraje program CP/M ze SD do TPA a spustí ho).
 - Ověřeno i /INT0 (`bus int0`, IM 1, /INTA za 3–4 µs). MAP1/MAP2 v této sestavě budí RAM-1V a ZRMD-1, DPI je jen čte (U6).
-- Zbývá ve firmwaru: emulace paměti (pak i zápis MAP1/MAP2), případně vektor při /INTA pro IM 2.
+- Emulace paměti: okno 16 KB DPI na C000h při `OUT 63h,40h` (MAP1 = H, MAP2 = L) funguje, před buzením kontrola
+  MAP1/MAP2 a /RES v U6 (firmware `docs/funkce/okno.md`). CGA-1V (C000h při MAP1 = MAP2 = H) jde zapisovat
+  bus masterem přes `bus map C0`.
+- Zbývá ve firmwaru: rychlejší okno (rozhodnutí v PIO), větší či jiná okna (ROM, RAM-1V a zápis MAP1/MAP2),
+  případně vektor při /INTA pro IM 2.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
