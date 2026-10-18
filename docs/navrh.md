@@ -149,11 +149,16 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 - [x] Footprint FRB TY 517 6211 (`lib/SAPI.pretty`) ověřen 2026-10-01 podle katalogu TESLA (sv. 3, str. 620–626)
   a desky DTR-1: rozteč 2,5/5 mm, L 75, M 85, tělísko 93 × 8 mm, řady 10 a 15 mm od hrany, díry M1,6. Viz podklady.md.
   Kupovat **TY 517 6211/62** (varianta 6241 má matici M2,5 a do děr 2,0 mm nepasuje).
-- [ ] Polarita a význam MAP1/MAP2 na RAM-1Z/RAM-1V (DTR-1 držel MAP1 trvale v L).
-- [ ] Ověřit, že RDY přes 74LS05 stihne vložit WAIT u paměťových cyklů při 4 MHz (TURBO JPR-1V).
-  Případně pro emulaci paměti TURBO vypnout.
-- [ ] Mechanika: výška Pico v patici (~14 mm) vůči rozteči slotů 20 mm. Přístup k USB (konektor Pico míří dovnitř karty).
-- [ ] Před výrobou: gerbery a vrtací data (`kicad-cli pcb export gerbers/drill`), kontrola v prohlížeči.
+- [x] Polarita a význam MAP1/MAP2 (změřeno 2026-10-18 v sestavě autora, firmware `docs/mereni.md`): port 63h b7–b6
+  karty RAM-1V = MAP2, MAP1. Při MAP1 = L má RAM-1V díru F800h–FFFFh (AND-1V), při MAP1 = H díru C000h–FFFFh,
+  CGA-1V je tam při MAP1 = MAP2 = H. MAP2 RAM-1V ignoruje. MAP budí karta RAM-1V, DPI je v U6 čte. Při emulaci RAM-1V
+  je budí DPI přes U9 a 74LS05 (funguje, karta RAM-1V je pak venku).
+- [x] WAIT při 4 MHz: u paměťových cyklů ho DPI nepotřebuje. Okno paměti i emulace RAM-1V odpovídají bez čekacích
+  taktů (PIO + DMA, data M1 nejpozději 252 ns po /MR, Z80 je bere ve 328 ns: rezerva asi 80 ns). U I/O jde RDY dolů
+  52–72 ns po /IOR, termín je asi 320 ns. TURBO vypínat není potřeba.
+- [ ] Mechanika: výška Pico v patici (~14 mm) vůči rozteči slotů 20 mm. Deska v rámu běží, karta v sousedním slotu
+  zatím nevyzkoušená. Přístup k USB (konektor Pico míří dovnitř karty).
+- [x] Výrobní data rev 1.0 (gerbery, vrtání) hotová a deska vyrobená (2026-10-02).
 
 ### Zjištění při srovnání s DPI-1L (2026-10-17, pro firmware a rev 1.1)
 
@@ -166,8 +171,8 @@ Celý rozbor: `SAPI_DPI-firmware/docs/dpi1.md`.
   Rev 1.1: 330 Ω do série jako R1 na DPI-1L.
 - [ ] **/RES je jen v U6**, takže chybí hrana pro přerušení. Pulz /RES po /RTL trvá jednotky µs, firmware ho musí
   chytat častým čtením U6 v PIO.
-- [ ] **Rozpoznání desky firmwarem:** pull-up 10k na GP8–11 a GP22, pull-down 4k7 na GP19–21 (DPI-1L tam má
-  sběrnici). Ověřit měřením na obou deskách.
+- [x] **Rozpoznání desky firmwarem:** pull-up 10k na GP8–11 a GP22, pull-down 4k7 na GP19–21 (DPI-1L tam má
+  sběrnici). Ověřeno na obou deskách (DPI-1L 2026-10-17 i bez SAPI a mimo rám, DPI-1 2026-10-18: „board check OK“).
 
 ## Poznámky k volbě součástek
 

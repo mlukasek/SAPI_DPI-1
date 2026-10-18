@@ -1,4 +1,4 @@
-# DPI-1 – souhrn práce a předávka (stav k 2026-10-01, večer)
+# DPI-1 – souhrn práce a předávka (stav k 2026-10-18: deska běží v SAPI, firmware 0.3.0)
 
 Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, bloky, mapa GPIO, bity latche, pravidla pro firmware, otevřené body
@@ -83,7 +83,7 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - Součástky objednány u Mouseru, v jednom košíku se sadou pro DPI-1L. Náhrady za díly, které nebyly skladem, jsou už ve schématu i v BOM:
   - U7, U8: **SN74HCT574N** místo CD74HCT574E. Stejná řada HCT od TI, PDIP-20, přímá náhrada.
   - C1: **EEU-FC1E470H** místo EEU-FR1E470. Panasonic FC 47 µF/25 V, 5×11 mm, rozteč 2 mm, 105 °C.
-- **Chybí konektor FRB TY 517 6211/62**, Mouser ho nemá.
+- Konektor FRB TY 517 6211/62 Mouser neměl. Deska je přesto osazená a od 2026-10-17 běží v SAPI.
 
 ## Jak pokračovat na jiném počítači
 
@@ -100,17 +100,21 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
    Skripty je nastavují přes `tools/rules.py`.
 6. Pro Claude Code: kontext je v `CLAUDE.md` a v `docs/`.
 
-## Otevřené body před výrobou
+## Otevřené body
 
-Viz `navrh.md`, sekce „Otevřené body“. Hlavně:
-- ~~ověřit footprint FRB konektoru~~ ověřeno 2026-10-01 podle katalogu TESLA a DTR-1 (podklady.md), kupovat TY 517 6211/62,
-- MAP1/MAP2 polarita,
-- WAIT při 4 MHz,
-- výška Pico,
-- pak gerbery.
+Viz `navrh.md`, sekce „Otevřené body“. Body před výrobou rev 1.0 jsou vyřešené: footprint FRB, polarita MAP1/MAP2
+(změřená), WAIT při 4 MHz (u paměti není potřeba). Zbývá:
+- mechanika: karta v sousedním slotu vedle Pico zatím nevyzkoušená,
+- pro rev 1.1: nulování latche U9 i při resetu Pico, 330 Ω do /RTL, /RES jako hrana na GPIO (`navrh.md`).
 
-## Firmware (stav 2026-10-18)
+## Firmware (stav 2026-10-18, verze 0.3.0)
 
-Firmware je společný s DPI-1L: repo `SAPI_DPI-firmware`, překlad `-DDPI_BOARD=DPI1`. Plán a stav: jeho
-`docs/dpi1.md`, měření: `docs/mereni.md`. Deska je oživená a v SAPI emuluje porty (IDE-1, Repository API).
-Zbývá bus master, přerušení, MAP a emulace paměti.
+Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), překlad
+`-DDPI_BOARD=DPI1`. Plán a stav: jeho `docs/dpi1.md`, měření: `docs/mereni.md`. V SAPI ověřeno:
+- emulace karet a Repository API, rozhodnutí náš/cizí port v PIO + DMA (cizí IN bez čekacího taktu),
+- odposlech celé sběrnice (adresy, data, M1, paměť i I/O),
+- bus master do paměti i I/O (záloha ZRMD-1, `tools/sapimem.py`: nahrání a spuštění programu přes NMI, zprávy na AND-1V),
+- přerušení /INT0 (IM 1) a NMI přes /INT1, reset SAPI přes /RTL,
+- okno paměti 16 KB na C000h a emulace celé karty RAM-1V (bez čekacích taktů, rezerva M1 asi 80 ns).
+
+Zbývá podle potřeby: vektor pro IM 2 při /INTA, další okna paměti (ROM).
