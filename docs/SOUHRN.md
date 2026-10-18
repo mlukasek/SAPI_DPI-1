@@ -117,7 +117,7 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
 - přerušení /INT0 (IM 1) a NMI přes /INT1, reset SAPI přes /RTL,
 - okno paměti 16 KB na C000h a emulace celé karty RAM-1V (bez čekacích taktů, rezerva M1 asi 80 ns).
 
-- kontrola, že karty z `[bench]` v rámu opravdu jsou (`bench check`, fajfky na webu); na DPI-1 se do ní hodí
-  paměťové karty (RAM-1V, AND-1V, CGA-1V), zatím jen I/O karty.
+- kontrola, že karty z `[bench]` v rámu opravdu jsou (`bench check`, fajfky na webu): I/O karty podle podpisů
+  registrů, na DPI-1 i paměťové karty RAM-1V, AND-1V a CGA-1V.
 
-Zbývá podle potřeby: vektor pro IM 2 při /INTA, další okna paměti (ROM), paměťové karty v `bench check`.
+Zbývá podle potřeby: vektor pro IM 2 při /INTA, další okna paměti (ROM).
