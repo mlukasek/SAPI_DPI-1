@@ -55,6 +55,6 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - Režim s kartou RAM-1V (zpět v rámu) po změnách z 18. 10. večer prověřen celou regresí bez nálezu (firmware
   `docs/mereni.md`). Bus master ZRMD-1 teď po relacích 512 B (dřív 4,6 ms ztrácelo znaky DSM-1V). `bench check`
   (jsou karty z `[bench]` v rámu?, fajfky na webu) hotový: I/O karty, na DPI-1 i RAM-1V, AND-1V a CGA-1V. Zbývá ve
-  firmwaru: případně vektor při /INTA pro IM 2, jiná okna (ROM). Hodiny 72421 na ZRMD-1 nastavené 18. 10. večer (stály ve STOP/TEST,
+  firmwaru: případně jiná okna (ROM); vektor pro IM 2 hotový 2026-10-19 (`bus int0 <n> <vektor>`). Hodiny 72421 na ZRMD-1 nastavené 18. 10. večer (stály ve STOP/TEST,
   vybitá baterie, teď superkapacitor na ~2 dny): 19. 10. zkontrolovat.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).

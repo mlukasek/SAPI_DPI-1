@@ -120,4 +120,6 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
 - kontrola, že karty z `[bench]` v rámu opravdu jsou (`bench check`, fajfky na webu): I/O karty podle podpisů
   registrů, na DPI-1 i paměťové karty RAM-1V, AND-1V a CGA-1V.
 
-Zbývá podle potřeby: vektor pro IM 2 při /INTA, další okna paměti (ROM).
+- vektor pro IM 2 v cyklu INTA (`bus int0 <n> <vektor>`, rezerva ~175 ns).
+
+Zbývá podle potřeby: další okna paměti (ROM).
