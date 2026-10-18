@@ -9,6 +9,10 @@ Logika je v DIL pouzdrech (74LVC245, 74HCT574/273, 74LS05).
 
 ![DPI-1](docs/DPI-1_3d.png)
 
+<img src="docs/DPI-1_karta.png" alt="DPI-1 shora, konektor dole" width="300"> <img src="docs/DPI-1_ikona.svg" alt="Ikona DPI-1 pro web" width="120">
+
+Render shora s konektorem FRB dole (`docs/DPI-1_karta.png`) a ikona karty pro web firmwaru (`docs/DPI-1_ikona.svg`).
+
 - Hardware: KiCad 10, projekt `DPI-1.kicad_pro`. Projektová knihovna v `lib/`.
 - **Souhrn a jak navázat: [docs/SOUHRN.md](docs/SOUHRN.md)**
 - Návrh, mapa GPIO a pravidla pro firmware: [docs/navrh.md](docs/navrh.md)

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 156">
+  <!-- DPI-1 as an icon (the web page logo): the card of docs/DPI-1_top.png turned with the FRB connector down, as
+       docs/DPI-1L_ikona.svg of SAPI_DPI-1L. Pico in the upper left corner, SD card, SW1, SW2, D3 and D4 on the front
+       (upper) edge, the 11 ICs: U1-U9 (20 pins) in three rows, U10 and U11 (14 pins) above them; enlarged a little
+       so that they read at 32-40 px. The connector the same as on DPI-1L (16 of the 31 gold pins). -->
+  <rect x="6" y="8" width="128" height="128" rx="5" fill="#4c5137" stroke="#363b26" stroke-width="3"/>
+  <path d="M42 18h50v34M42 26h20v26M42 34h6v18M30 56v8l10 10v44M53 112v6M85 112v6M117 112v6"
+        fill="none" stroke="#3a3f29" stroke-width="3.2"/>
+  <rect x="10" y="64" width="3.5" height="48" fill="#232323"/>
+  <rect x="17" y="64" width="3.5" height="48" fill="#232323"/>
+  <rect x="10" y="8" width="5" height="46" fill="#232323"/>
+  <rect x="38" y="8" width="5" height="46" fill="#232323"/>
+  <rect x="14" y="8" width="25" height="47" rx="2.5" fill="#22a052"/>
+  <rect x="20.5" y="24" width="12" height="12" rx="1" fill="#2e2e2e"/>
+  <rect x="20.5" y="45" width="12" height="10" rx="1" fill="#e9e9e9"/>
+  <rect x="50" y="1" width="15" height="9" rx="1" fill="#e5484d"/>
+  <rect x="49" y="8" width="17" height="16" rx="1.5" fill="#c3c6cc"/>
+  <rect x="70" y="11" width="9" height="8" rx="1" fill="#161616"/>
+  <rect x="73" y="3" width="3" height="8" fill="#6a6d73"/>
+  <rect x="83" y="11" width="9" height="8" rx="1" fill="#161616"/>
+  <rect x="86" y="3" width="3" height="8" fill="#6a6d73"/>
+  <rect x="97" y="1" width="5" height="10" rx="2" fill="#3fb950"/>
+  <rect x="105" y="1" width="5" height="10" rx="2" fill="#3fb950"/>
+  <g fill="#1d1d1d" stroke="#a9a481" stroke-width="1.2">
+    <rect x="45" y="56" width="17" height="8.5" rx="1"/>
+    <rect x="77" y="56" width="17" height="8.5" rx="1"/>
+    <rect x="45" y="70" width="25" height="9" rx="1"/>
+    <rect x="77" y="70" width="25" height="9" rx="1"/>
+    <rect x="109" y="70" width="21" height="9" rx="1"/>
+    <rect x="45" y="85" width="25" height="9" rx="1"/>
+    <rect x="77" y="85" width="25" height="9" rx="1"/>
+    <rect x="109" y="85" width="21" height="9" rx="1"/>
+    <rect x="45" y="100" width="25" height="9" rx="1"/>
+    <rect x="77" y="100" width="25" height="9" rx="1"/>
+    <rect x="109" y="100" width="21" height="9" rx="1"/>
+  </g>
+  <rect x="22" y="118" width="96" height="12" fill="#e2d9ad"/>
+  <path d="M27 118v12M33 118v12M39 118v12M45 118v12M51 118v12M57 118v12M63 118v12M69 118v12M75 118v12M81 118v12M87 118v12M93 118v12M99 118v12M105 118v12M111 118v12"
+        stroke="#4c5137" stroke-width="2.6"/>
+  <rect x="12" y="129" width="116" height="15" rx="2" fill="#2f8655"/>
+  <path d="M26.0 144v10 M31.9 144v10 M37.7 144v10 M43.6 144v10 M49.5 144v10 M55.3 144v10 M61.2 144v10 M67.1 144v10 M72.9 144v10 M78.8 144v10 M84.7 144v10 M90.5 144v10 M96.4 144v10 M102.3 144v10 M108.1 144v10 M114.0 144v10" stroke="#e0b23a" stroke-width="2.6"/>
+  <rect x="16.5" y="133" width="7" height="7" rx="1" fill="#9a9da3"/>
+  <rect x="116.5" y="133" width="7" height="7" rx="1" fill="#9a9da3"/>
+</svg>
