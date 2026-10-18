@@ -126,7 +126,8 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 ## Mechanika
 
 - Karta 150 × 140 mm, 2 vrstvy, konektor FRB TY 517 6211 (rozteč 2,5 mm), klíč C6. Detaily viz podklady.md.
-- Výška součástek ≤ 15 mm (rozteč slotů 20 mm). Pico v patici má cca 13–14 mm.
+- Výška součástek ≤ 15 mm (rozteč slotů 20 mm). Pico v patici má cca 13–14 mm. **V praxi (Martin 2026-10-18):** s Pico
+  v dutinkových lištách se karta do vedlejšího slotu už nevejde, se zapájeným Pico ano.
 - Anténa Pico u přední hrany (x = 150) nad výřezem v DPS. Pod anténou ani u ní žádná měď.
 
 ## DPS rev 1.0 – stav
@@ -156,8 +157,9 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 - [x] WAIT při 4 MHz: u paměťových cyklů ho DPI nepotřebuje. Okno paměti i emulace RAM-1V odpovídají bez čekacích
   taktů (PIO + DMA, data M1 nejpozději 252 ns po /MR, Z80 je bere ve 328 ns: rezerva asi 80 ns). U I/O jde RDY dolů
   52–72 ns po /IOR, termín je asi 320 ns. TURBO vypínat není potřeba.
-- [ ] Mechanika: výška Pico v patici (~14 mm) vůči rozteči slotů 20 mm. Deska v rámu běží, karta v sousedním slotu
-  zatím nevyzkoušená. Přístup k USB (konektor Pico míří dovnitř karty).
+- [x] Mechanika: výška Pico vůči rozteči slotů 20 mm (Martin 2026-10-18): **s Pico v dutinkových lištách se karta do
+  vedlejšího slotu nevejde, se zapájeným Pico ano.** Vedle DPI-1 s paticí tedy nechat slot volný, nebo Pico zapájet.
+  Rev 1.1: zvážit nízké lišty, nebo Pico rovnou pájet. Přístup k USB (konektor Pico míří dovnitř karty).
 - [x] Výrobní data rev 1.0 (gerbery, vrtání) hotová a deska vyrobená (2026-10-02).
 
 ### Zjištění při srovnání s DPI-1L (2026-10-17, pro firmware a rev 1.1)

@@ -26,7 +26,8 @@ Osazení se dělá ručně (vše THT, jen microSD SMD).
 
 ## BOM pro Mouser
 
-`DPI-1_BOM_Mouser.csv` se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/). Obsahuje i díly, které
+`DPI-1_BOM_Mouser.csv` se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/), `DPI-1_BOM_Mouser.xlsx` je
+Martinova verze z objednávky (2026-10-17). Obsahuje i díly, které
 nejsou ve schématu: patice DIP, dutinkové lišty pod Pico a propojky. Generuje se skriptem
 `python tools/gen_bom.py` z polí Manufacturer, MPN a Mouser ve schématu.
 
