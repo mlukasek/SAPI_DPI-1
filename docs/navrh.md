@@ -112,7 +112,8 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
   pro slot X1, jejichž STB drží R5 v H, takže jsou trvale průchozí.
   - Poloha 2–3 = /AEN: standardní poloha pro JPR-1V v X1. Při HOLD jde /AEN do H a 8282 se odpojí, bus master pak funguje.
   - Poloha 1–2: /OE trvale H (výstupy v Z). Slouží pro CPU desky zasunuté v běžném slotu.
-- Dlouhý HOLD/WAIT zastaví refresh DRAM (RAM-1Z/RAM-1V přes /REF). DMA dávky proto krátké.
+- Dlouhý HOLD/WAIT zastaví refresh DRAM s obnovou ze Z80 (RAM-1, RAM-1Z). DMA dávky proto krátké.
+  RAM-1V je statická (SRAM), tam to nevadí (opraveno 2026-10-18 podle autora).
 - RDY (WAIT) aktivovat rychle po sestupné hraně strobu. Uvolnit, až jsou data na sběrnici.
 - U5 nemá /OE: /M1 a /INTA jsou vidět trvale.
 
