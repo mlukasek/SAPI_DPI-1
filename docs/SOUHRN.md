@@ -109,9 +109,8 @@ Viz `navrh.md`, sekce „Otevřené body“. Hlavně:
 - výška Pico,
 - pak gerbery.
 
-## Další krok
+## Firmware (stav 2026-10-18)
 
-Firmware pro RP2350 na základě MZPico-firmware. Ten je zatím jen pro RP2040 a potřebuje port:
-- `PICO_BOARD=pico2_w`,
-- bez `hardware_rtc`,
-- jiný multiplex sběrnice podle `navrh.md`.
+Firmware je společný s DPI-1L: repo `SAPI_DPI-firmware`, překlad `-DDPI_BOARD=DPI1`. Plán a stav: jeho
+`docs/dpi1.md`, měření: `docs/mereni.md`. Deska je oživená a v SAPI emuluje porty (IDE-1, Repository API).
+Zbývá bus master, přerušení, MAP a emulace paměti.
