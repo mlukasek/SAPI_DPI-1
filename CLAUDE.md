@@ -52,6 +52,7 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - **Emulace celé RAM-1V funguje (2026-10-18 večer, firmware `docs/funkce/ram1v.md`):** karta RAM-1V venku, DPI dává
   64 KB s dírami podle MAP a budí MAP1/MAP2 z latche U9. Boot CP/M, programy v C, testy paměti bez chyby. Je to
   „nice to have“, karta RAM-1V se dá kdykoli vrátit (`bus ram1v off`, `dpi restart`, vypnout SAPI, zasunout).
-- Zbývá ve firmwaru: ověřit režim s kartou RAM-1V (zpět v rámu) po změnách z 18. 10. večer, případně vektor při
-  /INTA pro IM 2, jiná okna (ROM).
+- Režim s kartou RAM-1V (zpět v rámu) po změnách z 18. 10. večer prověřen celou regresí bez nálezu (firmware
+  `docs/mereni.md`). Zbývá ve firmwaru: případně vektor při /INTA pro IM 2, jiná okna (ROM), kratší relace bus
+  mastera (4,6 ms ztrácí znaky DSM-1V). Hodiny 72421 na ZRMD-1 stojí (STOP/TEST), zjistit proč.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
