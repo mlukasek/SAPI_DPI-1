@@ -107,7 +107,7 @@ Viz `navrh.md`, sekce „Otevřené body“. Body před výrobou rev 1.0 jsou vy
 - mechanika: s Pico v dutinkových lištách se karta do vedlejšího slotu nevejde, se zapájeným ano (Martin 2026-10-18),
 - pro rev 1.1: nulování latche U9 i při resetu Pico, 330 Ω do /RTL, /RES jako hrana na GPIO (`navrh.md`).
 
-## Firmware (stav 2026-10-18, verze 0.3.0)
+## Firmware (stav 2026-10-19, verze 0.3.0 a novější)
 
 Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), překlad
 `-DDPI_BOARD=DPI1`. Plán a stav: jeho `docs/dpi1.md`, měření: `docs/mereni.md`. V SAPI ověřeno:
@@ -122,4 +122,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
 
 - vektor pro IM 2 v cyklu INTA (`bus int0 <n> <vektor>`, rezerva ~175 ns).
 
-Zbývá podle potřeby: další okna paměti (ROM).
+- noční zátěžový test 18./19. 10. (7,5 h): DPI bez chyby, hodiny ZRMD-1 přesné. CP/M ale dostávalo „R/W err!“ na
+  PMD32-SD (D:), když DPI zároveň pracovalo se SD; opraveno 19. 10. (protokol PMD32-SD v přerušení časovače).
+
+Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (DMA řadiče FDC-1 a MFC-1C, destruktivní test karet,
+MCP server, přidělování paměti) jsou ve firmwaru v `docs/plan.md`.
