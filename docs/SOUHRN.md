@@ -130,7 +130,7 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   zapnutá spolu se SAPI drží Z80 ve WAIT, dokud karty neběží, pak SAPI resetuje (`dpi restart cold` ověřeno
   na Saleae; skutečné zapnutí bez USB: WAIT za 70 ms, Z80 po power-on resetu stojí na prvním fetchi). Po zapnutí
   SAPI (i s DPI na USB) DPI smaže podpis ECMONu na F792h, ECMON ukáže menu (dřív zaváděl rozpadlou volbu). Řadiče disket s DMA FDC-1 a MFC-1A (DMA bus masterem): ECMON FDC8 a MFC8,
-  PIP, FORM6 (firmware `docs/karty/fdc1.md`) (firmware `docs/funkce/pamet.md`, `docs/konfigurace.md`). Bajt 0 ZRMD-1 (po vypnutí SAPI 00h) vrácen na D5h.
+  PIP, FORM6, boot z diskety s monitory J. Bíby v PicoROM (firmware `docs/karty/fdc1.md`) (firmware `docs/funkce/pamet.md`, `docs/konfigurace.md`). Bajt 0 ZRMD-1 (po vypnutí SAPI 00h) vrácen na D5h.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (DMA řadiče FDC-1 a MFC-1C, destruktivní test karet,
 MCP server, přidělování paměti) jsou ve firmwaru v `docs/plan.md`.
