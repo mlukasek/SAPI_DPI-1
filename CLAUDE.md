@@ -59,6 +59,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   vybitá baterie, teď superkapacitor na ~2 dny): 19. 10. ráno přesně (SAPI ale celou noc běželo, superkapacitor tedy
   zatím nezkoušený). Noční test 18./19. 10.: DPI bez chyby, ale PMD32-SD (D:) dostával „R/W err!“, když jádro 0
   dělalo dlouhou práci (`bench check`, `ramdisk save`). Opraveno 19. 10.: protokol PMD32-SD v přerušení časovače,
-  SD v hlavní smyčce až po ACK (firmware `docs/karty/dpp1.md`, `docs/mereni.md`). Nápady do budoucna (DMA řadiče
-  FDC-1/MFC-1C, destruktivní test karet, MCP server, přidělování paměti) ve firmwaru `docs/plan.md`.
+  SD v hlavní smyčce až po ACK (firmware `docs/karty/dpp1.md`, `docs/mereni.md`). RAM podle karet (pool, halda 32 KB)
+  a přidávání/odebírání karet (`card add/remove`, web) hotové 19. 10. odpoledne (firmware `docs/funkce/pamet.md`).
+  Nápady do budoucna (DMA řadiče FDC-1/MFC-1C, destruktivní test karet, MCP server, více kusů jedné karty) ve
+  firmwaru `docs/plan.md`.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
