@@ -66,6 +66,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   Studený start ověřen skutečným zapnutím (WAIT za 70 ms) a po každém zapnutí SAPI (i s DPI na USB) DPI smaže podpis
   ECMONu na F792h, ECMON ukáže menu (firmware `docs/mereni.md`, `[bus] ecmon_menu`). Noc 19./20. 10.: ZRMD-1
   venku (test superkapacitoru, ráno porovnat se zálohou `/ZRMD/NOC1019.BIN`), Prince of Persia hraje
-  z emulované ZRD-1V (firmware `docs/mereni.md`, `docs/pracoviste.md`).
+  z emulované ZRD-1V (firmware `docs/mereni.md`, `docs/pracoviste.md`). 20. 10. v noci: MCP server (`/mcp`),
+  `bench test` (skutečný test karet, ověřit), diskety FDC-1/MFC-1A na webu, oprava livelocku zámku mezi jádry
+  (nalezeno přes SWD). COM8 po zaseknutí zmizel z Windows: přepojit USB kabel DPI-1.
   Nápady do budoucna (destruktivní test karet, MCP server) ve firmwaru `docs/plan.md`.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
