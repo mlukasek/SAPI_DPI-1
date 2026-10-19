@@ -62,5 +62,7 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   SD v hlavní smyčce až po ACK (firmware `docs/karty/dpp1.md`, `docs/mereni.md`). RAM podle karet (pool, halda 32 KB)
   a přidávání/odebírání karet (`card add/remove`, web) hotové 19. 10. odpoledne (firmware `docs/funkce/pamet.md`).
   Řadiče disket s DMA FDC-1 a MFC-1A hotové 19. 10. večer (DMA bus masterem, firmware `docs/karty/fdc1.md`).
+  Studený start ověřen skutečným zapnutím (WAIT za 70 ms) a po každém zapnutí SAPI (i s DPI na USB) DPI smaže podpis
+  ECMONu na F792h, ECMON ukáže menu (firmware `docs/mereni.md`, `[bus] ecmon_menu`).
   Nápady do budoucna (destruktivní test karet, MCP server) ve firmwaru `docs/plan.md`.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
