@@ -64,6 +64,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   Řadiče disket s DMA FDC-1 a MFC-1A hotové 19. 10. večer (DMA bus masterem, firmware `docs/karty/fdc1.md`),
   i boot z diskety s monitory J. Bíby v PicoROM (`rom.py jb-fdc`, `jb-mfc`).
   Studený start ověřen skutečným zapnutím (WAIT za 70 ms) a po každém zapnutí SAPI (i s DPI na USB) DPI smaže podpis
-  ECMONu na F792h, ECMON ukáže menu (firmware `docs/mereni.md`, `[bus] ecmon_menu`).
+  ECMONu na F792h, ECMON ukáže menu (firmware `docs/mereni.md`, `[bus] ecmon_menu`). Noc 19./20. 10.: ZRMD-1
+  venku (test superkapacitoru, ráno porovnat se zálohou `/ZRMD/NOC1019.BIN`), Prince of Persia hraje
+  z emulované ZRD-1V (firmware `docs/mereni.md`, `docs/pracoviste.md`).
   Nápady do budoucna (destruktivní test karet, MCP server) ve firmwaru `docs/plan.md`.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
