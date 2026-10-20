@@ -142,7 +142,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
 - 20. 10. večer: lehký debugger, etapa 1 (program SAPI zastavený přes NMI, registry, změna, pokračování; web Debug
   s disassemblerem Zilog / Intel 8080; firmware `docs/funkce/debug.md`). Etapa 2 týž večer: body přerušení
   (RST 30h), Step a Over. Web DPI česky i anglicky (podle prohlížeče, nebo tlačítkem CZ / EN). S Martinem
-  ověřené systémy ZPS-4 na JPR-1V s emulovanou RMD-1: CP/M R. Peřiny z RPD-1 i FDC-1 a ELIS v7.01.
+  ověřené systémy ZPS-4 na JPR-1V s emulovanou RMD-1: CP/M R. Peřiny z RPD-1 i FDC-1 a ELIS v7.01. Konzoli na
+  sériovou linku (DSM-1V, /DCD při startu) přepne jen Peřina z RPD-1 (MOR62Z).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
