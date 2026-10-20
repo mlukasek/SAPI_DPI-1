@@ -28,7 +28,8 @@ Render shora s konektorem FRB dole (`docs/DPI-1_karta.png`) a ikona karty pro we
   skutečný test fyzických karet v rámu bus masterem (paměti s obrazcem a monoskopem, ZRMD-1 se zálohou, zvuk, sériové
   linky, klávesnice), ověřený na všech kartách, paměti i March C- a na Z80 v plné rychlosti. RAM disk zapisuje na SD z kopie
   a nejpozději 4 s po změně. Na webu je i paměť SAPI (výpis, zápis, nahrání a spuštění programu) a obraz AND-1V a CGA-1V
-  z videopaměti jako PNG. Repository API a síťová část vycházejí z
+  z videopaměti jako PNG, a **lehký debugger**: program SAPI zastavený přes NMI, registry a jejich změna, body
+  přerušení a krokování, disassembler Zilog / Intel 8080 (bez změny PIO). Repository API a síťová část vycházejí z
   [MZPico-firmware](https://github.com/MZPico/MZPico-firmware) a Unicardu.
 
 Inspirace: [SAPI_DTR-1](https://github.com/mlukasek/SAPI_DTR-1),
