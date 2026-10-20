@@ -79,7 +79,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   MFC-1A místo FDC-1. **20. 10. večer: lehký debugger, etapa 1** (zastavení přes NMI do obsluhy v půjčené RAM
   0066h–00D1h, registry a jejich změna, pokračování; web Debug s disassemblerem Zilog / Intel 8080, konzole
   `debug`, MCP `debug`; firmware `docs/funkce/debug.md`). Web DPI je od 20. 10. večer i česky (podle prohlížeče
-  nebo tlačítkem CZ / EN). **Etapa 2 hotová týž večer:** body přerušení RST 30h
+  nebo tlačítkem CZ / EN). Týž večer s Martinem ověřené systémy ZPS-4 (Peřina z RPD-1 i FDC-1, ELIS) s emulovanou
+  RMD-1 (firmware `docs/karty/rmd1.md`). **Etapa 2 hotová týž večer:** body přerušení RST 30h
   (klik na řádek kódu na webu, `debug break/clear`), Step a Over, ověřeno na CP/M i testovacím programu. Další
   nápady (výkon her z emulovaného RAM disku, odposlech AND-1V jen bez zásahu do PIO) ve firmwaru `docs/plan.md`.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
