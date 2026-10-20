@@ -107,7 +107,7 @@ Viz `navrh.md`, sekce „Otevřené body“. Body před výrobou rev 1.0 jsou vy
 - mechanika: s Pico v dutinkových lištách se karta do vedlejšího slotu nevejde, se zapájeným ano (Martin 2026-10-18),
 - pro rev 1.1: nulování latche U9 i při resetu Pico, 330 Ω do /RTL, /RES jako hrana na GPIO (`navrh.md`).
 
-## Firmware (stav 2026-10-19, verze 0.3.0 a novější)
+## Firmware (stav 2026-10-20, verze 0.3.0 a novější)
 
 Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), překlad
 `-DDPI_BOARD=DPI1`. Plán a stav: jeho `docs/dpi1.md`, měření: `docs/mereni.md`. V SAPI ověřeno:
@@ -131,6 +131,11 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   na Saleae; skutečné zapnutí bez USB: WAIT za 70 ms, Z80 po power-on resetu stojí na prvním fetchi). Po zapnutí
   SAPI (i s DPI na USB) DPI smaže podpis ECMONu na F792h, ECMON ukáže menu (dřív zaváděl rozpadlou volbu). Řadiče disket s DMA FDC-1 a MFC-1A (DMA bus masterem): ECMON FDC8 a MFC8,
   PIP, FORM6, boot z diskety s monitory J. Bíby v PicoROM (firmware `docs/karty/fdc1.md`) (firmware `docs/funkce/pamet.md`, `docs/konfigurace.md`). Bajt 0 ZRMD-1 (po vypnutí SAPI 00h) vrácen na D5h.
+- 20. 10.: MCP server pro Claude Code (`POST /mcp`), oprava livelocku zámku mezi jádry (nalezeno přes SWD), diskety
+  FDC-1/MFC-1A na webu. **`bench test` ověřený s Martinem na všech kartách v rámu** (RAM-1V, AND-1V, CGA-1V s monoskopem,
+  ZRMD-1 s daty beze změny, MPH-1V, DSM-1V se smyčkou, klávesnice JPR-1V). Superkapacitor ZRMD-1 udržel data i hodiny
+  9,7 h bez napájení. RAM disk zapisuje na SD z kopie (při Prince of Persia karta odmítala bloky kvůli CRC; teď 0 chyb)
+  a nejpozději 4 s po změně (`write_delay_ms`), DPI počítá zápisy na kartu.
 
-Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (DMA řadiče FDC-1 a MFC-1C, destruktivní test karet,
-MCP server, přidělování paměti) jsou ve firmwaru v `docs/plan.md`.
+Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (odposlech obrazovky AND-1V, výpis paměti a debugger,
+důkladnější test paměti karet, cache RAM disku) jsou ve firmwaru v `docs/plan.md`.

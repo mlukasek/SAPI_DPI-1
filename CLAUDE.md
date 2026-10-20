@@ -67,7 +67,11 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   ECMONu na F792h, ECMON ukáže menu (firmware `docs/mereni.md`, `[bus] ecmon_menu`). Noc 19./20. 10.: ZRMD-1
   venku (test superkapacitoru, ráno porovnat se zálohou `/ZRMD/NOC1019.BIN`), Prince of Persia hraje
   z emulované ZRD-1V (firmware `docs/mereni.md`, `docs/pracoviste.md`). 20. 10. v noci: MCP server (`/mcp`),
-  `bench test` (skutečný test karet, ověřit), diskety FDC-1/MFC-1A na webu, oprava livelocku zámku mezi jádry
+  `bench test` (skutečný test karet), diskety FDC-1/MFC-1A na webu, oprava livelocku zámku mezi jádry
   (nalezeno přes SWD). COM8 po zaseknutí zmizel z Windows: přepojit USB kabel DPI-1.
-  Nápady do budoucna (destruktivní test karet, MCP server) ve firmwaru `docs/plan.md`.
+  **20. 10. dopoledne: `bench test` ověřený s Martinem na všech kartách v rámu** (RAM-1V, AND-1V s obrazcem, CGA-1V
+  s monoskopem, ZRMD-1 s daty beze změny, MPH-1V s melodií, DSM-1V se smyčkou, klávesnice JPR-1V; firmware
+  `docs/funkce/benchtest.md`). Superkapacitor ZRMD-1: 9,7 h bez napájení, data i hodiny v pořádku. RAM disk zapisuje
+  na SD z kopie (chyby CRC při Prince of Persia pryč) a nejpozději 4 s po změně. V rámu teď ZRMD-1 místo MPH-1V.
+  Nápady do budoucna (odposlech AND-1V, debugger, důkladnější test paměti, cache RAM disku) ve firmwaru `docs/plan.md`.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
