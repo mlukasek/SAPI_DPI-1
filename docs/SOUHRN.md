@@ -1,4 +1,4 @@
-# DPI-1 – souhrn práce a předávka (stav k 2026-10-20: deska běží v SAPI, firmware 0.4.0)
+# DPI-1 – souhrn práce a předávka (stav k 2026-10-21: deska běží v SAPI, firmware 0.4.0)
 
 Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, bloky, mapa GPIO, bity latche, pravidla pro firmware, otevřené body
@@ -107,7 +107,7 @@ Viz `navrh.md`, sekce „Otevřené body“. Body před výrobou rev 1.0 jsou vy
 - mechanika: s Pico v dutinkových lištách se karta do vedlejšího slotu nevejde, se zapájeným ano (Martin 2026-10-18),
 - pro rev 1.1: nulování latche U9 i při resetu Pico, 330 Ω do /RTL, /RES jako hrana na GPIO (`navrh.md`).
 
-## Firmware (stav 2026-10-20, verze 0.4.0)
+## Firmware (stav 2026-10-21, verze 0.4.0 a vývoj)
 
 Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), překlad
 `-DDPI_BOARD=DPI1`. Plán a stav: jeho `docs/dpi1.md`, měření: `docs/mereni.md`. V SAPI ověřeno:
@@ -145,6 +145,11 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   ověřené systémy ZPS-4 na JPR-1V s emulovanou RMD-1: CP/M R. Peřiny z RPD-1 i FDC-1 a ELIS v7.01. Konzoli na
   sériovou linku (DSM-1V, /DCD při startu) přepne jen Peřina z RPD-1 (MOR62Z). Potom DPI-1L zpět v rámu (DPI-1
   venku) a regrese firmwaru na ní prošla celá.
+- 20. 10. ~22 h: DPI-1 zpět v rámu s 0.4.0, `bench test` na všech kartách prošel, ZRDBENCH na emulované ZRD-1V
+  (ZRMD-1 venku). 21. 10. v noci: emulovaný RAM disk rychlejší. Čekání prodlužovala délka kódu jádra 1, ne
+  sběrnice; rychlá cesta jádra 1 a obsluha zápisu až po odpovědi (`DEVIO_WRITE_ORDER`). `INIR` 27,9 → 25,6 T na
+  bajt, `OTIR` 29,0 → 24,9 T (DPI-1L 24,0, fyzická ZRD-1V 21,1), data ověřená, PIO beze změny (firmware
+  `docs/devio.md`, `docs/mereni.md`).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
