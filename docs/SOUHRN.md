@@ -141,7 +141,7 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   rychlosti, cache RAM disku vyhazuje napřed nezměněné bloky, MFC-1A na webu ověřená, MCP v Claude Code (`dpi1`).
 - 20. 10. večer: lehký debugger, etapa 1 (program SAPI zastavený přes NMI, registry, změna, pokračování; web Debug
   s disassemblerem Zilog / Intel 8080; firmware `docs/funkce/debug.md`). Etapa 2 týž večer: body přerušení
-  (RST 30h), Step a Over.
+  (RST 30h), Step a Over. Web DPI česky i anglicky (podle prohlížeče, nebo tlačítkem CZ / EN).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
