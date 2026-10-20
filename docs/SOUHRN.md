@@ -1,4 +1,4 @@
-# DPI-1 – souhrn práce a předávka (stav k 2026-10-18: deska běží v SAPI, firmware 0.3.0)
+# DPI-1 – souhrn práce a předávka (stav k 2026-10-20: deska běží v SAPI, firmware 0.4.0)
 
 Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, bloky, mapa GPIO, bity latche, pravidla pro firmware, otevřené body
@@ -107,7 +107,7 @@ Viz `navrh.md`, sekce „Otevřené body“. Body před výrobou rev 1.0 jsou vy
 - mechanika: s Pico v dutinkových lištách se karta do vedlejšího slotu nevejde, se zapájeným ano (Martin 2026-10-18),
 - pro rev 1.1: nulování latche U9 i při resetu Pico, 330 Ω do /RTL, /RES jako hrana na GPIO (`navrh.md`).
 
-## Firmware (stav 2026-10-20, verze 0.3.0 a novější)
+## Firmware (stav 2026-10-20, verze 0.4.0)
 
 Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), překlad
 `-DDPI_BOARD=DPI1`. Plán a stav: jeho `docs/dpi1.md`, měření: `docs/mereni.md`. V SAPI ověřeno:
