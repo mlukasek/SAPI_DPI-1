@@ -139,6 +139,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
 - 20. 10. odpoledne: paměť SAPI na webu (stránka Memory: výpis s KOI-8, zápis bajtu, stažení BIN/HEX, nahrání
   a spuštění), obraz AND-1V a CGA-1V z videopaměti jako PNG, bench test pamětí navíc s March C- a na Z80 v plné
   rychlosti, cache RAM disku vyhazuje napřed nezměněné bloky, MFC-1A na webu ověřená, MCP v Claude Code (`dpi1`).
+- 20. 10. večer: lehký debugger, etapa 1 (program SAPI zastavený přes NMI, registry, změna, pokračování; web Debug
+  s disassemblerem Zilog / Intel 8080; firmware `docs/funkce/debug.md`).
 
-Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (debugger, výkon her z fyzického
+Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (debugger etapa 2, výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
