@@ -73,5 +73,9 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   s monoskopem, ZRMD-1 s daty beze změny, MPH-1V s melodií, DSM-1V se smyčkou, klávesnice JPR-1V; firmware
   `docs/funkce/benchtest.md`). Superkapacitor ZRMD-1: 9,7 h bez napájení, data i hodiny v pořádku. RAM disk zapisuje
   na SD z kopie (chyby CRC při Prince of Persia pryč) a nejpozději 4 s po změně. V rámu teď ZRMD-1 místo MPH-1V.
-  Nápady do budoucna (odposlech AND-1V, debugger, důkladnější test paměti, cache RAM disku) ve firmwaru `docs/plan.md`.
+  **20. 10. odpoledne:** paměť SAPI na webu (výpis s KOI-8, zápis, stažení, nahrání a start), obraz AND-1V a CGA-1V
+  z videopaměti jako PNG, bench test pamětí navíc s March C- a na Z80 v plné rychlosti, cache RAM disku napřed
+  vyhazuje nezměněné bloky, MFC-1A na webu, MCP server DPI-1 připojený v Claude Code (`dpi1`). V `DPI.INI` teď
+  MFC-1A místo FDC-1. Nápady do budoucna (debugger, výkon her z emulovaného RAM disku, odposlech AND-1V jen bez
+  zásahu do PIO) ve firmwaru `docs/plan.md`.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).

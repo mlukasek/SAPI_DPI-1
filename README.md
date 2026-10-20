@@ -26,7 +26,9 @@ Render shora s konektorem FRB dole (`docs/DPI-1_karta.png`) a ikona karty pro we
   DSM-1 a RAM disků, řadiče disket s DMA **FDC-1 a MFC-1A** (DMA bus masterem), studený start (Z80 čeká ve WAIT,
   dokud DPI nenaběhne) a menu ECMONu po každém zapnutí SAPI. Od 2026-10-20: MCP server pro Claude Code a **`bench test`**,
   skutečný test fyzických karet v rámu bus masterem (paměti s obrazcem a monoskopem, ZRMD-1 se zálohou, zvuk, sériové
-  linky, klávesnice), ověřený na všech kartách. RAM disk zapisuje na SD z kopie a nejpozději 4 s po změně. Repository API a síťová část vycházejí z
+  linky, klávesnice), ověřený na všech kartách, paměti i March C- a na Z80 v plné rychlosti. RAM disk zapisuje na SD z kopie
+  a nejpozději 4 s po změně. Na webu je i paměť SAPI (výpis, zápis, nahrání a spuštění programu) a obraz AND-1V a CGA-1V
+  z videopaměti jako PNG. Repository API a síťová část vycházejí z
   [MZPico-firmware](https://github.com/MZPico/MZPico-firmware) a Unicardu.
 
 Inspirace: [SAPI_DTR-1](https://github.com/mlukasek/SAPI_DTR-1),

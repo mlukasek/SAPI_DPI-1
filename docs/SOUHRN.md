@@ -136,6 +136,9 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   ZRMD-1 s daty beze změny, MPH-1V, DSM-1V se smyčkou, klávesnice JPR-1V). Superkapacitor ZRMD-1 udržel data i hodiny
   9,7 h bez napájení. RAM disk zapisuje na SD z kopie (při Prince of Persia karta odmítala bloky kvůli CRC; teď 0 chyb)
   a nejpozději 4 s po změně (`write_delay_ms`), DPI počítá zápisy na kartu.
+- 20. 10. odpoledne: paměť SAPI na webu (stránka Memory: výpis s KOI-8, zápis bajtu, stažení BIN/HEX, nahrání
+  a spuštění), obraz AND-1V a CGA-1V z videopaměti jako PNG, bench test pamětí navíc s March C- a na Z80 v plné
+  rychlosti, cache RAM disku vyhazuje napřed nezměněné bloky, MFC-1A na webu ověřená, MCP v Claude Code (`dpi1`).
 
-Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (odposlech obrazovky AND-1V, výpis paměti a debugger,
-důkladnější test paměti karet, cache RAM disku) jsou ve firmwaru v `docs/plan.md`.
+Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (debugger, výkon her z fyzického
+a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
