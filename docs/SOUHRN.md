@@ -150,6 +150,10 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   sběrnice; rychlá cesta jádra 1 a obsluha zápisu až po odpovědi (`DEVIO_WRITE_ORDER`). `INIR` 27,9 → 25,6 T na
   bajt, `OTIR` 29,0 → 24,9 T (DPI-1L 24,0, fyzická ZRD-1V 21,1), data ověřená, PIO beze změny (firmware
   `docs/devio.md`, `docs/mereni.md`).
+- 21. 10. dopoledne: noc s PoP 6 h 20 min bez chyby; virtuální COM (emulovaná DSM-1V přes telnet `dpi1.local:2323`)
+  ověřený; emulace RAM-1V s novým kódem (`RAMT`, `MEMIO` 0 rozdílů, NMI, rezerva M1 ~90 ns); pojistka proti kartě
+  RAM-1V v rámu (bus master ji pozná, emulace se vypne, ve vaně na webu červený rámeček). Cizí `OUT` na DPI-1 čeká
+  ~1 µs (`OTIR` 25 T místo 21), kandidát na změnu PIO (firmware `docs/plan.md`).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.

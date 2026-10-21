@@ -87,5 +87,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   (klik na řádek kódu na webu, `debug break/clear`), Step a Over, ověřeno na CP/M i testovacím programu. **21. 10. v noci:** emulovaný RAM disk na DPI-1
   rychlejší (rychlá cesta jádra 1, `DEVIO_WRITE_ORDER`; `INIR` 27,9 → 25,6 T na bajt, `OTIR` 29,0 → 24,9 T, PIO beze
   změny; firmware `docs/devio.md`, `docs/mereni.md`). Další nápady (výkon her z emulovaného RAM disku, odposlech
-  AND-1V jen bez zásahu do PIO) ve firmwaru `docs/plan.md`.
+  AND-1V jen bez zásahu do PIO) ve firmwaru `docs/plan.md`. **21. 10. dopoledne:** noc s PoP 6 h 20 min bez chyby,
+  virtuální COM (emulovaná DSM-1V přes telnet) ověřený, emulace RAM-1V s novým kódem ověřená a nová **pojistka**:
+  když je v rámu i karta RAM-1V, DPI emulaci vypne, ve vaně na webu je RAM-1V červeně orámovaná (firmware
+  `docs/funkce/ram1v.md`). Cizí `OUT` na DPI-1 čeká ~1 µs (kandidát na změnu PIO, firmware `docs/plan.md`).
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
