@@ -94,4 +94,5 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   **21. 10. odpoledne a večer:** terminál CP/M na webu (písmo AND-1V) a MCP `cpm`, LED D3 a tlačítko BTN ověřené,
   oprava zaseknutí CP/M v přístupu na PMD32-SD (monitor sběrnice resetoval karty po jednom vzorku; jedna delší
   událost se ještě sleduje), telnet převezme nový klient (firmware `docs/mereni.md`, `docs/plan.md` bod 12).
+  Regrese DPI-1L týž večer prošla; na noc 21./22. 10. zpět DPI-1 s nočním testem linek (firmware `docs/plan.md` 9a).
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
