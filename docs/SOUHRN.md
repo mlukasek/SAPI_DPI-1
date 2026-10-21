@@ -158,6 +158,7 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   v přístupu na PMD32-SD: monitor sběrnice DPI po jednom chybném vzorku resetoval karty (8255 DPP-1 do módu 0),
   opraveno (3 ms), jedna delší událost se sleduje. Nové: terminál CP/M na webu (písmo AND-1V), MCP `cpm`, LED D3
   a tlačítko BTN (IP adresa, SD karta do PC), telnet převezme nový klient a keepalive (firmware `docs/mereni.md`).
+  Regrese DPI-1L s tímto firmwarem prošla (disky, XMODEM, tiskárna, terminál, 10× reset); DPI-1L teď v rámu.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
