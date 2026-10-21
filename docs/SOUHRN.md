@@ -154,6 +154,10 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   ověřený; emulace RAM-1V s novým kódem (`RAMT`, `MEMIO` 0 rozdílů, NMI, rezerva M1 ~90 ns); pojistka proti kartě
   RAM-1V v rámu (bus master ji pozná, emulace se vypne, ve vaně na webu červený rámeček). Cizí `OUT` na DPI-1 čeká
   ~1 µs (`OTIR` 25 T místo 21), kandidát na změnu PIO (firmware `docs/plan.md`).
+- 21. 10. odpoledne a večer: XMODEM přes virtuální DSM-1V (telnet i USB, 17/17); celodenní test našel zaseknutí CP/M
+  v přístupu na PMD32-SD: monitor sběrnice DPI po jednom chybném vzorku resetoval karty (8255 DPP-1 do módu 0),
+  opraveno (3 ms), jedna delší událost se sleduje. Nové: terminál CP/M na webu (písmo AND-1V), MCP `cpm`, LED D3
+  a tlačítko BTN (IP adresa, SD karta do PC), telnet převezme nový klient a keepalive (firmware `docs/mereni.md`).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.

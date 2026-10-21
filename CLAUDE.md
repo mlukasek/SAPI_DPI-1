@@ -91,4 +91,7 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   virtuální COM (emulovaná DSM-1V přes telnet) ověřený, emulace RAM-1V s novým kódem ověřená a nová **pojistka**:
   když je v rámu i karta RAM-1V, DPI emulaci vypne, ve vaně na webu je RAM-1V červeně orámovaná (firmware
   `docs/funkce/ram1v.md`). Cizí `OUT` na DPI-1 čeká ~1 µs (kandidát na změnu PIO, firmware `docs/plan.md`).
+  **21. 10. odpoledne a večer:** terminál CP/M na webu (písmo AND-1V) a MCP `cpm`, LED D3 a tlačítko BTN ověřené,
+  oprava zaseknutí CP/M v přístupu na PMD32-SD (monitor sběrnice resetoval karty po jednom vzorku; jedna delší
+  událost se ještě sleduje), telnet převezme nový klient (firmware `docs/mereni.md`, `docs/plan.md` bod 12).
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
