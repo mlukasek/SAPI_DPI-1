@@ -99,7 +99,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   resetu SAPI), opraveno a na DPI-1 nahráno v 7:49 (firmware `docs/mereni.md`), chyba je i v 0.4.0. Ověřeno v 9:04
   (72 min bez resetu karet), **vydáno 0.4.1** (`v0.4.1` na GitHubu s `.uf2`); DPI-1 v rámu má tentýž kód s číslem 0.4.0.
   Večer 22. 10. vzorová SD karta (firmware `sd/`): všechny varianty A–F ověřené na DPI-1 s Martinem, monitory v `/ROM`;
-  na SD DPI-1 je teď vzorový obsah (původní v `/_PUVODNI`, web `dpi.local`). Dál DPI-1L, pak vydání 0.4.2.
+  na SD DPI-1 je teď vzorový obsah (původní v `/_PUVODNI`, web `dpi.local`). DPI-1L s firmwarem z `main` prošla,
+  **vydáno 0.4.2** (`v0.4.2` s `.uf2` a zipem vzorové karty); v rámu teď DPI-1L.
   Den 22. 10. 9–17 h test linek bez zaseknutí (XMODEM B 22/22), regrese okna C000h v pořádku. Večer web odolnější
   (opakování GET, sloty), reset s namapovaným oknem resetuje karty, SD uklizená (firmware `docs/pracoviste.md`).
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
