@@ -96,5 +96,6 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   událost se ještě sleduje), telnet převezme nový klient (firmware `docs/mereni.md`, `docs/plan.md` bod 12).
   Regrese DPI-1L týž večer prošla; na noc 21./22. 10. zpět DPI-1 s nočním testem linek (firmware `docs/plan.md` 9a).
   **22. 10. ráno:** zaseknutí po 80 min = přetečení `time_us_32()` v `dpi_bus_sapi_running()` (reset karet 71,6 min po
-  resetu SAPI), opraveno a na DPI-1 nahráno v 7:49 (firmware `docs/mereni.md`), chyba je i v 0.4.0.
+  resetu SAPI), opraveno a na DPI-1 nahráno v 7:49 (firmware `docs/mereni.md`), chyba je i v 0.4.0. Ověřeno v 9:04
+  (72 min bez resetu karet), **vydáno 0.4.1** (`v0.4.1` na GitHubu s `.uf2`); DPI-1 v rámu má tentýž kód s číslem 0.4.0.
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).

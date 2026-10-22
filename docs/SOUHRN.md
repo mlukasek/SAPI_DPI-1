@@ -161,7 +161,7 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   Regrese DPI-1L s tímto firmwarem prošla (disky, XMODEM DSM-1V i DSP-1, tiskárna, RMD-1, terminál, 10× reset).
   Na noc zpět DPI-1 a celodenní test linek se záznamem monitoru (firmware `docs/plan.md` bod 12, 9a).
   Noc ukázala příčinu zaseknutí CP/M po 80 min: přetečení 32bitového času µs ve firmwaru (2^32 µs po resetu SAPI
-  „SAPI neběží“ → reset karet). Opraveno 22. 10. ráno, na DPI-1 nahráno (firmware `docs/mereni.md`).
+  „SAPI neběží“ → reset karet). Opraveno 22. 10. ráno, na DPI-1 nahráno a ověřeno, vydáno jako firmware **0.4.1**.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
