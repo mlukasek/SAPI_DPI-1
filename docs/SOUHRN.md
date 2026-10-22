@@ -164,7 +164,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   „SAPI neběží“ → reset karet). Opraveno 22. 10. ráno, na DPI-1 nahráno a ověřeno, vydáno jako firmware **0.4.1**.
   Den 22. 10. (9–17 h) test linek s opravou bez jediného zaseknutí, regrese okna C000h v pořádku (firmware `docs/mereni.md`).
   Večer: web odolnější proti špatné Wi-Fi (opakování GET, uvolňování slotů), reset s namapovaným oknem resetuje
-  emulované karty, SAPIemu hlásí 0.4.1, SD karta DPI-1 uklizená (`/_KOS`, `/DPITEST`).
+  emulované karty, SAPIemu hlásí 0.4.1, SD karta DPI-1 uklizená (`/_KOS`, `/DPITEST`). Vzorová SD karta pro obě
+  desky (firmware `sd/README.md`): skript, výchozí `DPI.INI` a varianty, demo disk D: ověřený na DPI-1.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
