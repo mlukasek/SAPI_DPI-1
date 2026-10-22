@@ -162,6 +162,7 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   Na noc zpět DPI-1 a celodenní test linek se záznamem monitoru (firmware `docs/plan.md` bod 12, 9a).
   Noc ukázala příčinu zaseknutí CP/M po 80 min: přetečení 32bitového času µs ve firmwaru (2^32 µs po resetu SAPI
   „SAPI neběží“ → reset karet). Opraveno 22. 10. ráno, na DPI-1 nahráno a ověřeno, vydáno jako firmware **0.4.1**.
+  Den 22. 10. (9–17 h) test linek s opravou bez jediného zaseknutí, regrese okna C000h v pořádku (firmware `docs/mereni.md`).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
