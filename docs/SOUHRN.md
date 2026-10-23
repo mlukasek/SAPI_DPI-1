@@ -173,6 +173,9 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   karty RAM-1V (čtení 049Ch občas D3 = 1, firmware `docs/mereni.md`). Dopoledne: chyba jde s čipem 62256 z patice A
   (i bez I/O, `CHIPT4`; refresh to není). Mapa: chyby jen na několika adresách čipu, slabé buňky; večer důkaz
   s čipem v patici B (`CHIPT6`).
+  Odpoledne 23. 10.: lehký debugger, etapa 3 (podmíněné body `if A=03 every 5`, Over přes celou smyčku, běh na
+  adresu; web a MCP). Při testu se jednou NMI vzalo dvakrát; obsluha je teď proti tomu odolná (/INT1 dole až do
+  zastavení, pak RETN na 0066h). Na DPI-1 nahráno, nevydáno (firmware `docs/funkce/debug.md`).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
