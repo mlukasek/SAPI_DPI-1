@@ -173,6 +173,13 @@ Celý rozbor: `SAPI_DPI-firmware/docs/dpi1.md`.
   Rev 1.1: 330 Ω do série jako R1 na DPI-1L.
 - [ ] **/RES je jen v U6**, takže chybí hrana pro přerušení. Pulz /RES po /RTL trvá jednotky µs, firmware ho musí
   chytat častým čtením U6 v PIO.
+- [ ] **Možný zákmit na /INT1 (NMI), 2026-10-23, k prozkoumání později:** při testu debuggeru se jednou z asi 40
+  zastavení vzalo NMI dvakrát. Druhé přišlo hned po první instrukci obsluhy, tedy jednotky µs po prvním, zhruba
+  v době náběžné hrany pulsu 2 µs přes U9 a 74LS05 (otevřený kolektor, pull-up, pomalý náběh). Softwarový souběh
+  zápisů do latche to podle rozboru není. Neměřeno. Firmware je proti tomu teď odolný (/INT1 dole až do zastavení
+  obsluhy, pak RETN na 0066h; firmware `docs/funkce/debug.md`, „Dvojité NMI“). Ověřit: Saleae (analogově i digitálně)
+  na /INT1 u JPR-1V a `debug stop` ve smyčce, případně jinde i `bus nmi`. Kdyby se zákmit potvrdil, pro rev 1.1
+  zvážit menší pull-up nebo Schmittův obvod a pro jiné uživatele NMI (např. `bus go`, `bus run`) to samé ošetření.
 - [x] **Rozpoznání desky firmwarem:** pull-up 10k na GP8–11 a GP22, pull-down 4k7 na GP19–21 (DPI-1L tam má
   sběrnici). Ověřeno na obou deskách (DPI-1L 2026-10-17 i bez SAPI a mimo rám, DPI-1 2026-10-18: „board check OK“).
 

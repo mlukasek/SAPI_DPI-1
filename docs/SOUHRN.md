@@ -105,7 +105,8 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 Viz `navrh.md`, sekce „Otevřené body“. Body před výrobou rev 1.0 jsou vyřešené: footprint FRB, polarita MAP1/MAP2
 (změřená), WAIT při 4 MHz (u paměti není potřeba). Zbývá:
 - mechanika: s Pico v dutinkových lištách se karta do vedlejšího slotu nevejde, se zapájeným ano (Martin 2026-10-18),
-- pro rev 1.1: nulování latche U9 i při resetu Pico, 330 Ω do /RTL, /RES jako hrana na GPIO (`navrh.md`).
+- pro rev 1.1: nulování latche U9 i při resetu Pico, 330 Ω do /RTL, /RES jako hrana na GPIO (`navrh.md`),
+- možný zákmit na /INT1 (jednou dvojité NMI při testu debuggeru 23. 10.), změřit Saleae (`navrh.md`).
 
 ## Firmware (stav 2026-10-21, verze 0.4.0 a vývoj)
 
