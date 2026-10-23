@@ -169,7 +169,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   DPI-1 (SD DPI-1 má teď vzorový obsah, původní v `/_PUVODNI`, web `dpi.local`); všechny varianty A–F ověřené
   s Martinem (hry, Bad Apple, PoP), na DPI-1L A, C, E. **Vydán firmware 0.4.2** (vzorová karta jako zip ve vydání,
   web odolnější, reset s oknem); oprava přetečení času ověřená i na DPI-1L. V rámu zase DPI-1 s 0.4.2 a původním
-  obsahem SD (vzorový v `/_DEMO`), DPI-1L venku se vzorovou kartou.
+  obsahem SD (vzorový v `/_DEMO`), DPI-1L venku se vzorovou kartou. Noc 22./23. 10.: DPI chytila snifferem vadu
+  karty RAM-1V (čtení 049Ch občas D3 = 1, firmware `docs/mereni.md`).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
