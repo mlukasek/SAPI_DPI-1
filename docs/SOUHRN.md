@@ -176,7 +176,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   s čipem v patici B (`CHIPT6`).
   Odpoledne 23. 10.: lehký debugger, etapa 3 (podmíněné body `if A=03 every 5`, Over přes celou smyčku, běh na
   adresu; web a MCP). Při testu se jednou NMI vzalo dvakrát; obsluha je teď proti tomu odolná (/INT1 dole až do
-  zastavení, pak RETN na 0066h). Na DPI-1 nahráno, nevydáno (firmware `docs/funkce/debug.md`).
+  zastavení, pak RETN na 0066h). Totéž ošetření dostal `bus run` (můstek pod CCP čeká, přerušení CCP zachová).
+  Na DPI-1 nahráno, nevydáno (firmware `docs/funkce/debug.md`, `docs/funkce/sapimem.md`).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
