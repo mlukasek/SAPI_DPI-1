@@ -186,6 +186,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   smyčky `L` vadný čip najde, s 22 pF bez chyby, ověřeno i bez DPI-1 v rámu. Hodiny 72421 na ZRMD-1 stály (STOP,
   TEST po vybití superkapacitoru), znovu nastavené. Nově DPI-1 pozná fyzickou kartu na portech emulované karty (i mimo
   `[bench]`): emulovaná se ztlumí, ve vaně na webu červeně, po vytažení fyzické se vrátí sama (ověřeno s DSM-1V).
+  Regrese DPI-1L s 0.4.3 prošla, **vydán firmware 0.4.3** (`v0.4.3` s `.uf2` a `RAMTEST.COM`). V rámu DPI-1L s 0.4.3,
+  DPI-1 venku (0.4.3 nahrát při návratu, na její SD zkopírovat zálohu ZRMD-1 `/ZRMD/NOW_1024B.BIN` z DPI-1L).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
