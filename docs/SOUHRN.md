@@ -183,7 +183,9 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   nebo kondenzátor 22 pF na /CS A chybu odstraní (CHIPT7 405 tisíc běhů bez chyby). Pád testu jednou zapsal paměť na
   RAM disk A: (ZRMD-1), obnoveno ze zálohy. Čip Martin vymění.
   Večer: `RAMTEST.COM` (firmware `docs/funkce/ramtest.md`), test paměti pod CP/M bez DPI pro kohokoli; režim
-  smyčky `L` vadný čip najde, s 22 pF bez chyby, ověřeno i bez DPI-1 v rámu.
+  smyčky `L` vadný čip najde, s 22 pF bez chyby, ověřeno i bez DPI-1 v rámu. Hodiny 72421 na ZRMD-1 stály (STOP,
+  TEST po vybití superkapacitoru), znovu nastavené. Nově DPI-1 pozná fyzickou kartu na portech emulované karty (i mimo
+  `[bench]`): emulovaná se ztlumí, ve vaně na webu červeně, po vytažení fyzické se vrátí sama (ověřeno s DSM-1V).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
