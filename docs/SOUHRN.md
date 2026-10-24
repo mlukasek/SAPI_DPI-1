@@ -178,6 +178,10 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   adresu; web a MCP). Při testu se jednou NMI vzalo dvakrát; obsluha je teď proti tomu odolná (/INT1 dole až do
   zastavení, pak RETN na 0066h). Totéž ošetření dostal `bus run` (můstek pod CCP čeká, přerušení CCP zachová).
   Na DPI-1 nahráno, nevydáno (firmware `docs/funkce/debug.md`, `docs/funkce/sapimem.md`).
+  24. 10.: vada RAM-1V objasněná (firmware `docs/mereni.md`): slabé buňky D3 podezřelého čipu 62256 (posun DJNZ F7
+  na 049Ch, 119Ch, 659Ch) se v patici A čtou občas jako 1, spouští to rušení na /CS A (Y0 dekodéru IC7). Sonda ~10 pF
+  nebo kondenzátor 22 pF na /CS A chybu odstraní (CHIPT7 405 tisíc běhů bez chyby). Pád testu jednou zapsal paměť na
+  RAM disk A: (ZRMD-1), obnoveno ze zálohy. Čip Martin vymění.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
