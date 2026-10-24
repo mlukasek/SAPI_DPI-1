@@ -182,6 +182,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   na 049Ch, 119Ch, 659Ch) se v patici A čtou občas jako 1, spouští to rušení na /CS A (Y0 dekodéru IC7). Sonda ~10 pF
   nebo kondenzátor 22 pF na /CS A chybu odstraní (CHIPT7 405 tisíc běhů bez chyby). Pád testu jednou zapsal paměť na
   RAM disk A: (ZRMD-1), obnoveno ze zálohy. Čip Martin vymění.
+  Večer: `RAMTEST.COM` (firmware `docs/funkce/ramtest.md`), test paměti pod CP/M bez DPI pro kohokoli; režim
+  smyčky `L` vadný čip najde, s 22 pF bez chyby, ověřeno i bez DPI-1 v rámu.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
