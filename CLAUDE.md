@@ -99,7 +99,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   dvojitému NMI), na DPI-1 nahraný, nevydaný (firmware `docs/funkce/debug.md`). **23./24. 10.:** vada RAM-1V objasněná
   (slabé buňky čipu + rušení na /CS A, 22 pF na /CS A pomáhá), `RAMTEST.COM` pro kohokoli, DPI-1 pozná fyzickou kartu
   na portech emulované (ztlumí emulovanou); regrese DPI-1L prošla, **vydáno 0.4.3** (`v0.4.3` s `.uf2` a `RAMTEST.COM`).
-  Od ~22:45 v rámu zase DPI-1 s 0.4.3 (firmware `docs/pracoviste.md`), DPI-1L venku.
+  Od ~22:45 v rámu zase DPI-1 s 0.4.3 (firmware `docs/pracoviste.md`), DPI-1L venku. V noci změřené /INT1:
+  dvojité NMI se nepotvrdilo, špičky jen při WAIT (`docs/navrh.md`). `RAMTEST L` přes noc s 22 pF: 0 chyb.
   **22. 10. ráno:** zaseknutí po 80 min = přetečení `time_us_32()` v `dpi_bus_sapi_running()` (reset karet 71,6 min po
   resetu SAPI), opraveno a na DPI-1 nahráno v 7:49 (firmware `docs/mereni.md`), chyba je i v 0.4.0. Ověřeno v 9:04
   (72 min bez resetu karet), **vydáno 0.4.1** (`v0.4.1` na GitHubu s `.uf2`); DPI-1 v rámu má tentýž kód s číslem 0.4.0.
