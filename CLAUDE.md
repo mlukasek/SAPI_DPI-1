@@ -38,8 +38,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - HW rev 1.0 je hotový a pushnutý (ERC/DRC bez chyb), DPS objednány 2026-10-02 (JLCPCB, spolu s DPI-1L).
 - Footprint FRB TY 517 6211 ověřen podle katalogu TESLA a DTR-1 (`docs/podklady.md`), kupovat TY 517 6211/62.
   Součástky objednány u Mouseru 2026-10-02 (náhrady SN74HCT574N a EEU-FC1E470H už v BOM). Konektor FRB Mouser neměl, deska je přesto osazená.
-- **Deska je osazená a oživená (2026-10-17/18), běží v SAPI.** Poslední vydaný firmware **0.4.3** (2026-10-24, `v0.4.3`
-  na GitHubu s `.uf2`); na DPI-1 od 2026-10-25 večer **0.5.0** ve vývoji (nevydaná). Firmware je společný s DPI-1L v repu
+- **Deska je osazená a oživená (2026-10-17/18), běží v SAPI.** Poslední vydaný firmware **0.5.0** (2026-10-25, `v0.5.0`
+  na GitHubu s `.uf2` a vzorovou SD kartou), na DPI-1 i DPI-1L. Firmware je společný s DPI-1L v repu
   `..\SAPI_DPI-firmware` (`-DDPI_BOARD=DPI1`), plán a stav po krocích v jeho `docs/dpi1.md`, měření
   v `docs/mereni.md`. Ověřeno: kontrola desky, U6 (BTN, CFG, /RES, /HLDA, /AEN, MAP), U9 (LED, /RTL), sniffer
   všech cyklů (adresy a data proti ECMON), emulace portů (IDE-1, Repository API ze Z80, cizí IN bez čekacího taktu).

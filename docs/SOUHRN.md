@@ -197,6 +197,8 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   Večer `DPI.COM` 7–8× rychlejší (bloky místo bajtů), hodiny ZRMD-1 znovu nastavené. Verze firmwaru zvednutá na
   **0.5.0** (REVD 00 05, nevydaná; vydání po regresi DPI-1L), na DPI-1 nahraná; nový `DPI.COM` na A:, B: a SD DPI-1.
   Snímky za sekundu: Bad Apple 28,7/s, PoP úvod 3,08/s. Regrese DPI-1L s 0.5.0 prošla (75 zkoušek), DPI-1L v rámu.
+  Ověřené i vypnuté emulované karty (ZRD-1V, RMD-1, RTC 72421, RTC-1, DSP-1, RPD-1). **Vydán firmware 0.5.0**
+  (`v0.5.0` s `.uf2`, vzorovou kartou, `RAMTEST.COM`, `RDBENCH.COM`); SAPIemu hlásí 0.5.0.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
