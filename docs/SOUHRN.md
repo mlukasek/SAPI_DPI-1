@@ -194,6 +194,7 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   25. 10.: rozbor schémat RAM-1V/JPR-1V; zemní drát IC10–IC7 chybu neodstraní, 22 pF u IC10 i u IC7 ano
   (rušení na celém vodiči /CS A). Další krok osciloskopem s vlastní sondou (firmware `docs/osciloskop.md`).
   Odpoledne zásobník jádra 0 firmwaru do hlavní SRAM (16 KB místo 6 KB, MSPLIM), na DPI-1 nahráno, regrese prošla.
+  Večer `DPI.COM` 7–8× rychlejší (bloky místo bajtů), hodiny ZRMD-1 znovu nastavené.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
