@@ -203,7 +203,9 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   `JPR-1V.md`), spouštěčem nejspíš vadné bajty od hlídače RAM disku kvůli chybě `bus stats` ve firmwaru (opraveno).
   26. 10. den s PoP 8 h bez zaseknutí; ZRMD-1 zpět v rámu (A: beze změny, hodiny po ~19 h venku ~2 s od PC).
   DPI-1 teď pozná i fyzický RAM disk na portech emulovaného (256 čtení 60h) a ztlumí ho; kontroly drží Z80 po
-  startu SAPI ~0,65 ms (s emulovaným RAM diskem ~1,4 ms). Firmware na DPI-1, zatím nevydaný.
+  startu SAPI ~0,65 ms (s emulovaným RAM diskem ~1,4 ms). Regrese DPI-1L s 0.5.1 prošla, **vydán firmware 0.5.1**
+  (`v0.5.1`), SAPIemu hlásí 0.5.1. V rámu DPI-1L. Další krok 0.5.2: kontrola fyzických karet napřed (přes /HOLD),
+  emulace až po ní, i na DPI-1L (firmware `docs/plan.md` 9f).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
