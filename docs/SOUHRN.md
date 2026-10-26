@@ -199,6 +199,11 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   Snímky za sekundu: Bad Apple 28,7/s, PoP úvod 3,08/s. Regrese DPI-1L s 0.5.0 prošla (75 zkoušek), DPI-1L v rámu.
   Ověřené i vypnuté emulované karty (ZRD-1V, RMD-1, RTC 72421, RTC-1, DSP-1, RPD-1). **Vydán firmware 0.5.0**
   (`v0.5.0` s `.uf2`, vzorovou kartou, `RAMTEST.COM`, `RDBENCH.COM`); SAPIemu hlásí 0.5.0.
+  Noc 25./26. 10. s PoP z emulované ZRD-1V: zaseknutí ve WAIT (známý mechanismus STSTB při INTA, SAPIemu
+  `JPR-1V.md`), spouštěčem nejspíš vadné bajty od hlídače RAM disku kvůli chybě `bus stats` ve firmwaru (opraveno).
+  26. 10. den s PoP 8 h bez zaseknutí; ZRMD-1 zpět v rámu (A: beze změny, hodiny po ~19 h venku ~2 s od PC).
+  DPI-1 teď pozná i fyzický RAM disk na portech emulovaného (256 čtení 60h) a ztlumí ho; kontroly drží Z80 po
+  startu SAPI ~0,65 ms (s emulovaným RAM diskem ~1,4 ms). Firmware na DPI-1, zatím nevydaný.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
