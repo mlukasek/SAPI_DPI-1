@@ -220,6 +220,9 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   SAPIemu hlásí 0.5.2. Od ~20:40 v rámu zase DPI-1 s 0.5.2 a ZRMD-1 (ověřeno zapnutím se Saleae, brána, menu
   ECMONu, `bench check`); při zapnutí jedna neškodná odpověď hlídače na fantomový cyklus z rampy napájení (oprava
   na 0.5.3, firmware `docs/plan.md` 12.4).
+  Týž večer změřená rychlost Prince of Persia (DOS build) s Martinem: skutečná sestava ukázka 10,8 snímku/s bez
+  omezovače, s emulovanou RAM-1V a ZRD-1V 7,6 (Z80 67 %, cache RAM disku 80 KB nestačí; jen ZRD-1V emulovaná 8,4,
+  91 %). Firmware `docs/mereni.md`, nápad víc RAM pro cache v `docs/plan.md` 12.5.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
