@@ -204,8 +204,13 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   26. 10. den s PoP 8 h bez zaseknutí; ZRMD-1 zpět v rámu (A: beze změny, hodiny po ~19 h venku ~2 s od PC).
   DPI-1 teď pozná i fyzický RAM disk na portech emulovaného (256 čtení 60h) a ztlumí ho; kontroly drží Z80 po
   startu SAPI ~0,65 ms (s emulovaným RAM diskem ~1,4 ms). Regrese DPI-1L s 0.5.1 prošla, **vydán firmware 0.5.1**
-  (`v0.5.1`), SAPIemu hlásí 0.5.1. V rámu DPI-1L. Další krok 0.5.2: kontrola fyzických karet napřed (přes /HOLD),
-  emulace až po ní, i na DPI-1L (firmware `docs/plan.md` 9f).
+  (`v0.5.1`), SAPIemu hlásí 0.5.1.
+  26./27. 10. **brána při startu SAPI** (firmware `docs/plan.md` 9f, `docs/mereni.md`): po zapnutí i studeném startu
+  DPI drží Z80 ve WAIT v prvním M1, 10 ms po power-on resetu /HOLD (Z80 dá sběrnici z WAIT za ~1 µs, změřeno
+  290/290 na DPI-1L a 80/80 na DPI-1), zkontroluje emulované karty proti rámu, ztlumí, na DPI-1 smaže podpis ECMONu,
+  pak první instrukce; Z80 při zapnutí čeká 300 ms (bez brány 289 ms). Po resetu bez držení, ztlumení přes
+  `dpi restart`. Studený start trvá 1,31 s (Wi-Fi 0,79 s, karty 0,38 s; Martin: nechat). Na DPI-1 ověřeno, v rámu
+  DPI-1 s tímto firmwarem a ZRMD-1; DPI-1L čeká na zkoušky, pak vydání 0.5.2.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
