@@ -211,6 +211,9 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   pak první instrukce; Z80 při zapnutí čeká 300 ms (bez brány 289 ms). Po resetu bez držení, ztlumení přes
   `dpi restart`. Studený start trvá 1,31 s (Wi-Fi 0,79 s, karty 0,38 s; Martin: nechat). Na DPI-1 ověřeno, v rámu
   DPI-1 s tímto firmwarem a ZRMD-1; DPI-1L čeká na zkoušky, pak vydání 0.5.2.
+  27. 10. dopoledne (Martin remote): kontrola kódu agenty, kde jádro 0 stojí, zatímco Z80 čeká; opravy (zápis do
+  latche U9 jedním pokusem, čekání příkazů a webu obsluhují karty, zásah hlídače do logu), ověřeno na DPI-1,
+  regrese po etapách bez odpovědí hlídače. Zkušební skripty ve firmwaru `tools/hwtest/`.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.

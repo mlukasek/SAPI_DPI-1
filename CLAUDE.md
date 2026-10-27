@@ -41,7 +41,9 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - **Deska je osazená a oživená (2026-10-17/18), běží v SAPI.** Poslední vydaný firmware **0.5.1** (2026-10-26, `v0.5.1`
   na GitHubu s `.uf2`; vzorová SD karta ve `v0.5.0`), na DPI-1 i DPI-1L. Na DPI-1 od 27. 10. firmware
   s „bránou“ (nevydaný, budoucí 0.5.2): po zapnutí SAPI drží Z80, zkontroluje emulované karty proti rámu a ztlumí,
-  pak první instrukce (firmware `docs/plan.md` 9f). DPI-1L čeká na zkoušky. Firmware je společný s DPI-1L v repu
+  pak první instrukce (firmware `docs/plan.md` 9f). Od 27. 10. dopoledne i opravy čekání jádra 0
+  (latch U9, obsluha karet v čekání příkazů a webu). DPI-1L čeká na zkoušky (seznam v plánu 9f, skripty ve
+  firmwaru `tools/hwtest/`). Firmware je společný s DPI-1L v repu
   `..\SAPI_DPI-firmware` (`-DDPI_BOARD=DPI1`), plán a stav po krocích v jeho `docs/dpi1.md`, měření
   v `docs/mereni.md`. Ověřeno: kontrola desky, U6 (BTN, CFG, /RES, /HLDA, /AEN, MAP), U9 (LED, /RTL), sniffer
   všech cyklů (adresy a data proti ECMON), emulace portů (IDE-1, Repository API ze Z80, cizí IN bez čekacího taktu).
