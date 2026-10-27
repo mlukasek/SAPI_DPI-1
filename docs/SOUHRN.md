@@ -217,7 +217,9 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   27. 10. večer: zkoušky DPI-1L s Martinem (zapnutí s USB i bez, RESET, 10× `sapi reset`, ztlumení přes
   `dpi restart`, test funkcí, regrese CP/M, XMODEM) prošly; nalezena a opravena chyba časového razítka (`now | 1u`
   o 1 ms napřed, DPI-1L po každém druhém resetu nekontrolovala emulované karty). **Vydán firmware 0.5.2** (`v0.5.2`),
-  SAPIemu hlásí 0.5.2. V rámu DPI-1L s 0.5.2 a ZRMD-1, DPI-1 venku (před dalším použitím nahrát 0.5.2).
+  SAPIemu hlásí 0.5.2. Od ~20:40 v rámu zase DPI-1 s 0.5.2 a ZRMD-1 (ověřeno zapnutím se Saleae, brána, menu
+  ECMONu, `bench check`); při zapnutí jedna neškodná odpověď hlídače na fantomový cyklus z rampy napájení (oprava
+  na 0.5.3, firmware `docs/plan.md` 12.4).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.

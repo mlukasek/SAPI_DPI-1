@@ -39,7 +39,7 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - Footprint FRB TY 517 6211 ověřen podle katalogu TESLA a DTR-1 (`docs/podklady.md`), kupovat TY 517 6211/62.
   Součástky objednány u Mouseru 2026-10-02 (náhrady SN74HCT574N a EEU-FC1E470H už v BOM). Konektor FRB Mouser neměl, deska je přesto osazená.
 - **Deska je osazená a oživená (2026-10-17/18), běží v SAPI.** Poslední vydaný firmware **0.5.2** (2026-10-27, `v0.5.2`
-  na GitHubu s `.uf2`; vzorová SD karta ve `v0.5.0`), na DPI-1L (DPI-1 venku má firmware z 27. 10. dopoledne). Na DPI-1 od 27. 10. firmware
+  na GitHubu s `.uf2`; vzorová SD karta ve `v0.5.0`), na obou deskách; v rámu od 27. 10. ~20:40 zase DPI-1. Na DPI-1 od 27. 10. firmware
   s „bránou“ (od 0.5.2): po zapnutí SAPI drží Z80, zkontroluje emulované karty proti rámu a ztlumí,
   pak první instrukce (firmware `docs/plan.md` 9f). Od 27. 10. dopoledne i opravy čekání jádra 0
   (latch U9, obsluha karet v čekání příkazů a webu). 27. 10. večer zkoušky DPI-1L
