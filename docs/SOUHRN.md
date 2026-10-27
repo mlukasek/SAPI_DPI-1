@@ -214,6 +214,10 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   27. 10. dopoledne (Martin remote): kontrola kódu agenty, kde jádro 0 stojí, zatímco Z80 čeká; opravy (zápis do
   latche U9 jedním pokusem, čekání příkazů a webu obsluhují karty, zásah hlídače do logu), ověřeno na DPI-1,
   regrese po etapách bez odpovědí hlídače. Zkušební skripty ve firmwaru `tools/hwtest/`.
+  27. 10. večer: zkoušky DPI-1L s Martinem (zapnutí s USB i bez, RESET, 10× `sapi reset`, ztlumení přes
+  `dpi restart`, test funkcí, regrese CP/M, XMODEM) prošly; nalezena a opravena chyba časového razítka (`now | 1u`
+  o 1 ms napřed, DPI-1L po každém druhém resetu nekontrolovala emulované karty). **Vydán firmware 0.5.2** (`v0.5.2`),
+  SAPIemu hlásí 0.5.2. V rámu DPI-1L s 0.5.2 a ZRMD-1, DPI-1 venku (před dalším použitím nahrát 0.5.2).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
