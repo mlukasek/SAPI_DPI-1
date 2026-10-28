@@ -232,6 +232,11 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   linka chová jako skutečná karta; vzorová karta a konfigurace DPI-1 mají na 10h `charset=utf-8` a `xmodem=1`.
   Rychlost, převod a XMODEM každé linky DSM-1V jdou měnit za běhu (`lines set`, web Cards; na panelu v rámu místo
   K3/K2). Firmware `docs/karty/dsm1.md`. DPI-1L: nahrát firmware a doplnit `xmodem=1`, až bude v rámu.
+  Týž den rychlosti emulované DSM-1V: `lines set` a web do 460800 Bd jako skutečná karta (Liborova umí 230400
+  a 460800), `DPI.INI` ručně do 921600. Linka nic neztratí, ale CP/M přes BDOS stihne ~1,8 KB/s při jakékoli
+  rychlosti (`TYPE` 40 KB za ~23 s při 115200 i 921600 Bd, brzdí Z80) a XMODEM se nezrychlí (firmware
+  `docs/mereni.md`). CP/M na sestavě autora stránkuje výpis po 22 řádcích. Web: stránka Cards je teď „Emulované
+  karty“ (Emulated cards).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
