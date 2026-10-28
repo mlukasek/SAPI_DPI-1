@@ -242,6 +242,10 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   RAM disk; 12.3), konec paketu XMODEM podle součtu nebo CRC. DPI-1L s 0.5.3 v rámu jako **`dpi1l.local`** (DPI-1 je
   `dpi1.local`, vzorová karta `dpi.local`): test funkcí 72/75, regrese CP/M, XMODEM všech linek a Tera Term napřímo
   v pořádku. Vydání 0.5.3 a nová vzorová karta čekají na Martinovu kontrolu karty.
+  28. 10. večer: DPI-1 zpět v rámu s finální 0.5.3. DSP-1 má stejné nastavení linek za běhu jako DSM-1V (rychlost
+  přepínače SA3/SA4, UTF-8 / binary, XMODEM; konzole, web, panel), Martin přes ni ověřil DOPCP a DOCPMP tam i zpět.
+  BomberNet 0.3.0 na A: (ZRMD-1), v kořeni SD DPI-1 a v obrazu `RD60.BIN`; Martin: „funguje to jako víno“.
+  Zbývá: DPI-1L finální 0.5.3 a BomberNet na její SD, pak vydání 0.5.3 (firmware `docs/plan.md` 12.7).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
