@@ -237,6 +237,11 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   rychlosti (`TYPE` 40 KB za ~23 s při 115200 i 921600 Bd, brzdí Z80) a XMODEM se nezrychlí (firmware
   `docs/mereni.md`). CP/M na sestavě autora stránkuje výpis po 22 řádcích. Web: stránka Cards je teď „Emulované
   karty“ (Emulated cards).
+  28. 10. odpoledne: **verze 0.5.3** (nevydaná): navíc hlídač při zapnutí a vypnutí SAPI se počítá zvlášť (fantomový
+  cyklus z rampy napájení, firmware plán 12.4), opravy časových razítek (RTC-1 v 64 bitech, `bench check`, USB, RPD-1,
+  RAM disk; 12.3), konec paketu XMODEM podle součtu nebo CRC. DPI-1L s 0.5.3 v rámu jako **`dpi1l.local`** (DPI-1 je
+  `dpi1.local`, vzorová karta `dpi.local`): test funkcí 72/75, regrese CP/M, XMODEM všech linek a Tera Term napřímo
+  v pořádku. Vydání 0.5.3 a nová vzorová karta čekají na Martinovu kontrolu karty.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
