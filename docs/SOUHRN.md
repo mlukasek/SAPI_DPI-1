@@ -248,7 +248,9 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   ~21 h: na SD DPI-1 vzorová karta 0.5.3 (Martinův obsah v `/_PUVODNI`, web `dpi.local`), Martin ji prohlédl: dobrá;
   přidán BomberNet 0.3.0 (Prince of Persia zatím ne). `DPI DIR` pod CP/M už nevypisuje `System Volume Information`
   (skryté a systémové položky, jako web), ověřeno na DPI-1.
-  Zbývá: DPI-1L finální 0.5.3 a BomberNet na její SD, pak vydání 0.5.3 (firmware `docs/plan.md` 12.7).
+  ~21:45 DPI-1L v rámu s finální 0.5.3, BomberNet 0.3.0 a vzorovou kartou 0.5.3 na SD (`dpi1l.local`); Martin ověřil
+  `DPI DIR /`. **~22 h vydáno 0.5.3** (`v0.5.3` s `.uf2` obou desek, `DPI_SD_DEMO-0.5.3.zip`, `DPI.COM`,
+  `RAMTEST.COM`, `RDBENCH.COM`). DPI-1 je venku se vzorovou kartou (Martinův obsah v `/_PUVODNI`).
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.

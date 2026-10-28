@@ -38,9 +38,9 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - HW rev 1.0 je hotový a pushnutý (ERC/DRC bez chyb), DPS objednány 2026-10-02 (JLCPCB, spolu s DPI-1L).
 - Footprint FRB TY 517 6211 ověřen podle katalogu TESLA a DTR-1 (`docs/podklady.md`), kupovat TY 517 6211/62.
   Součástky objednány u Mouseru 2026-10-02 (náhrady SN74HCT574N a EEU-FC1E470H už v BOM). Konektor FRB Mouser neměl, deska je přesto osazená.
-- **Deska je osazená a oživená (2026-10-17/18), běží v SAPI.** Poslední vydaný firmware **0.5.2** (2026-10-27, `v0.5.2`
-  na GitHubu s `.uf2`; vzorová SD karta ve `v0.5.0`); **0.5.3** hotová a ověřená na DPI-1L, vydání čeká (firmware
-  `docs/plan.md` 12.7). V rámu od 28. 10. odpoledne DPI-1L (`dpi1l.local`), DPI-1 venku (`dpi1.local`). Na DPI-1 od 27. 10. firmware
+- **Deska je osazená a oživená (2026-10-17/18), běží v SAPI.** Poslední vydaný firmware **0.5.3** (2026-10-28 večer, `v0.5.3`
+  na GitHubu s `.uf2` a vzorovou SD kartou s BomberNetem; firmware `docs/plan.md` 12.7). V rámu od 28. 10. ~21:45
+  DPI-1L (`dpi1l.local`), DPI-1 venku se vzorovou kartou na SD (`dpi.local`, Martinův obsah v `/_PUVODNI`). Na DPI-1 od 27. 10. firmware
   s „bránou“ (od 0.5.2): po zapnutí SAPI drží Z80, zkontroluje emulované karty proti rámu a ztlumí,
   pak první instrukce (firmware `docs/plan.md` 9f). Od 27. 10. dopoledne i opravy čekání jádra 0
   (latch U9, obsluha karet v čekání příkazů a webu). 27. 10. večer zkoušky DPI-1L
