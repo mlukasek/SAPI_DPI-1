@@ -223,6 +223,15 @@ Firmware je společný s DPI-1L: repo [SAPI_DPI-firmware](https://github.com/mlu
   Týž večer změřená rychlost Prince of Persia (DOS build) s Martinem: skutečná sestava ukázka 10,8 snímku/s bez
   omezovače, s emulovanou RAM-1V a ZRD-1V 7,6 (Z80 67 %, cache RAM disku 80 KB nestačí; jen ZRD-1V emulovaná 8,4,
   91 %). Firmware `docs/mereni.md`, nápad víc RAM pro cache v `docs/plan.md` 12.5.
+  28. 10. (firmware po 0.5.2, na DPI-1): **XMODEM s Tera Termem přes telnet.** Programy J. Bíby píšou mezi pakety
+  text na tutéž linku (DOPC10 „Vysilam paket NN“, DOCPM10 „Cekam paket #NN“); Tera Term na každý cizí bajt zahodí
+  celý buffer i s paketem a „C“ z „Cekam“ bere jako žádost o CRC, přes TCP přijde text s paketem v jednom kuse
+  (zjištěno TCP prostředníkem, firmware `docs/mereni.md`). DPI teď přenos pozná (hlavička paketu, NAK od SAPI),
+  na jeho dobu vypne převod češtiny a do PC pouští jen protokol (`xmodem=1`). Ověřeno s Martinem: DOPC10/DOCPM10
+  tam a zpět na 9600 i 115200 Bd, binary i UTF-8. U DOCPM10 spustit Send až po „Cekam paket #01“. Bez klíčů se
+  linka chová jako skutečná karta; vzorová karta a konfigurace DPI-1 mají na 10h `charset=utf-8` a `xmodem=1`.
+  Rychlost, převod a XMODEM každé linky DSM-1V jdou měnit za běhu (`lines set`, web Cards; na panelu v rámu místo
+  K3/K2). Firmware `docs/karty/dsm1.md`. DPI-1L: nahrát firmware a doplnit `xmodem=1`, až bude v rámu.
 
 Zbývá podle potřeby: další okna paměti (ROM). Nápady do budoucna (výkon her z fyzického
 a emulovaného RAM disku, odposlech AND-1V) jsou ve firmwaru v `docs/plan.md`.
