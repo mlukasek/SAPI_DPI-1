@@ -13,8 +13,9 @@ Jednodušší verze bez logických obvodů, jen pro I/O porty: [SAPI_DPI-1L](htt
 
 <img src="docs/DPI-1_karta.png" alt="DPI-1 shora, konektor dole" width="300"> <img src="docs/DPI-1_ikona.svg" alt="Ikona DPI-1 pro web" width="120">
 
-Render shora s konektorem FRB dole (`python tools/render_card.py`, doplní modely konektoru, tlačítek a karty microSD)
-a ikona karty pro web firmwaru (`docs/DPI-1_ikona.svg`).
+Render shora s konektorem FRB dole a ikona karty pro web firmwaru (`docs/DPI-1_ikona.svg`). Obrázek karty i 3D
+náhledy v `docs/` dělá `python tools/render_card.py`: doplní modely konektoru, tlačítek, karty microSD a obvody
+do patic.
 
 ## Stav
 
@@ -75,7 +76,7 @@ S firmwarem [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware) (
 | `lib/` | projektová knihovna: konektor sběrnice SAPI, footprint FRB TY 517 6211 |
 | `production/` | výrobní data rev 1.2 (gerbery, vrtání, zip pro JLCPCB), BOM pro Mouser |
 | `docs/` | schéma v PDF, BOM, obrázky, návrh a rozhodnutí, rešerše |
-| `tools/` | skripty: schéma, BOM, obrázek karty (aktuální), deska rev 1.0 a routování, přechod na rev 1.2 (`rev12_pcb.py`) |
+| `tools/` | skripty: schéma, BOM, obrázky (aktuální), deska rev 1.0 a routování, přechod na rev 1.2 (`rev12_pcb.py`) |
 
 ### Dokumentace
 

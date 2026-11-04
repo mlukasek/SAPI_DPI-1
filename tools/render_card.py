@@ -1,13 +1,14 @@
-"""Picture of the whole card: KiCad 3D render with the parts that have no 3D model, FRB connector down.
+"""Pictures of the card for docs/: KiCad 3D renders with the parts that have no 3D model and with chips in the sockets.
 
-    python tools/render_card.py            # -> docs/DPI-1_karta.png
+    python tools/render_card.py            # -> docs/DPI-1_karta.png (FRB connector down) and the views in VIEWS
 
 KiCad 10 has no model for the FRB TY 517 62 11 (J1) and for the angled buttons Omron B3F-315x (SW1, SW2). This
-script draws simple VRML models of them (boxes), adds a microSD card in the slot (J2, Hirose DM3AT-SF-PEJM5 has its
-own model since rev 1.2), puts them into a COPY of the board in a temporary folder and renders it there with
-kicad-cli; DPI-1.kicad_pcb is not touched. The same script as in SAPI_DPI-1L.
-Two renders are combined: the colours from the 'high' one, the transparency from the 'basic' one (the high
-one leaves a grey shadow around the board). Needs Pillow.
+script draws simple VRML models of them (boxes), adds a microSD card in the slot (J2, Hirose DM3AT-SF-PEJM5 has
+its own model since rev 1.2) and a DIP package into every DIP socket, puts them into a COPY of the board in a temporary folder
+and renders it there with kicad-cli; DPI-1.kicad_pcb is not touched (models added to the board itself would make DRC
+report the footprints as different from the library).
+The card: two renders combined, the colours from the 'high' one, the transparency from the 'basic' one (the high one
+leaves a grey shadow around the board). The views: one 'high' render each, opaque background. Needs Pillow.
 """
 import os
 import re
@@ -20,8 +21,13 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KICAD_CLI = 'C:/Program Files/KiCad/10.0/bin/kicad-cli.exe'
-OUT = os.path.join(ROOT, 'docs', 'DPI-1_karta.png')
+BOARD = 'DPI-1'
+OUT = os.path.join(ROOT, 'docs', BOARD + '_karta.png')
 SIZE = 1600
+# the 3D views docs/<BOARD>_<name>.png: (name, side, rotation for a perspective view or None, width, height)
+VIEWS = (('top', 'top', None, 1568, 1288), ('bottom', 'bottom', None, 1568, 1288),
+         ('3d', 'top', '-50,0,-25', 1768, 1288))
+IC_LIFT = 3.6           # a DIP package in a socket: the socket is 4.0 mm high, the package body starts 0.4 mm up
 
 # (diffuse, specular, shininess)
 GREEN = ((0.10, 0.42, 0.26), (0.25, 0.30, 0.25), 0.25)
@@ -110,6 +116,12 @@ def model_block(path):
             '\t\t\t(rotate\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t)' % (path, s, s, s))
 
 
+def ic_block(pins):
+    return ('(model "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-%d_W7.62mm.step"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 %g)'
+            '\n\t\t\t)\n\t\t\t(scale\n\t\t\t\t(xyz 1 1 1)\n\t\t\t)\n\t\t\t(rotate\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t)'
+            % (pins, IC_LIFT))
+
+
 REPLACE = (('J1', frb), ('SW1', b3f), ('SW2', b3f))         # parts without a model: our boxes instead
 ADD = (('J2', microsd_card),)                    # parts with a model: our boxes added
 
@@ -117,10 +129,10 @@ ADD = (('J2', microsd_card),)                    # parts with a model: our boxes
 def board_copy(tmp):
     models = {ref: fn().write(os.path.join(tmp, ref + '.wrl')) for ref, fn in REPLACE + ADD}
     replace = {ref for ref, _ in REPLACE}
-    shutil.copy(os.path.join(ROOT, 'DPI-1.kicad_pro'), tmp)
-    with open(os.path.join(ROOT, 'DPI-1.kicad_pcb'), encoding='utf-8') as f:
+    shutil.copy(os.path.join(ROOT, BOARD + '.kicad_pro'), tmp)
+    with open(os.path.join(ROOT, BOARD + '.kicad_pcb'), encoding='utf-8') as f:
         s = f.read()
-    out, pos = [], 0
+    out, pos, chips = [], 0, 0
     for m in re.finditer(r'\(footprint "[^"]+".*?\n\t\)', s, re.S):
         fp = m.group(0)
         ref = re.search(r'\(property "Reference" "([^"]+)"', fp).group(1)
@@ -128,12 +140,17 @@ def board_copy(tmp):
             if ref in replace:
                 fp = re.sub(r'\(model ".*?\n\t\t\)', '', fp, flags=re.S)
             fp = fp[:-3] + '\t\t' + model_block(models[ref]) + '\n\t)'
+        dip = re.match(r'\(footprint "Package_DIP:DIP-(\d+)_W7\.62mm_Socket"', fp)
+        if dip:
+            fp = fp[:-3] + '\t\t' + ic_block(int(dip.group(1))) + '\n\t)'
+            chips += 1
         out.append(s[pos:m.start()] + fp)
         pos = m.end()
     out.append(s[pos:])
     if len(models) != sum(1 for o in out if '.wrl"' in o):
         sys.exit('not all of %s found in the board' % ', '.join(models))
-    path = os.path.join(tmp, 'DPI-1.kicad_pcb')
+    print('chips in %d sockets' % chips)
+    path = os.path.join(tmp, BOARD + '.kicad_pcb')
     with open(path, 'w', encoding='utf-8') as f:
         f.write(''.join(out))
     return path
@@ -147,11 +164,23 @@ def render(pcb, quality, out):
     return Image.open(out).convert('RGBA')
 
 
+def view(pcb, name, side, rotate, width, height):
+    out = os.path.join(ROOT, 'docs', '%s_%s.png' % (BOARD, name))
+    cmd = [KICAD_CLI, 'pcb', 'render', '--side', side, '--quality', 'high', '--background', 'opaque',
+           '--width', str(width), '--height', str(height), '-o', out, pcb]
+    if rotate:
+        cmd[5:5] = ['--perspective', '--rotate', rotate, '--zoom', '0.75']
+    subprocess.run(cmd, check=True, capture_output=True)
+    print(out)
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         pcb = board_copy(tmp)
         high = render(pcb, 'high', os.path.join(tmp, 'high.png'))
         basic = render(pcb, 'basic', os.path.join(tmp, 'basic.png'))
+        for v in VIEWS:
+            view(pcb, *v)
     high.putalpha(basic.getchannel('A'))
     x0, y0, x1, y1 = high.getchannel('A').getbbox()
     pad = 8
