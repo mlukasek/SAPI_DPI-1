@@ -27921,7 +27921,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 			(at 309.88 294.64 0)
 			(effects
 				(font
@@ -28383,7 +28383,7 @@
 		)
 		(uuid "11b4ddf9-5ac9-5dc8-ae67-4c55f5966d6b")
 	)
-	(text "R6: /RTL z U10 přes 330R (LS05 vybíjí 20u na JPR-1V), stojící odpor"
+	(text "R6: /RTL z U10 přes 330R (LS05 vybíjí 20u na JPR-1V)"
 		(exclude_from_sim no)
 		(at 335.28 307.34 0)
 		(effects
@@ -28391,7 +28391,7 @@
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "4b360e64-b011-5b7c-90a9-67c19f2f1039")
+		(uuid "f8406a9d-e3d9-580d-b257-c70fec66b34d")
 	)
 	(text "R7: pull-down /RES (při vypnutém SAPI čte L), volitelný"
 		(exclude_from_sim no)

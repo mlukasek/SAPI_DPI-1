@@ -13,3 +13,5 @@ __pycache__/
 *.ses
 # reporty prohlížečů gerberů
 Transcode Report.txt
+# lokální historie KiCadu 10
+.history/

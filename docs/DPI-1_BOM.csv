@@ -20,7 +20,7 @@
 "R1,R4","1k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","Yageo","MFR-25FBF52-1K","603-MFR-25FBF52-1K","2"
 "R2","4k7","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","Yageo","MFR-25FBF52-4K7","603-MFR-25FBF52-4K7","1"
 "R5","680","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","Yageo","MFR-25FBF52-680R","603-MFR-25FBF52-680R","1"
-"R6","330R","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical","Yageo","MFR-25FBF52-330R","603-MFR-25FBF52-330R","1"
+"R6","330R","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","Yageo","MFR-25FBF52-330R","603-MFR-25FBF52-330R","1"
 "R7","10k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","Yageo","MFR-25FBF52-10K","603-MFR-25FBF52-10K","1"
 "RN1","10k","Resistor_THT:R_Array_SIP9","Bourns","4609X-101-103LF","652-4609X-1LF-10K","1"
 "RN2","4k7","Resistor_THT:R_Array_SIP5","Bourns","4605X-101-472LF","652-4605X-1LF-4.7K","1"

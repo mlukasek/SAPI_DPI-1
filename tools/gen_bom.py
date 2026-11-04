@@ -34,7 +34,7 @@ DESC = {
     '667-EEU-FR1H100': 'Elektrolyt 10u/50V 5x11, rozteč 2,0',
     '80-C322C104K5R': 'Keramický 100n/50V X7R, rozteč 5,08',
     '798-DM3AT-SF-PEJM5': 'Slot microSD push-push (SMD)',
-    '603-MFR-25FBF52-330R': 'Rezistor 330R v sérii s /RTL, montáž nastojato (rozteč 2,54)',
+    '603-MFR-25FBF52-330R': 'Rezistor 330R v sérii s /RTL',
     '603-MFR-25FBF52-10K': 'Rezistor 10k (pull-down /RES), volitelný',
     '': 'Konektor FRB 62 pin vidlice úhlová – sehnat jinde (vintage, např. ave-electro.cz)',
 }

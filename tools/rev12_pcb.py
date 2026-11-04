@@ -9,11 +9,12 @@
   back (13 mm further from the edge), so the SD lines from RN3 and SCK from the Pico are drawn again next to it:
   MOSI and DAT2 on F.Cu, MISO and DAT1 down on B.Cu and a via under MOSI, SCK from above under the slot body
   (F.Cu, right of the contact row). C15 moves under the slot.
-- R6 330R in series with /RTL (U10 pin 6 -> bus), a standing resistor in the straight /RTL track between U1 and U4;
-  the U10 side becomes the net /~{RTL_OC}.
+- R6 330R in series with /RTL (U10 pin 6 -> bus), lying in the gap between U1 and U4 along the y axis: pad 2 on the
+  straight /RTL track (U10 side, net /~{RTL_OC}), pad 1 10.16 mm below, back to the track by B.Cu and a via left of
+  pad 2 (J1 side); the track between the via and pad 2 goes away.
 - R7 10k pull-down on /RES next to J1, C16 220p on /INT1 (not fitted by default).
-- Fields of U7, U8 and C1 as in the schematic, the revision on the silkscreen. (The values of C1 and C2 were
-  corrected afterwards by hand to the ordered parts: 47u/25V, 10u/50V.)
+- Fields of U7, U8 and C1 as in the schematic, the values of C1 and C2 as the ordered parts (47u/25V, 10u/50V),
+  the revision on the silkscreen.
 Runs only on the rev 1.0 board (2 layers); --dry places J2 on a copy and prints its pads.
 """
 import os
@@ -36,7 +37,8 @@ X_PWR = 181.60                                               # vias of the suppl
 SH_VIA = (180.20, 96.00)                                     # GND via for the top shield pad
 C15_AT = (176.00, 109.60)
 RTL_SPLIT = ((87.10, 111.45), (115.16, 111.45))              # the straight /RTL track for R6
-R6_PAD1 = (93.35, 111.45)                                    # J1 side; pad 2 2.54 mm right (U10 side)
+R6_PAD2 = (96.00, 111.45)                                    # on the track (U10 side); pad 1 10.16 mm below
+RTL_VIA = (93.60, 111.45)                                    # on the track (J1 side), B.Cu to R6 pad 1
 R7_PAD1 = (69.46, 84.27)                                     # on the /RES track (B.Cu), pad 2 10.16 mm above
 C16_PAD1 = (135.24, 144.15)                                  # on the /INT1 track (F.Cu), pad 2 5 mm below
 W_SIG, W_PWR = 0.25, 0.40
@@ -98,7 +100,7 @@ def main():
                                          ('U8', {'MPN': 'SN74HCT574N', 'Mouser': '595-SN74HCT574N'}),
                                          ('C1', {'MPN': 'EEU-FC1E470H', 'Mouser': '667-EEU-FC1E470H'}))]
     j2 = load_fp('Connector_Card', 'microSD_HC_Hirose_DM3AT-SF-PEJM5')
-    r6 = load_fp('Resistor_THT', 'R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical')
+    r6 = load_fp('Resistor_THT', 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal')
     r7 = load_fp('Resistor_THT', 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal')
     c16 = load_fp('Capacitor_THT', 'C_Disc_D5.0mm_W2.5mm_P5.00mm')
 
@@ -231,10 +233,13 @@ def main():
     via('GND', SH_VIA, VIA_PWR)
     track(pcbnew.F_Cu, 'GND', W_PWR, SH_VIA, sh)
 
-    # ---- /RTL: the straight track split for R6 (standing resistor, pad 1 on the J1 side)
-    r6x = R6_PAD1[0] + 2.54
-    track(pcbnew.F_Cu, '/~{RTL}', W_SIG, RTL_SPLIT[0], R6_PAD1)
-    track(pcbnew.F_Cu, '/~{RTL_OC}', W_SIG, (r6x, R6_PAD1[1]), RTL_SPLIT[1])
+    # ---- /RTL: the straight track split for R6 (pad 2 on the track, pad 1 below, B.Cu and a via back to the track)
+    r6p1 = (R6_PAD2[0], R6_PAD2[1] + 10.16)
+    d = r6p1[0] - RTL_VIA[0]
+    track(pcbnew.F_Cu, '/~{RTL}', W_SIG, RTL_SPLIT[0], RTL_VIA)
+    via('/~{RTL}', RTL_VIA, VIA_SIG)
+    track(pcbnew.B_Cu, '/~{RTL}', W_SIG, RTL_VIA, (RTL_VIA[0], r6p1[1] - d), r6p1)
+    track(pcbnew.F_Cu, '/~{RTL_OC}', W_SIG, R6_PAD2, RTL_SPLIT[1])
 
     def add(f, ref, value, at, rot, fields, nets, dnp=False):
         f.SetPosition(P(*at))
@@ -248,7 +253,7 @@ def main():
         if dnp:
             f.SetDNP(True)
         b.Add(f)
-    add(r6, 'R6', '330R', R6_PAD1, 0, {'Manufacturer': 'Yageo', 'MPN': 'MFR-25FBF52-330R',
+    add(r6, 'R6', '330R', r6p1, 90, {'Manufacturer': 'Yageo', 'MPN': 'MFR-25FBF52-330R',
                                         'Mouser': '603-MFR-25FBF52-330R'}, {'1': '/~{RTL}', '2': '/~{RTL_OC}'})
     add(r7, 'R7', '10k', R7_PAD1, 90, {'Manufacturer': 'Yageo', 'MPN': 'MFR-25FBF52-10K',
                                         'Mouser': '603-MFR-25FBF52-10K'}, {'1': '/~{RES}', '2': 'GND'})
@@ -260,6 +265,9 @@ def main():
     c15.SetOrientationDegrees(0)
     for f, v in fixes:
         set_fields(f, v)
+    for f in b.GetFootprints():
+        if f.GetReference() in ('C1', 'C2'):
+            f.SetValue({'C1': '47u/25V', 'C2': '10u/50V'}[f.GetReference()])
     for t in b.GetDrawings():
         if t.GetClass() == 'PCB_TEXT' and t.GetText() == 'rev 1.0  2026-10  8bity.cz':
             t.SetText('rev 1.2  2026-11  8bity.cz')

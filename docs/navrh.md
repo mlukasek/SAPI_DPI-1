@@ -154,8 +154,10 @@ desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.0 (jednorázově, na 
   - C15 (100 nF u SD) je pod slotem (176; 109,6), původní místo leželo v cestě linkám.
   - Zasunutá karta vyčnívá asi 4,9 mm přes hranu: zatlačit = vysunout.
 - **R6 330 Ω do série s /RTL** (U10 pin 6 budí teď síť `/RTL_OC`, R6 ji spojí s /RTL na sběrnici). Omezí proud LS05
-  při vybíjení 20 µF na JPR-1V (dřív špička až 50 mA, LS05 má I_OL 8 mA). Ležící odpor se bez posunu cest nikam
-  nevešel, proto **stojící** (rozteč 2,54 mm) přímo v rovném úseku /RTL mezi U1 a U4 (93,35 a 95,89; 111,45).
+  při vybíjení 20 µF na JPR-1V (dřív špička až 50 mA, LS05 má I_OL 8 mA). R6 leží v mezeře mezi U1 a U4 svisle
+  (nápad Martina): vývod 2 na rovném úseku /RTL (96; 111,45, strana U10), vývod 1 o 10,16 mm níž (96; 121,61, mezi
+  MAP1 a MAP2 na F.Cu, mezi /M1 a /INTA na B.Cu). Z něj vede B.Cu k prokovu na /RTL (93,6; 111,45, strana J1),
+  úsek /RTL mezi prokovem a vývodem 2 je pryč. Ležící ve směru cesty se nevešel (patice U4).
 - **R7 10 kΩ, pull-down na /RES** (vývod 1 na cestě /RES u J1 (69,46; 84,27), vývod 2 do GND). Vstup /RES v U6
   (74LVC245) při vypnutém SAPI plaval. S R7 čte L. Firmware ho nepotřebuje, lze neosadit.
 - **C16 220 pF na /INT1** (NMI), **standardně neosazený** (DNP, v BOM pro Mouser není; KEMET C322C221J1G5TA,
@@ -214,7 +216,7 @@ Celý rozbor: `SAPI_DPI-firmware/docs/dpi1.md`.
   Při MASTER = 1 by U4 budil stroby sběrnice z nenastavených GP12–15. Firmware musí U9 vynulovat jako první věc
   po startu. Rev 1.1: zvážit nulování U9 i při resetu Pico.
 - [ ] **/RTL bez sériového odporu:** LS05 (I_OL 8 mA) vybíjí 20 µF na JPR-1V přes R13 100 Ω, špička až 50 mA, τ ≈ 2 ms.
-  Rev 1.1: 330 Ω do série jako R1 na DPI-1L. **Rev 1.2: R6 330 Ω (stojící).**
+  Rev 1.1: 330 Ω do série jako R1 na DPI-1L. **Rev 1.2: R6 330 Ω.**
 - [ ] **/RES je jen v U6**, takže chybí hrana pro přerušení. Pulz /RES po /RTL trvá jednotky µs, firmware ho musí
   chytat častým čtením U6 v PIO.
 - [ ] **Možný zákmit na /INT1 (NMI), 2026-10-23, k prozkoumání později:** při testu debuggeru se jednou z asi 40

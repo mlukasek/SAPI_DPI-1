@@ -42,7 +42,7 @@ nejsou ve schématu: patice DIP, dutinkové lišty pod Pico a propojky. Generuje
 - Elektrolyty 5 mm mají rozteč 2,0 mm, footprint je na to upravený.
 - Nová čísla rev 1.2 ověřená na cz.mouser.com 2026-11-04: 798-DM3AT-SF-PEJM5 (16 001 ks, 90,50 Kč),
   603-MFR-25FBF52-10K (110 301 ks), 80-C322C221J1G (C16, 844 ks). 330R a 4k7 jsou z objednávky rev 1.0.
-- Rev 1.2: R6 (330R v /RTL) se montuje nastojato (rozteč 2,54 mm). R7 (pull-down /RES) je volitelný.
+- Rev 1.2: R7 (pull-down /RES) je volitelný.
   C16 (220 pF na /INT1) se neosazuje a v BOM není; kdo ho chce: KEMET C322C221J1G5TA (Mouser 80-C322C221J1G).
 
 Regenerace (KiCad 10):

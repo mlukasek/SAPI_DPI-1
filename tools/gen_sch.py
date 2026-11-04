@@ -292,7 +292,6 @@ def add_flag(x, y, rot):
 FP_DIP20 = 'Package_DIP:DIP-20_W7.62mm_Socket'
 FP_DIP14 = 'Package_DIP:DIP-14_W7.62mm_Socket'
 FP_R = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'
-FP_R_V = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical'
 FP_C = 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm'
 FP_CP = 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm'
 G = 2.54
@@ -473,14 +472,14 @@ def build():
     add_text('Slot push-push (rev 1.2), kontakt vložené karty nezapojený', 381.0, 186.69)
 
     # ---- rev 1.2: series resistor in /RTL, /RES pull-down, optional capacitor on /INT1
-    place('Device:R', 'R6', '330R', 309.88, 294.64, {'1': '~{RTL}', '2': '~{RTL_OC}'}, fp=FP_R_V,
+    place('Device:R', 'R6', '330R', 309.88, 294.64, {'1': '~{RTL}', '2': '~{RTL_OC}'}, fp=FP_R,
           ref_at=(312.42, 293.37, 'left'), val_at=(312.42, 295.91, 'left'))
     place('Device:R', 'R7', '10k', 335.28, 294.64, {'1': '~{RES}', '2': 'GND'}, fp=FP_R,
           ref_at=(337.82, 293.37, 'left'), val_at=(337.82, 295.91, 'left'))
     place('Device:C', 'C16', '220p', 360.68, 294.64, {'1': '~{INT1}', '2': 'GND'}, fp=FP_C,
           ref_at=(363.22, 293.37, 'left'), val_at=(363.22, 295.91, 'left'))
     add_text('Rev 1.2', 335.28, 276.86, 1.5)
-    add_text('R6: /RTL z U10 přes 330R (LS05 vybíjí 20u na JPR-1V), stojící odpor', 335.28, 307.34)
+    add_text('R6: /RTL z U10 přes 330R (LS05 vybíjí 20u na JPR-1V)', 335.28, 307.34)
     add_text('R7: pull-down /RES (při vypnutém SAPI čte L), volitelný', 335.28, 311.15)
     add_text('C16: /INT1 (NMI) proti špičkám při WAIT, neosazuje se (DNP)', 335.28, 314.96)
 
