@@ -185,7 +185,7 @@ desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.0 (jednorázově, na 
 - DRC: 0 chyb, 2 varování. Potisk obrysu Pico zasahuje do výřezu pro anténu (kosmetické).
 - Montážní díry konektoru FRB: šrouby M1,6 (díry NPTH 2,0 mm), zespodu se utahuje matice, proto je ve footprintu kolem obou děr keepout
   r = 3 mm (F.Cu i B.Cu: žádné cesty, prokovy ani polygon).
-- microSD (J2) je otvorem k přední hraně, karta vyčnívá asi 3 mm za hranu desky.
+- microSD (J2) je otvorem k přední hraně, karta vyčnívá asi 3 mm za hranu desky (rev 1.0; rev 1.2 push-push asi 4,9 mm).
 - Výstupy v `docs/`: `DPI-1_schema.pdf`, `DPI-1_BOM.csv`, `DPI-1_top.png`, `DPI-1_bottom.png`.
 
 ## Otevřené body / k ověření
