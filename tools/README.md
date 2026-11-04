@@ -1,7 +1,8 @@
-# Pomocné skripty (generování rev 1.0)
+# Pomocné skripty
 
-Schéma a DPS rev 1.0 byly vygenerovány skripty. **Další úpravy už se dělají přímo v KiCadu.**
-Opětovné spuštění skriptů přepíše ruční změny.
+Schéma a DPS rev 1.0 byly vygenerovány skripty. Schéma `gen_sch.py` drží aktuální (rev 1.2), jeho spuštění dá
+stejný soubor. **Deska se upravuje přímo v KiCadu:** `gen_pcb.py` a `build_pcb.sh` dělají dvouvrstvou desku rev 1.0
+a přepíšou ruční změny. Rev 1.2 vznikla z rev 1.0 skriptem `rev12_pcb.py`.
 
 | Skript | Spouštět | Účel |
 |---|---|---|
@@ -10,6 +11,8 @@ Opětovné spuštění skriptů přepíše ruční změny.
 | `gen_pcb.py` | `"C:/Program Files/KiCad/10.0/bin/python.exe" tools/gen_pcb.py` | DPS: obrys s výřezem pro anténu, rozmístění, sítě |
 | `route.py` | KiCad python: `route.py export x.dsn` / `route.py import x.ses` | Export pro Freerouting, import výsledku, GND polygony |
 | `sexpr.py` | – | Parser S-výrazů KiCad |
+| `gen_bom.py` | `python tools/gen_bom.py` | BOM pro Mouser `production/DPI-1_BOM_Mouser.csv` (neosazené díly DNP vynechá) |
+| `rev12_pcb.py` | KiCad python, `--dry` jen vypíše vývody slotu | Rev 1.0 → 1.2 na hotové desce (4 vrstvy, slot push-push, R6, R7, C16, bez přeroutování; popis v `docs/navrh.md`). Na desce rev 1.2 už nic neudělá. V pcbnew 10.0.8 mazat `BOARD.Delete`, ne `Remove`. |
 
 Autorouting: Freerouting 2.4.1 (`java -jar freerouting.jar -de x.dsn -do x.ses -mp 60`), vyžaduje Javu 21+
 (např. přenosná Temurin JRE).

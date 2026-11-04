@@ -116,3 +116,9 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   Den 22. 10. 9–17 h test linek bez zaseknutí (XMODEM B 22/22), regrese okna C000h v pořádku. Večer web odolnější
   (opakování GET, sloty), reset s namapovaným oknem resetuje karty, SD uklizená (firmware `docs/pracoviste.md`).
 - Zjištění pro rev 1.1 jsou v `docs/navrh.md` (latch U9 přežije reset Pico, /RTL bez odporu, /RES jen v U6).
+- **2026-11-04: rev 1.2** ve větvi `rev-1.2` (Martin: sjednotit DPI-1 i DPI-1L na rev 1.2 a vydat veřejně; jen
+  mírné změny, signálové cesty neměnit, autorouter nepouštět): 4 vrstvy (In1 GND, In2 +5V / +3V3), microSD push-push
+  Hirose DM3AT-SF-PEJM5 (Mouser 798-DM3AT-SF-PEJM5), R6 330R do /RTL (stojící), R7 10k pull-down /RES, C16 220p
+  na /INT1 (DNP). Deska upravená skriptem `tools/rev12_pcb.py` z rev 1.0, ERC a DRC čisté, BOM pro Mouser hotový.
+  Výrobní data rev 1.2 zatím ne. Popis v `docs/navrh.md` (Rev 1.2). DPI-1L má totéž v `..\SAPI_DPI-1L`.
+  `gen_pcb.py` / `build_pcb.sh` dělají dvouvrstvou rev 1.0 a přepíšou desku: na rev 1.2 nespouštět.

@@ -6,8 +6,8 @@
 	(paper "A2")
 	(title_block
 		(title "DPI-1 - Raspberry Pi Pico 2 W pro SAPI-1")
-		(date "2026-10-01")
-		(rev "1.0")
+		(date "2026-11-04")
+		(rev "1.2")
 		(company "SAPI-1 / 8bity.cz")
 		(comment 1 "Karta na sběrnici ARB-1C (JPR-1V, Z80). Popis: docs/navrh.md")
 		(comment 2 "Pico 2 W: GP0-7 = PB (multiplex A/D/stav/latch), GP8-11 /OE+DIR, GP12-17 řízení")
@@ -18025,7 +18025,7 @@
 		)
 		(uuid "28b627e4-f31e-5e72-8bd0-fc5ac306020e")
 	)
-	(label "~{RTL}"
+	(label "~{RTL_OC}"
 		(at 302.26 71.12 0)
 		(effects
 			(font
@@ -18033,7 +18033,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f671c735-ca10-57f7-9475-24915d65ac66")
+		(uuid "338fa3ab-354b-5eed-a51f-bbcbad9a2767")
 	)
 	(symbol
 		(lib_id "74xx:74LS05")
@@ -21445,7 +21445,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47u/10V"
+		(property "Value" "47u/25V"
 			(at 287.02 173.99 0)
 			(effects
 				(font
@@ -21723,7 +21723,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u/10V"
+		(property "Value" "10u/50V"
 			(at 340.36 173.99 0)
 			(effects
 				(font
@@ -26952,7 +26952,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Card:microSD_HC_Molex_104031-0811"
+		(property "Footprint" "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"
 			(at 381 203.2 0)
 			(effects
 				(font
@@ -26970,7 +26970,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Molex"
+		(property "Manufacturer" "Hirose"
 			(at 381 203.2 0)
 			(effects
 				(font
@@ -26979,7 +26979,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "104031-0811"
+		(property "MPN" "DM3AT-SF-PEJM5"
 			(at 381 203.2 0)
 			(effects
 				(font
@@ -26988,7 +26988,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mouser" "538-104031-0811"
+		(property "Mouser" "798-DM3AT-SF-PEJM5"
 			(at 381 203.2 0)
 			(effects
 				(font
@@ -27884,6 +27884,535 @@
 		)
 		(uuid "12ed1506-3899-5ad3-92fc-ec731c4ef343")
 	)
+	(text "Slot push-push (rev 1.2), kontakt vložené karty nezapojený"
+		(exclude_from_sim no)
+		(at 381 186.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "0b3245dd-06cb-5963-bac2-03a3eeaab2d0")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 309.88 294.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "58640913-8144-565d-abef-c937764327da")
+		(property "Reference" "R6"
+			(at 312.42 293.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "330R"
+			(at 312.42 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical"
+			(at 309.88 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 309.88 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MFR-25FBF52-330R"
+			(at 309.88 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser" "603-MFR-25FBF52-330R"
+			(at 309.88 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a8d6bb06-d6a8-5f2c-b8d6-829cac41885e")
+		)
+		(pin "2"
+			(uuid "64e0ddf8-aa9c-55c7-a96d-6be1de3015d4")
+		)
+		(instances
+			(project "DPI-1"
+				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 309.88 290.83)
+			(xy 309.88 288.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "778cd6f2-418d-58a3-ad5a-7de0eeeda184")
+	)
+	(label "~{RTL}"
+		(at 309.88 288.29 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9bb11a0-e943-5d7c-bd0e-20c62c809cba")
+	)
+	(wire
+		(pts
+			(xy 309.88 298.45)
+			(xy 309.88 300.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "533e398d-5426-5538-aa13-5d84163acf19")
+	)
+	(label "~{RTL_OC}"
+		(at 309.88 300.99 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "312508d5-356b-57bf-801e-0477525865bd")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 335.28 294.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "10884545-9404-543d-876b-1697525cf0ab")
+		(property "Reference" "R7"
+			(at 337.82 293.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 337.82 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 335.28 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 335.28 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MFR-25FBF52-10K"
+			(at 335.28 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser" "603-MFR-25FBF52-10K"
+			(at 335.28 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1b47be10-3186-55fa-adaf-55cffdeb5cda")
+		)
+		(pin "2"
+			(uuid "e967fb3a-0dcf-5f5f-8e20-985cace71c59")
+		)
+		(instances
+			(project "DPI-1"
+				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 335.28 290.83)
+			(xy 335.28 288.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "804bdcfb-5661-5df8-b9d4-d4b79e6e58c3")
+	)
+	(label "~{RES}"
+		(at 335.28 288.29 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e4096420-ba33-5387-9206-7e2476da25a1")
+	)
+	(wire
+		(pts
+			(xy 335.28 298.45)
+			(xy 335.28 300.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea451f31-aa24-5ce5-85e1-b9a42efb3316")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 335.28 300.99 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4c1d67eb-f5a3-546b-b9ad-3c227141769c")
+		(property "Reference" "#PWR094"
+			(at 335.28 300.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 335.28 304.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 335.28 300.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 300.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3c929a60-bc0a-5ff8-b009-5168a253020b")
+		)
+		(instances
+			(project "DPI-1"
+				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
+					(reference "#PWR094")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 360.68 294.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "36370d25-3c1d-53b2-9b02-8bd09fa1d413")
+		(property "Reference" "C16"
+			(at 363.22 293.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220p"
+			(at 363.22 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 360.68 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 360.68 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "C322C221J1G5TA"
+			(at 360.68 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser" "80-C322C221J1G5TA"
+			(at 360.68 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ced1258a-9da3-5c5b-afbd-e0427b6244c5")
+		)
+		(pin "2"
+			(uuid "3fb14eee-3993-53d2-bce0-ee6a829c3e71")
+		)
+		(instances
+			(project "DPI-1"
+				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 360.68 290.83)
+			(xy 360.68 288.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1306bf9d-969c-5707-9dc5-c0f79e0353e4")
+	)
+	(label "~{INT1}"
+		(at 360.68 288.29 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eda50017-2b33-5742-9ff0-f18d9ff46745")
+	)
+	(wire
+		(pts
+			(xy 360.68 298.45)
+			(xy 360.68 300.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb32b267-004f-5ac5-9628-011526a06b5a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 360.68 300.99 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "39ade044-c5c4-5c72-8d56-df11c989ca53")
+		(property "Reference" "#PWR095"
+			(at 360.68 300.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 360.68 304.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 300.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 300.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e5c83a97-7c4e-5140-9bfd-483c1d53c0f4")
+		)
+		(instances
+			(project "DPI-1"
+				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
+					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Rev 1.2"
+		(exclude_from_sim no)
+		(at 335.28 276.86 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+		)
+		(uuid "11b4ddf9-5ac9-5dc8-ae67-4c55f5966d6b")
+	)
+	(text "R6: /RTL z U10 přes 330R (LS05 vybíjí 20u na JPR-1V), stojící odpor"
+		(exclude_from_sim no)
+		(at 335.28 307.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4b360e64-b011-5b7c-90a9-67c19f2f1039")
+	)
+	(text "R7: pull-down /RES (při vypnutém SAPI čte L), volitelný"
+		(exclude_from_sim no)
+		(at 335.28 311.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "e6a0ea08-3f35-59cb-af48-c7f333b7b332")
+	)
+	(text "C16: /INT1 (NMI) proti špičkám při WAIT, neosazuje se (DNP)"
+		(exclude_from_sim no)
+		(at 335.28 314.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "3feb57bc-1c91-5d79-9974-882d68d64744")
+	)
 	(symbol
 		(lib_id "Connector:Conn_01x20_Pin")
 		(at 444.5 101.6 0)
@@ -28411,8 +28940,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4c1d67eb-f5a3-546b-b9ad-3c227141769c")
-		(property "Reference" "#PWR094"
+		(uuid "be1a6f4c-b688-5777-a1b0-b0cc1018e714")
+		(property "Reference" "#PWR096"
 			(at 452.12 83.82 270)
 			(effects
 				(font
@@ -28448,12 +28977,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c929a60-bc0a-5ff8-b009-5168a253020b")
+			(uuid "bdc77535-c4a6-57ba-a8a1-e9557da71409")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR094")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -28467,8 +28996,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "39ade044-c5c4-5c72-8d56-df11c989ca53")
-		(property "Reference" "#PWR095"
+		(uuid "ce514768-51de-53bf-a1ec-fc9444988ef9")
+		(property "Reference" "#PWR097"
 			(at 452.12 96.52 270)
 			(effects
 				(font
@@ -28504,12 +29033,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e5c83a97-7c4e-5140-9bfd-483c1d53c0f4")
+			(uuid "ba069389-8825-56dc-9b3b-835cd75b458a")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR095")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -28523,8 +29052,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "be1a6f4c-b688-5777-a1b0-b0cc1018e714")
-		(property "Reference" "#PWR096"
+		(uuid "47ac1527-0dc9-5283-abad-102546c86b10")
+		(property "Reference" "#PWR098"
 			(at 452.12 109.22 270)
 			(effects
 				(font
@@ -28560,12 +29089,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bdc77535-c4a6-57ba-a8a1-e9557da71409")
+			(uuid "4086ff6b-eca9-5aa1-897f-efe67cd90a98")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR096")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -28579,8 +29108,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ce514768-51de-53bf-a1ec-fc9444988ef9")
-		(property "Reference" "#PWR097"
+		(uuid "1c9b5625-da80-523c-9017-35e9bee851a2")
+		(property "Reference" "#PWR099"
 			(at 452.12 121.92 270)
 			(effects
 				(font
@@ -28616,12 +29145,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ba069389-8825-56dc-9b3b-835cd75b458a")
+			(uuid "ce4e238e-640e-510b-8fe6-9b082b19cb3b")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR097")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -29127,8 +29656,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "47ac1527-0dc9-5283-abad-102546c86b10")
-		(property "Reference" "#PWR098"
+		(uuid "9ae648b8-df93-5014-a9b9-a8342de44132")
+		(property "Reference" "#PWR100"
 			(at 502.92 88.9 90)
 			(effects
 				(font
@@ -29164,12 +29693,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4086ff6b-eca9-5aa1-897f-efe67cd90a98")
+			(uuid "fc459b27-c471-5710-835b-5ca41c595259")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR098")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -29183,8 +29712,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1c9b5625-da80-523c-9017-35e9bee851a2")
-		(property "Reference" "#PWR099"
+		(uuid "f886c34f-750a-5c0a-bc68-b1ae3f1042a4")
+		(property "Reference" "#PWR101"
 			(at 502.92 83.82 270)
 			(effects
 				(font
@@ -29220,12 +29749,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ce4e238e-640e-510b-8fe6-9b082b19cb3b")
+			(uuid "0662798b-3eb0-5170-83af-2a17132584d2")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR099")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
@@ -29239,8 +29768,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9ae648b8-df93-5014-a9b9-a8342de44132")
-		(property "Reference" "#PWR100"
+		(uuid "255c6e6e-262d-5105-b7d4-48709c2f88e1")
+		(property "Reference" "#PWR102"
 			(at 502.92 96.52 270)
 			(effects
 				(font
@@ -29276,12 +29805,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fc459b27-c471-5710-835b-5ca41c595259")
+			(uuid "8741c628-3e3f-507f-a8a7-0bf3aba62a4e")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR100")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -29295,8 +29824,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f886c34f-750a-5c0a-bc68-b1ae3f1042a4")
-		(property "Reference" "#PWR101"
+		(uuid "91c87b20-5b13-5163-bfca-2d558d18378e")
+		(property "Reference" "#PWR103"
 			(at 502.92 109.22 270)
 			(effects
 				(font
@@ -29332,12 +29861,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0662798b-3eb0-5170-83af-2a17132584d2")
+			(uuid "ae774fa8-8d00-58c6-ba83-e98d88858f98")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR101")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -29351,8 +29880,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "255c6e6e-262d-5105-b7d4-48709c2f88e1")
-		(property "Reference" "#PWR102"
+		(uuid "3ac4fb99-85bc-592f-931e-e9d351381380")
+		(property "Reference" "#PWR104"
 			(at 502.92 121.92 270)
 			(effects
 				(font
@@ -29388,12 +29917,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8741c628-3e3f-507f-a8a7-0bf3aba62a4e")
+			(uuid "690659f3-bcfb-5b34-b6b6-56e799e8e4e5")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR102")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -29774,8 +30303,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "91c87b20-5b13-5163-bfca-2d558d18378e")
-		(property "Reference" "#PWR103"
+		(uuid "50db053a-4622-57de-b99e-56546f8f2fe9")
+		(property "Reference" "#PWR105"
 			(at 444.5 170.18 270)
 			(effects
 				(font
@@ -29811,12 +30340,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ae774fa8-8d00-58c6-ba83-e98d88858f98")
+			(uuid "cda80c29-a9ff-5283-a6b6-9232ca1b58c4")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR103")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -30129,8 +30658,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3ac4fb99-85bc-592f-931e-e9d351381380")
-		(property "Reference" "#PWR104"
+		(uuid "d694fc9a-fe00-555a-8e19-2d25115a26a9")
+		(property "Reference" "#PWR106"
 			(at 480.06 172.72 270)
 			(effects
 				(font
@@ -30166,12 +30695,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "690659f3-bcfb-5b34-b6b6-56e799e8e4e5")
+			(uuid "e795a88f-0b8a-5584-8304-8d204cc17c79")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR104")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -30185,8 +30714,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "50db053a-4622-57de-b99e-56546f8f2fe9")
-		(property "Reference" "#PWR105"
+		(uuid "d684b662-12ef-553c-b2b4-10c2f1de9e21")
+		(property "Reference" "#PWR107"
 			(at 480.06 195.58 270)
 			(effects
 				(font
@@ -30222,12 +30751,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cda80c29-a9ff-5283-a6b6-9232ca1b58c4")
+			(uuid "48927196-29a2-5a86-8b9e-5d385a300db5")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR105")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -30540,8 +31069,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d694fc9a-fe00-555a-8e19-2d25115a26a9")
-		(property "Reference" "#PWR106"
+		(uuid "90064e36-960c-5cfd-9635-cb44290d3e64")
+		(property "Reference" "#PWR108"
 			(at 515.62 172.72 270)
 			(effects
 				(font
@@ -30577,12 +31106,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e795a88f-0b8a-5584-8304-8d204cc17c79")
+			(uuid "18a18341-c901-5ae1-b298-eafe756ae786")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR106")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -30596,8 +31125,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d684b662-12ef-553c-b2b4-10c2f1de9e21")
-		(property "Reference" "#PWR107"
+		(uuid "35512d79-0be5-5124-9bc2-85083818d609")
+		(property "Reference" "#PWR109"
 			(at 515.62 195.58 270)
 			(effects
 				(font
@@ -30633,12 +31162,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "48927196-29a2-5a86-8b9e-5d385a300db5")
+			(uuid "b3060646-3d1d-5c47-8f0f-0d03a4667ca0")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR107")
+					(reference "#PWR109")
 					(unit 1)
 				)
 			)
@@ -30951,8 +31480,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "90064e36-960c-5cfd-9635-cb44290d3e64")
-		(property "Reference" "#PWR108"
+		(uuid "0cbe2d40-ab99-57d8-89dc-d0d07b5bc77c")
+		(property "Reference" "#PWR110"
 			(at 551.18 172.72 270)
 			(effects
 				(font
@@ -30988,12 +31517,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "18a18341-c901-5ae1-b298-eafe756ae786")
+			(uuid "1e86de24-f24d-5420-a44b-9216e5d11ea6")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR108")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -31007,8 +31536,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "35512d79-0be5-5124-9bc2-85083818d609")
-		(property "Reference" "#PWR109"
+		(uuid "6f035817-00d8-5118-a8e0-6564b0c04ef1")
+		(property "Reference" "#PWR111"
 			(at 551.18 195.58 270)
 			(effects
 				(font
@@ -31044,12 +31573,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b3060646-3d1d-5c47-8f0f-0d03a4667ca0")
+			(uuid "6d77ca8e-7456-5f0d-80e1-92e97f1710c7")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR109")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -31168,8 +31697,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0cbe2d40-ab99-57d8-89dc-d0d07b5bc77c")
-		(property "Reference" "#PWR110"
+		(uuid "a8f95ffd-1926-50e5-91b3-42ec0c48c7b1")
+		(property "Reference" "#PWR112"
 			(at 441.96 226.06 0)
 			(effects
 				(font
@@ -31205,12 +31734,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1e86de24-f24d-5420-a44b-9216e5d11ea6")
+			(uuid "6342d0d8-2d52-5e2f-b2bc-39ae30a38976")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR110")
+					(reference "#PWR112")
 					(unit 1)
 				)
 			)
@@ -31319,8 +31848,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6f035817-00d8-5118-a8e0-6564b0c04ef1")
-		(property "Reference" "#PWR111"
+		(uuid "029c3d14-aa88-560b-bec2-21b8dd850b63")
+		(property "Reference" "#PWR113"
 			(at 457.2 226.06 0)
 			(effects
 				(font
@@ -31356,12 +31885,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6d77ca8e-7456-5f0d-80e1-92e97f1710c7")
+			(uuid "aca8a9dc-ac96-5f94-b0e8-6f66925b900e")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR111")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -31470,8 +31999,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a8f95ffd-1926-50e5-91b3-42ec0c48c7b1")
-		(property "Reference" "#PWR112"
+		(uuid "923f6074-6555-5bad-a627-b182958e9031")
+		(property "Reference" "#PWR114"
 			(at 472.44 226.06 0)
 			(effects
 				(font
@@ -31507,12 +32036,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6342d0d8-2d52-5e2f-b2bc-39ae30a38976")
+			(uuid "3a7336a1-37d1-5119-8ec1-bdff273c456d")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR112")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -31621,8 +32150,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "029c3d14-aa88-560b-bec2-21b8dd850b63")
-		(property "Reference" "#PWR113"
+		(uuid "4bbe45fd-2731-53e6-b3e3-0d7d0f461228")
+		(property "Reference" "#PWR115"
 			(at 487.68 226.06 0)
 			(effects
 				(font
@@ -31658,12 +32187,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "aca8a9dc-ac96-5f94-b0e8-6f66925b900e")
+			(uuid "056ec8ba-7927-561c-8c59-c439ead67e52")
 		)
 		(instances
 			(project "DPI-1"
 				(path "/dc00e102-18a1-5333-9a7f-cf15e98f38f7"
-					(reference "#PWR113")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)

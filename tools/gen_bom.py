@@ -33,6 +33,9 @@ DESC = {
     '667-EEU-FC1E470H': 'Elektrolyt 47u/25V 5x11, rozteč 2,0 (Panasonic FC, 105 °C)',
     '667-EEU-FR1H100': 'Elektrolyt 10u/50V 5x11, rozteč 2,0',
     '80-C322C104K5R': 'Keramický 100n/50V X7R, rozteč 5,08',
+    '798-DM3AT-SF-PEJM5': 'Slot microSD push-push (SMD)',
+    '603-MFR-25FBF52-330R': 'Rezistor 330R v sérii s /RTL, montáž nastojato (rozteč 2,54)',
+    '603-MFR-25FBF52-10K': 'Rezistor 10k (pull-down /RES), volitelný',
     '': 'Konektor FRB 62 pin vidlice úhlová – sehnat jinde (vintage, např. ave-electro.cz)',
 }
 
@@ -46,8 +49,12 @@ def main():
     header_pins = 0
     header_refs = []
     missing = []
+    dnp = []
     for c in findall(find(t, 'components'), 'comp'):
         ref = find(c, 'ref')[1]
+        if any(find(pr, 'name')[1] == 'dnp' for pr in findall(c, 'property')):
+            dnp.append(ref)                       # footprint on the board, not fitted (C16)
+            continue
         value = find(c, 'value')[1]
         fp = find(c, 'footprint')[1] if find(c, 'footprint') else ''
         fields = {}
@@ -82,6 +89,8 @@ def main():
         for m, mfr, mpn, q, d, refs in EXTRA:
             w.writerow([m, mfr, mpn, q, d, refs])
     print('wrote', out)
+    if dnp:
+        print('not fitted (DNP), not in the BOM:', ', '.join(dnp))
     if missing:
         print('without Mouser PN:', ', '.join(missing))
 

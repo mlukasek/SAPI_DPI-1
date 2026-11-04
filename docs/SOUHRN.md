@@ -4,6 +4,13 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, bloky, mapa GPIO, bity latche, pravidla pro firmware, otevřené body
 - [podklady.md](podklady.md) – rešerše
 
+## Rev 1.2 (2026-11-04, větev `rev-1.2`)
+
+Před veřejným vydáním, stejné číslo revize jako DPI-1L. **4 vrstvy** (In1 GND, In2 +5V / +3V3), **microSD
+push-push** Hirose DM3AT-SF-PEJM5 na stejném místě, **R6 330 Ω do /RTL** (stojící), **R7 10k pull-down na /RES**,
+**C16 220 pF na /INT1** (neosazený). Signálové cesty z rev 1.0 beze změny, firmware beze změny, ERC a DRC čisté,
+BOM pro Mouser hotový. Výrobní data zatím ne. Podrobně v [navrh.md](navrh.md), oddíl Rev 1.2.
+
 ## Co je hotové (rev 1.0, první verze)
 
 1. **Rešerše.** Sběrnice ARB-1C a JPR-1V (Z80, sběrnice 2 MHz, CPU 2/4 MHz), pinout FRB 62 pin, formát karty 150 × 140 mm,
@@ -105,7 +112,8 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 Viz `navrh.md`, sekce „Otevřené body“. Body před výrobou rev 1.0 jsou vyřešené: footprint FRB, polarita MAP1/MAP2
 (změřená), WAIT při 4 MHz (u paměti není potřeba). Zbývá:
 - mechanika: s Pico v dutinkových lištách se karta do vedlejšího slotu nevejde, se zapájeným ano (Martin 2026-10-18),
-- pro rev 1.1: nulování latche U9 i při resetu Pico, 330 Ω do /RTL, /RES jako hrana na GPIO (`navrh.md`),
+- pro rev 1.1 (v rev 1.2 z toho 330 Ω do /RTL a pull-down na /RES): nulování latche U9 i při resetu Pico,
+  /RES jako hrana na GPIO (`navrh.md`),
 - možný zákmit na /INT1 (jednou dvojité NMI při testu debuggeru 23. 10.), změřit Saleae (`navrh.md`).
 
 ## Firmware (stav 2026-10-21, verze 0.4.0 a vývoj)

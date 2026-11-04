@@ -1,6 +1,6 @@
 # DPI-1 – návrh hardware
 
-Stav: rev 1.0 (návrh), 2026-10. Podklady a rešerše viz [podklady.md](podklady.md).
+Stav: rev 1.0 vyrobená a ověřená v SAPI (2026-10), **rev 1.2 navržená 2026-11-04** (oddíl Rev 1.2, zatím nevyrobená). Podklady a rešerše viz [podklady.md](podklady.md).
 
 ## Rozhodnutí (odsouhlaseno s autorem)
 
@@ -125,10 +125,51 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 
 ## Mechanika
 
-- Karta 150 × 140 mm, 2 vrstvy, konektor FRB TY 517 6211 (rozteč 2,5 mm), klíč C6. Detaily viz podklady.md.
+- Karta 150 × 140 mm, 4 vrstvy (rev 1.0 dvouvrstvá), konektor FRB TY 517 6211 (rozteč 2,5 mm), klíč C6. Detaily viz podklady.md.
 - Výška součástek ≤ 15 mm (rozteč slotů 20 mm). Pico v patici má cca 13–14 mm. **V praxi (Martin 2026-10-18):** s Pico
   v dutinkových lištách se karta do vedlejšího slotu už nevejde, se zapájeným Pico ano.
 - Anténa Pico u přední hrany (x = 150) nad výřezem v DPS. Pod anténou ani u ní žádná měď.
+
+## Rev 1.2 (2026-11-04, navržená, zatím nevyrobená)
+
+Revize před veřejným vydáním, stejné číslo jako DPI-1L rev 1.2 (rev 1.1 DPI-1 nebyla). Zkušenosti z rev 1.0, jen
+mírné změny, **firmware se nemění**. **Signálové cesty zůstaly jako v ověřené rev 1.0**, autorouter se nepouštěl:
+desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.0 (jednorázově, na desce rev 1.2 už nic neudělá).
+
+- **4 vrstvy:** F.Cu signály, **In1.Cu GND** přes celou desku, **In2.Cu napájení**, B.Cu signály. Cesty a prokovy
+  GND, +5V a +3V3 jsou pryč (kromě +3V3 k měřicímu očku TP2, to leží v oblasti +5V), THT vývody jdou do ploch přes
+  tepelné můstky, vnější rozlití GND zůstává.
+  - In2.Cu: **+5V** = pruh u J1 (x < 74, y < 112, J1, C1, TP1) + horní pás (y < 81, D1) + prostřední sloupec
+    U7–U12 (x 113–149, do y 164). **+3V3** = sloupec U1–U6 (x 74–112, y > 81) + dolní pás (y > 164) + pravá část
+    (x > 149,6: Pico, RN1, RN3, C2, C15, R5, J2) s úzkým pásem vlevo od řad vývodů Pico a J3/J4 (x 146,2–149,6,
+    y 58–93). Mezi oběma plochami 0,6 mm. Řady vývodů s roztečí 2,54 mm plocha mezi vývody neprojde, pás je obchází.
+  - Zakázaná oblast pod anténou Pico platí i pro vnitřní vrstvy (je ve výřezu desky).
+- **microSD push-push Hirose DM3AT-SF-PEJM5** (JLCPCB C114218, Mouser 798-DM3AT-SF-PEJM5; footprint i 3D model jsou
+  v knihovně KiCadu) místo Molex 104031-0811, **na stejném místě** (střed (191,1; 101), rot 90). Kontakty má vzadu
+  (x = 183,38, y 98,22 DAT2 až 105,92 DAT1), o 13 mm dál od hrany než Molex, a pod tělem zakázané oblasti na F.Cu.
+  - Linky z RN3: DAT2 a MOSI po F.Cu (45° dolů, pak rovně do vývodu), MISO a DAT1 dolů po B.Cu (DAT1 mezi CFG2
+    a CFG1) a prokovem pod linku MOSI. SCK z Pico: původní cesta po B.Cu kousek dál, prokov (184,29; 90,6) a po F.Cu
+    pod tělem slotu vpravo od kontaktů. GND a +3V3 slotu prokovy do ploch, horní stínění prokovem na GND.
+    Kontakt vložené karty (9, 10) nezapojený.
+  - C15 (100 nF u SD) je pod slotem (176; 109,6), původní místo leželo v cestě linkám.
+  - Zasunutá karta vyčnívá asi 4,9 mm přes hranu: zatlačit = vysunout.
+- **R6 330 Ω do série s /RTL** (U10 pin 6 budí teď síť `/RTL_OC`, R6 ji spojí s /RTL na sběrnici). Omezí proud LS05
+  při vybíjení 20 µF na JPR-1V (dřív špička až 50 mA, LS05 má I_OL 8 mA). Ležící odpor se bez posunu cest nikam
+  nevešel, proto **stojící** (rozteč 2,54 mm) přímo v rovném úseku /RTL mezi U1 a U4 (93,35 a 95,89; 111,45).
+- **R7 10 kΩ, pull-down na /RES** (vývod 1 na cestě /RES u J1 (69,46; 84,27), vývod 2 do GND). Vstup /RES v U6
+  (74LVC245) při vypnutém SAPI plaval. S R7 čte L. Firmware ho nepotřebuje, lze neosadit.
+- **C16 220 pF na /INT1** (NMI), **standardně neosazený** (DNP, v BOM pro Mouser není; KEMET C322C221J1G5TA,
+  Mouser 80-C322C221J1G5TA). Proti špičkám 4–6 ns na /INT1 při WAIT (změřeno 2026-10-24, dvojité NMI se
+  nepotvrdilo). Cesta /INT1 se neposouvala: na desce nevede vedle RDY/WAIT a hodiny Z80 (FI2) po DPI-1 nevedou,
+  souběh je jen s CLK_CTL (mění se jen při zápisu do U9). Špičky tedy nejspíš vznikají v konektoru nebo na sběrnici,
+  pomůže hlavně souvislá zem v In1.
+- Potisk „rev 1.2  2026-11  8bity.cz“, popisky J2 a U12 posunuté (překryv potisku). Pole U7, U8 (SN74HCT574N)
+  a C1 (EEU-FC1E470H) jako ve schématu, hodnoty C1 a C2 podle objednaných dílů (47u/25V, 10u/50V).
+- **Kontrola:** ERC 0 chyb, 17 varování jako v rev 1.0. DRC 0 chyb, 0 nespojených, schéma odpovídá desce,
+  4 původní varování potisku u výřezu antény.
+- **Nevzato do rev 1.2** (velký zásah nebo chybí GPIO): nulování latche U9 při resetu Pico (firmware ho nuluje hned
+  po startu), /RES jako hrana na GPIO, vedení /INT1 jinudy, rozpoznání krátkého vypnutí SAPI (s R7 ho pozná
+  firmware podle /RES v L), CS karty na GPIO.
 
 ## DPS rev 1.0 – stav
 
@@ -160,7 +201,10 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
 - [x] Mechanika: výška Pico vůči rozteči slotů 20 mm (Martin 2026-10-18): **s Pico v dutinkových lištách se karta do
   vedlejšího slotu nevejde, se zapájeným Pico ano.** Vedle DPI-1 s paticí tedy nechat slot volný, nebo Pico zapájet.
   Rev 1.1: zvážit nízké lišty, nebo Pico rovnou pájet. Přístup k USB (konektor Pico míří dovnitř karty).
+  Rev 1.2: deska beze změny, v návodu: Pico zapájet nebo nízké dutinkové lišty, pokud má být vedlejší slot obsazený.
 - [x] Výrobní data rev 1.0 (gerbery, vrtání) hotová a deska vyrobená (2026-10-02).
+- [ ] Rev 1.2: ověřit pull-down na /RES na skutečném SAPI (Martin, Saleae, vypnutí a krátké vypnutí).
+- [ ] Rev 1.2: výrobní data (gerbery se 4 vrstvami, vrtání) a objednávka, až to autor řekne.
 
 ### Zjištění při srovnání s DPI-1L (2026-10-17, pro firmware a rev 1.1)
 
@@ -170,7 +214,7 @@ Celý rozbor: `SAPI_DPI-firmware/docs/dpi1.md`.
   Při MASTER = 1 by U4 budil stroby sběrnice z nenastavených GP12–15. Firmware musí U9 vynulovat jako první věc
   po startu. Rev 1.1: zvážit nulování U9 i při resetu Pico.
 - [ ] **/RTL bez sériového odporu:** LS05 (I_OL 8 mA) vybíjí 20 µF na JPR-1V přes R13 100 Ω, špička až 50 mA, τ ≈ 2 ms.
-  Rev 1.1: 330 Ω do série jako R1 na DPI-1L.
+  Rev 1.1: 330 Ω do série jako R1 na DPI-1L. **Rev 1.2: R6 330 Ω (stojící).**
 - [ ] **/RES je jen v U6**, takže chybí hrana pro přerušení. Pulz /RES po /RTL trvá jednotky µs, firmware ho musí
   chytat častým čtením U6 v PIO.
 - [ ] **Možný zákmit na /INT1 (NMI), 2026-10-23, k prozkoumání později:** při testu debuggeru se jednou z asi 40

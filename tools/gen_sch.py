@@ -2,7 +2,7 @@
 
 The schematic uses short wire stubs + net labels on every pin (no long wires),
 power symbols for supply nets and no-connect flags on unused pins.
-This script was used to create rev 1.0; after that the schematic is edited in KiCad.
+This script made rev 1.0 and is kept up to date (rev 1.2): it regenerates the schematic as it is.
 Run:  python tools/gen_sch.py
 """
 import os
@@ -139,7 +139,7 @@ for _r in ('U10', 'U11'):
 PARTS['U12'] = ('Microchip', 'MCP100-450DI/TO', '579-MCP100-450DI/TO')
 PARTS['A1'] = ('Raspberry Pi', 'SC1634 (Pico 2 WH)', '358-SC1634')
 PARTS['J1'] = ('Tesla', 'TY 517 62 11', '')
-PARTS['J2'] = ('Molex', '104031-0811', '538-104031-0811')
+PARTS['J2'] = ('Hirose', 'DM3AT-SF-PEJM5', '798-DM3AT-SF-PEJM5')
 for _r in ('J3', 'J4', 'J5', 'J6', 'J7', 'J8', 'JP1', 'JP2'):
     PARTS[_r] = HDR
 PARTS['TP1'] = PARTS['TP2'] = ('Keystone', '5000', '534-5000')
@@ -151,6 +151,10 @@ PARTS['D4'] = ('Kingbright', 'WP710A10YD', '604-WP710A10YD')
 PARTS['R1'] = PARTS['R4'] = ('Yageo', 'MFR-25FBF52-1K', '603-MFR-25FBF52-1K')
 PARTS['R2'] = ('Yageo', 'MFR-25FBF52-4K7', '603-MFR-25FBF52-4K7')
 PARTS['R5'] = ('Yageo', 'MFR-25FBF52-680R', '603-MFR-25FBF52-680R')
+PARTS['R6'] = ('Yageo', 'MFR-25FBF52-330R', '603-MFR-25FBF52-330R')
+PARTS['R7'] = ('Yageo', 'MFR-25FBF52-10K', '603-MFR-25FBF52-10K')
+PARTS['C16'] = ('KEMET', 'C322C221J1G5TA', '80-C322C221J1G5TA')
+DNP = {'C16'}            # footprint on the board, not fitted by default
 PARTS['RN1'] = ('Bourns', '4609X-101-103LF', '652-4609X-1LF-10K')
 PARTS['RN2'] = ('Bourns', '4605X-101-472LF', '652-4605X-1LF-4.7K')
 PARTS['RN3'] = ('Bourns', '4605X-101-103LF', '652-4605X-1LF-10K')
@@ -167,7 +171,7 @@ def add_symbol(lib_id, ref, value, x, y, rot=0, unit=1, fp='', props=None, ref_a
     k = ('sym', ref, unit)
     e = [S('symbol'), [S('lib_id'), lib_id], [S('at'), x, y, rot], [S('unit'), unit],
          [S('exclude_from_sim'), S('no')], [S('in_bom'), S('yes' if in_bom else 'no')],
-         [S('on_board'), S('yes')], [S('dnp'), S('no')], [S('uuid'), uid(*k)]]
+         [S('on_board'), S('yes')], [S('dnp'), S('yes' if ref in DNP else 'no')], [S('uuid'), uid(*k)]]
     ra = ref_at or (x, y - 5)
     va = val_at or (x, y + 5)
     fa = (360 - rot) % 360 if rot in (90, 270) else 0
@@ -288,6 +292,7 @@ def add_flag(x, y, rot):
 FP_DIP20 = 'Package_DIP:DIP-20_W7.62mm_Socket'
 FP_DIP14 = 'Package_DIP:DIP-14_W7.62mm_Socket'
 FP_R = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'
+FP_R_V = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical'
 FP_C = 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm'
 FP_CP = 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm'
 G = 2.54
@@ -364,7 +369,7 @@ def build():
     add_text('Ridici latch', 238.76, 212.09)
 
     # ---- open collector drivers 74LS05
-    gates = [('U10', 1, 'MASTER', '~{MASTER}'), ('U10', 2, 'HOLD_O', '~{HOLD}'), ('U10', 3, 'RTL_O', '~{RTL}'),
+    gates = [('U10', 1, 'MASTER', '~{MASTER}'), ('U10', 2, 'HOLD_O', '~{HOLD}'), ('U10', 3, 'RTL_O', '~{RTL_OC}'),
              ('U10', 4, 'INT0_O', '~{INT0}'), ('U10', 5, 'INT1_O', '~{INT1}'), ('U10', 6, 'WAIT', 'RDY'),
              ('U11', 1, 'MAP1_O', 'MAP1'), ('U11', 2, 'MAP2_O', 'MAP2'), ('U11', 3, 'GND', None),
              ('U11', 4, 'GND', None), ('U11', 5, 'GND', None), ('U11', 6, 'GND', None)]
@@ -397,9 +402,9 @@ def build():
     place('Device:D_Schottky', 'D1', '1N5817', 309.88, 167.64, {'2': '+5V', '1': 'VSYS'}, rot=0,
           fp='Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal', ref_at=(309.88, 163.83), val_at=(309.88, 171.45),
           flags={'1': 0})
-    place('Device:C_Polarized', 'C1', '47u/10V', 284.48, 172.72, {'1': '+5V', '2': 'GND'}, fp=FP_CP,
+    place('Device:C_Polarized', 'C1', '47u/25V', 284.48, 172.72, {'1': '+5V', '2': 'GND'}, fp=FP_CP,
           ref_at=(287.02, 171.45, 'left'), val_at=(287.02, 173.99, 'left'), flags={'1': 90})
-    place('Device:C_Polarized', 'C2', '10u/10V', 337.82, 172.72, {'1': '+3V3', '2': 'GND'}, fp=FP_CP,
+    place('Device:C_Polarized', 'C2', '10u/50V', 337.82, 172.72, {'1': '+3V3', '2': 'GND'}, fp=FP_CP,
           ref_at=(340.36, 171.45, 'left'), val_at=(340.36, 173.99, 'left'))
     add_text('Napájení: +5V sběrnice -> 1N5817 -> VSYS (USB lze připojit současně)', 309.88, 156.21)
     # decoupling 100n: U1..U6 on 3V3, U7..U11 on 5V
@@ -457,7 +462,7 @@ def build():
     sd = {'1': 'SD_DAT2', '2': 'GND', '3': 'SD_MOSI', '4': '+3V3', '5': 'SD_SCK', '6': 'GND', '7': 'SD_MISO',
           '8': 'SD_DAT1', 'SH': 'GND'}
     place('Connector:Micro_SD_Card', 'J2', 'microSD (SPI, CS=GND)', 381.0, 203.2, sd,
-          fp='Connector_Card:microSD_HC_Molex_104031-0811', ref_at=(358.14, 187.96, 'left'),
+          fp='Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5', ref_at=(358.14, 187.96, 'left'),
           val_at=(358.14, 220.98, 'left'))
     place('Device:R_Network04', 'RN3', '10k', 345.44, 241.3,
           {'1': '+3V3', '2': 'SD_MOSI', '3': 'SD_MISO', '4': 'SD_DAT1', '5': 'SD_DAT2'},
@@ -465,6 +470,19 @@ def build():
     place('Device:C', 'C15', '100n', 393.7, 236.22, {'1': '+3V3', '2': 'GND'}, fp=FP_C,
           ref_at=(396.24, 234.95, 'left'), val_at=(396.24, 237.49, 'left'))
     add_text('SD karta na SPI1 (GP26-28), CS trvale aktivní (kompatibilní s MZPico)', 381.0, 182.88)
+    add_text('Slot push-push (rev 1.2), kontakt vložené karty nezapojený', 381.0, 186.69)
+
+    # ---- rev 1.2: series resistor in /RTL, /RES pull-down, optional capacitor on /INT1
+    place('Device:R', 'R6', '330R', 309.88, 294.64, {'1': '~{RTL}', '2': '~{RTL_OC}'}, fp=FP_R_V,
+          ref_at=(312.42, 293.37, 'left'), val_at=(312.42, 295.91, 'left'))
+    place('Device:R', 'R7', '10k', 335.28, 294.64, {'1': '~{RES}', '2': 'GND'}, fp=FP_R,
+          ref_at=(337.82, 293.37, 'left'), val_at=(337.82, 295.91, 'left'))
+    place('Device:C', 'C16', '220p', 360.68, 294.64, {'1': '~{INT1}', '2': 'GND'}, fp=FP_C,
+          ref_at=(363.22, 293.37, 'left'), val_at=(363.22, 295.91, 'left'))
+    add_text('Rev 1.2', 335.28, 276.86, 1.5)
+    add_text('R6: /RTL z U10 přes 330R (LS05 vybíjí 20u na JPR-1V), stojící odpor', 335.28, 307.34)
+    add_text('R7: pull-down /RES (při vypnutém SAPI čte L), volitelný', 335.28, 311.15)
+    add_text('C16: /INT1 (NMI) proti špičkám při WAIT, neosazuje se (DNP)', 335.28, 314.96)
 
     # ---- debug / measurement headers (logic analyser)
     PICO_NAMES = {}
@@ -507,8 +525,8 @@ def write():
     lib_syms = [S('lib_symbols')] + [lib_symbol(l) for l in used_libs]
     sch = [S('kicad_sch'), [S('version'), 20250114], [S('generator'), 'eeschema'], [S('generator_version'), '9.0'],
            [S('uuid'), ROOT_UUID], [S('paper'), 'A2'],
-           [S('title_block'), [S('title'), 'DPI-1 - Raspberry Pi Pico 2 W pro SAPI-1'], [S('date'), '2026-10-01'],
-            [S('rev'), '1.0'], [S('company'), 'SAPI-1 / 8bity.cz'],
+           [S('title_block'), [S('title'), 'DPI-1 - Raspberry Pi Pico 2 W pro SAPI-1'], [S('date'), '2026-11-04'],
+            [S('rev'), '1.2'], [S('company'), 'SAPI-1 / 8bity.cz'],
             [S('comment'), 1, 'Karta na sběrnici ARB-1C (JPR-1V, Z80). Popis: docs/navrh.md'],
             [S('comment'), 2, 'Pico 2 W: GP0-7 = PB (multiplex A/D/stav/latch), GP8-11 /OE+DIR, GP12-17 řízení']],
            lib_syms] + items + [[S('sheet_instances'), [S('path'), '/', [S('page'), '1']]],
