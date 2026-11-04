@@ -34,7 +34,7 @@ RN3_Y = 97.50
 MISO_VIA_Y = 101.60                                          # MISO goes under the MOSI line on B.Cu
 SCK_FROM, SCK_VIA, X_SCK = (184.29, 88.74), (184.29, 90.60), 185.60     # SCK comes under the slot body
 X_PWR = 181.60                                               # vias of the supply pads of the slot
-SH_VIA = (180.20, 96.00)                                     # GND via for the top shield pad
+SH_VIA = (180.20, 96.50)                                     # GND via for the top shield pad (Martin moved it)
 C15_AT = (176.00, 109.60)
 RTL_SPLIT = ((87.10, 111.45), (115.16, 111.45))              # the straight /RTL track for R6
 R6_PAD2 = (96.00, 111.45)                                    # on the track (U10 side); pad 1 10.16 mm below
@@ -231,7 +231,7 @@ def main():
         track(pcbnew.F_Cu, n, W_PWR, (X_PWR, y[k]), (px, y[k]))
     sh = min(pads['SH'], key=lambda v: v[0] + v[1])
     via('GND', SH_VIA, VIA_PWR)
-    track(pcbnew.F_Cu, 'GND', W_PWR, SH_VIA, sh)
+    track(pcbnew.F_Cu, 'GND', W_PWR, SH_VIA, (SH_VIA[0] + sh[1] - SH_VIA[1], sh[1]), sh)
 
     # ---- /RTL: the straight track split for R6 (pad 2 on the track, pad 1 below, B.Cu and a via back to the track)
     r6p1 = (R6_PAD2[0], R6_PAD2[1] + 10.16)
