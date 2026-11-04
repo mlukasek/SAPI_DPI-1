@@ -9,7 +9,7 @@ Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 Před veřejným vydáním, stejné číslo revize jako DPI-1L. **4 vrstvy** (In1 GND, In2 +5V / +3V3), **microSD
 push-push** Hirose DM3AT-SF-PEJM5 na stejném místě, **R6 330 Ω do /RTL**, **R7 10k pull-down na /RES**,
 **C16 220 pF na /INT1** (neosazený). Signálové cesty z rev 1.0 beze změny, firmware beze změny, ERC a DRC čisté,
-BOM pro Mouser hotový. Výrobní data zatím ne. Podrobně v [navrh.md](navrh.md), oddíl Rev 1.2.
+BOM pro Mouser hotový, výrobní data hotová (`production/`). Podrobně v [navrh.md](navrh.md), oddíl Rev 1.2.
 
 ## Co je hotové (rev 1.0, první verze)
 

@@ -7,7 +7,7 @@ Deska připojení Raspberry Pi Pico pro počítačový systém SAPI-1.
 ovládat MAP1 a MAP2 a převzít sběrnici jako bus master (/HOLD, /HLDA). Na desce je i slot microSD.
 Logika je v DIL pouzdrech (74LVC245, 74HCT574/273, 74LS05).
 
-**Hardware:** rev 1.0 je vyrobená a ověřená v SAPI-1. **Rev 1.2** (2026-11-04, navržená, zatím nevyrobená):
+**Hardware:** rev 1.0 je vyrobená a ověřená v SAPI-1. **Rev 1.2** (2026-11-04, výrobní data hotová, zatím nevyrobená):
 čtyřvrstvá deska (vnitřní vrstvy zem a napájení), slot microSD push-push, 330 Ω v sérii s /RTL, pull-down na /RES
 a místo pro kondenzátor na /INT1. Signálové cesty a firmware stejné jako u rev 1.0
 ([docs/navrh.md](docs/navrh.md), oddíl Rev 1.2). Výrobní data a BOM pro Mouser: [production/](production/README.md).

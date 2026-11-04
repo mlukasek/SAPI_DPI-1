@@ -1,6 +1,6 @@
 # DPI-1 – návrh hardware
 
-Stav: rev 1.0 vyrobená a ověřená v SAPI (2026-10), **rev 1.2 navržená 2026-11-04** (oddíl Rev 1.2, zatím nevyrobená). Podklady a rešerše viz [podklady.md](podklady.md).
+Stav: rev 1.0 vyrobená a ověřená v SAPI (2026-10), **rev 1.2 navržená 2026-11-04** (oddíl Rev 1.2, výrobní data hotová, zatím nevyrobená). Podklady a rešerše viz [podklady.md](podklady.md).
 
 ## Rozhodnutí (odsouhlaseno s autorem)
 
@@ -130,7 +130,7 @@ SD karta: SPI, CS (DAT3) trvale na GND, stejně jako MZPico (kompatibilní s jeh
   v dutinkových lištách se karta do vedlejšího slotu už nevejde, se zapájeným Pico ano.
 - Anténa Pico u přední hrany (x = 150) nad výřezem v DPS. Pod anténou ani u ní žádná měď.
 
-## Rev 1.2 (2026-11-04, navržená, zatím nevyrobená)
+## Rev 1.2 (2026-11-04, výrobní data hotová, zatím nevyrobená)
 
 Revize před veřejným vydáním, stejné číslo jako DPI-1L rev 1.2 (rev 1.1 DPI-1 nebyla). Zkušenosti z rev 1.0, jen
 mírné změny, **firmware se nemění**. **Signálové cesty zůstaly jako v ověřené rev 1.0**, autorouter se nepouštěl:
@@ -208,7 +208,8 @@ desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.0 (jednorázově, na 
 - [x] Rev 1.2: pull-down na /RES ověřený 2026-11-04 na DPI-1L (4k7 na GPIO): /RES při vypnutém SAPI čte 0,
   zapnutí i krátké vypnutí firmware pozná, resety v pořádku (firmware `docs/mereni.md`). Na DPI-1 (R7 10k do
   74LVC245, bez erratu E9) stejný princip, na desce zatím nezkoušeno.
-- [ ] Rev 1.2: výrobní data (gerbery se 4 vrstvami, vrtání) a objednávka, až to autor řekne.
+- [x] Rev 1.2: výrobní data (gerbery se 4 vrstvami, vrtání) vygenerovaná 2026-11-04 (`production/`).
+- [ ] Rev 1.2: objednávka a ověření v SAPI.
 
 ### Zjištění při srovnání s DPI-1L (2026-10-17, pro firmware a rev 1.1)
 

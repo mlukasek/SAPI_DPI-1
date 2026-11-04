@@ -120,5 +120,5 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   mírné změny, signálové cesty neměnit, autorouter nepouštět): 4 vrstvy (In1 GND, In2 +5V / +3V3), microSD push-push
   Hirose DM3AT-SF-PEJM5 (Mouser 798-DM3AT-SF-PEJM5), R6 330R do /RTL (naplocho v mezeře U1/U4, prokov a kousek B.Cu), R7 10k pull-down /RES, C16 220p
   na /INT1 (DNP). Deska upravená skriptem `tools/rev12_pcb.py` z rev 1.0, ERC a DRC čisté, BOM pro Mouser hotový.
-  Výrobní data rev 1.2 zatím ne. Popis v `docs/navrh.md` (Rev 1.2). DPI-1L má totéž v `..\SAPI_DPI-1L`.
+  Výrobní data rev 1.2 vygenerovaná 2026-11-04 (Martin), zatím neobjednaná. Popis v `docs/navrh.md` (Rev 1.2). DPI-1L má totéž v `..\SAPI_DPI-1L`.
   `gen_pcb.py` / `build_pcb.sh` dělají dvouvrstvou rev 1.0 a přepíšou desku: na rev 1.2 nespouštět.
