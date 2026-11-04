@@ -3,7 +3,7 @@
 "C1","47u/25V","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","Panasonic","EEU-FC1E470H","667-EEU-FC1E470H","1"
 "C2","10u/50V","Capacitor_THT:CP_Radial_D5.0mm_P2.00mm","Panasonic","EEU-FR1H100","667-EEU-FR1H100","1"
 "C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,C15","100n","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","KEMET","C322C104K5R5TA","80-C322C104K5R","12"
-"C16","220p","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","KEMET","C322C221J1G5TA","80-C322C221J1G5TA","1"
+"C16","220p","Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm","KEMET","C322C221J1G5TA","80-C322C221J1G","1"
 "D1","1N5817","Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal","onsemi","1N5817G","863-1N5817G","1"
 "D3","LED zelená (uživ.)","LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z2.0mm","Kingbright","WP710A10GD","604-WP710A10GD","1"
 "D4","LED žlutá (napájení)","LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z2.0mm","Kingbright","WP710A10YD","604-WP710A10YD","1"

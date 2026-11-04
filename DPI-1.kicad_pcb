@@ -10676,7 +10676,7 @@
 				)
 			)
 		)
-		(property "Mouser" "80-C322C221J1G5TA"
+		(property "Mouser" "80-C322C221J1G"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

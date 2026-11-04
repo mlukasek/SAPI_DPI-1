@@ -28261,7 +28261,7 @@
 				(hide yes)
 			)
 		)
-		(property "Mouser" "80-C322C221J1G5TA"
+		(property "Mouser" "80-C322C221J1G"
 			(at 360.68 294.64 0)
 			(effects
 				(font

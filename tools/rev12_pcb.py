@@ -253,7 +253,7 @@ def main():
     add(r7, 'R7', '10k', R7_PAD1, 90, {'Manufacturer': 'Yageo', 'MPN': 'MFR-25FBF52-10K',
                                         'Mouser': '603-MFR-25FBF52-10K'}, {'1': '/~{RES}', '2': 'GND'})
     add(c16, 'C16', '220p', C16_PAD1, -90, {'Manufacturer': 'KEMET', 'MPN': 'C322C221J1G5TA',
-                                             'Mouser': '80-C322C221J1G5TA'}, {'1': '/~{INT1}', '2': 'GND'},
+                                             'Mouser': '80-C322C221J1G'}, {'1': '/~{INT1}', '2': 'GND'},
         dnp=True)
     c15.SetPosition(P(*C15_AT))
     u12.Reference().SetPosition(P(142.27, 153.60))          # below U12, clear of the outline of C16

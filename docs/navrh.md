@@ -159,7 +159,7 @@ desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.0 (jednorázově, na 
 - **R7 10 kΩ, pull-down na /RES** (vývod 1 na cestě /RES u J1 (69,46; 84,27), vývod 2 do GND). Vstup /RES v U6
   (74LVC245) při vypnutém SAPI plaval. S R7 čte L. Firmware ho nepotřebuje, lze neosadit.
 - **C16 220 pF na /INT1** (NMI), **standardně neosazený** (DNP, v BOM pro Mouser není; KEMET C322C221J1G5TA,
-  Mouser 80-C322C221J1G5TA). Proti špičkám 4–6 ns na /INT1 při WAIT (změřeno 2026-10-24, dvojité NMI se
+  Mouser 80-C322C221J1G). Proti špičkám 4–6 ns na /INT1 při WAIT (změřeno 2026-10-24, dvojité NMI se
   nepotvrdilo). Cesta /INT1 se neposouvala: na desce nevede vedle RDY/WAIT a hodiny Z80 (FI2) po DPI-1 nevedou,
   souběh je jen s CLK_CTL (mění se jen při zápisu do U9). Špičky tedy nejspíš vznikají v konektoru nebo na sběrnici,
   pomůže hlavně souvislá zem v In1.
