@@ -205,7 +205,9 @@ desku upravil skript `tools/rev12_pcb.py` přímo na rev 1.0 (jednorázově, na 
   Rev 1.1: zvážit nízké lišty, nebo Pico rovnou pájet. Přístup k USB (konektor Pico míří dovnitř karty).
   Rev 1.2: deska beze změny, v návodu: Pico zapájet nebo nízké dutinkové lišty, pokud má být vedlejší slot obsazený.
 - [x] Výrobní data rev 1.0 (gerbery, vrtání) hotová a deska vyrobená (2026-10-02).
-- [ ] Rev 1.2: ověřit pull-down na /RES na skutečném SAPI (Martin, Saleae, vypnutí a krátké vypnutí).
+- [x] Rev 1.2: pull-down na /RES ověřený 2026-11-04 na DPI-1L (4k7 na GPIO): /RES při vypnutém SAPI čte 0,
+  zapnutí i krátké vypnutí firmware pozná, resety v pořádku (firmware `docs/mereni.md`). Na DPI-1 (R7 10k do
+  74LVC245, bez erratu E9) stejný princip, na desce zatím nezkoušeno.
 - [ ] Rev 1.2: výrobní data (gerbery se 4 vrstvami, vrtání) a objednávka, až to autor řekne.
 
 ### Zjištění při srovnání s DPI-1L (2026-10-17, pro firmware a rev 1.1)
