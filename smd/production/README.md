@@ -50,9 +50,9 @@ korekce podle náhledu osazení JLCPCB z 2026-11-05 (tabulka `JLC_FIX` v `smd/to
 | J3 | USB-C HRO | posun o 1,55 mm dovnitř desky (vývody modelu JLCPCB byly vedle plošek) |
 | RN1–RN4 | pole 4 × 0603 | natočení 90° (Martin) |
 
-Bez korekce sedí: pasivy, D1 (katoda vlevo), LED D3 a D4 (katoda nahoře, světlo k hraně) a slot microSD J2.
-Boční tlačítka SW1–SW3 jsou od 2026-11-05 jiná (Yuandi TS-1091C), jejich natočení v náhledu ještě nebylo vidět:
-hmatník musí mířit k přední hraně. V náhledu osazení JLCPCB vše znovu zkontrolovat (pin 1, polarita, USB-C na ploškách).
+Bez korekce sedí: pasivy, D1 (katoda vlevo), LED D3 a D4 (katoda nahoře, světlo k hraně), slot microSD J2 a boční
+tlačítka SW1–SW3 (Yuandi TS-1091C, hmatník k přední hraně). Náhled osazení JLCPCB s těmito korekcemi zkontroloval
+Martin 2026-11-05 (vše sedí, vývody USB-C na ploškách). Po každé změně desky náhled zkontrolovat znovu.
 
 ## Díly
 
