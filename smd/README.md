@@ -10,7 +10,8 @@ dopájel jen konektor sběrnice FRB TY 517 62 11. Zapojení je stejné jako u DP
 
 | | |
 |---|---|
-| Návrh | **rev 1.2** (2026-11-05, číslo revize jako DPI-1 rev 1.2, podle které je): schéma, výběr dílů, deska naroutovaná (DRC 0 chyb, 0 nespojených). Zatím nevyrobená, výrobní data pro JLCPCB ještě nejsou. |
+| Návrh | **rev 1.2** (2026-11-05, číslo revize jako DPI-1 rev 1.2, podle které je): schéma, výběr dílů, deska naroutovaná (DRC 0 chyb, 0 nespojených), zatím nevyrobená. |
+| Výrobní data | [production/](production/README.md): gerbery, BOM a CPL pro JLCPCB (deska i osazení) |
 | Firmware | stejný jako DPI-1 (verze 0.5.3 a novější) |
 
 ## Proti DPI-1
@@ -32,6 +33,7 @@ schéma [docs/DPI-1S_schema.pdf](docs/DPI-1S_schema.pdf).
 |---|---|
 | `DPI-1S.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `.kicad_dru` | projekt v KiCadu 10 |
 | `lib/` | knihovna DPI-1S: Pico 2 W SMD s ploškami TP a D, boční LED Lite-On LTST-S270 (konektor SAPI a FRB z `../lib`) |
+| `production/` | výrobní data pro JLCPCB: zip gerberů, BOM a CPL, parametry objednávky |
 | `docs/` | návrh, výběr dílů, schéma v PDF, obrázky |
 | `tools/` | skripty: knihovna, schéma, porovnání s DPI-1, deska a routování ([tools/README.md](tools/README.md)) |
 

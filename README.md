@@ -9,7 +9,7 @@ Logika je v DIL pouzdrech (74LVC245, 74HCT574/273, 74LS05).
 
 Jednodušší verze bez logických obvodů, jen pro I/O porty: [SAPI_DPI-1L](https://github.com/mlukasek/SAPI_DPI-1L).
 SMD varianta k osazení přímo u výrobce (uživatel dopájí jen konektor FRB): [DPI-1S](smd/README.md) v podsložce `smd/`,
-zatím ve vývoji.
+zatím nevyrobená.
 
 ![DPI-1](docs/DPI-1_3d.png)
 
@@ -26,7 +26,7 @@ do patic.
 | Hardware | **rev 1.2** (2026-11-04): čtyřvrstvá deska (vnitřní vrstvy zem a napájení), slot microSD push-push, 330 Ω v sérii s /RTL, pull-down na /RES a místo pro kondenzátor na /INT1. Výrobní data hotová, deska zatím nevyrobená. Signálové cesty jsou stejné jako u **rev 1.0**, která je vyrobená a od 2026-10-17 běží v SAPI-1 ([docs/navrh.md](docs/navrh.md), oddíl Rev 1.2). |
 | Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), společný s DPI-1L, verze **0.5.3** (2026-10-28, [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.5.3) s `.uf2`, vzorovou SD kartou a programy pro CP/M). Rev 1.2 nepotřebuje jiný firmware než rev 1.0. |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser |
-| DPI-1S | SMD varianta pro osazení v JLCPCB, [smd/](smd/README.md): schéma a deska hotové (2026-11-05), zatím bez výrobních dat |
+| DPI-1S | SMD varianta pro osazení v JLCPCB, [smd/](smd/README.md): rev 1.2 (2026-11-05), schéma, deska a výrobní data pro JLCPCB hotové, zatím nevyrobená |
 
 ## Co karta umí
 

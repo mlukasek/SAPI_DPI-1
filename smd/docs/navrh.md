@@ -82,4 +82,5 @@ Popis v [../tools/README.md](../tools/README.md).
 - Pico 2W má JLCPCB jen 13 ks (viz [dily.md](dily.md)).
 - Boční tlačítka: Alps SKRTLAE010 končí zhruba v rovině hrany. Jiná možnost je Korean Hroparts K2-1114SA-A4SW-06
   (C136662, 1 240 ks), hmatník přečnívá asi 0,9 mm, footprint by se kreslil podle výkresu výrobce. Rozhodne Martin.
-- Výrobní data pro JLCPCB (gerbery, BOM a CPL ve formátu JLCPCB) zatím nejsou, až na pokyn.
+- Výrobní data pro JLCPCB jsou v [../production/](../production/README.md) (2026-11-05). Natočení dílů zkontrolovat
+  v náhledu osazení JLCPCB.
