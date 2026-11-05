@@ -126,5 +126,6 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   v JLCPCB (`smd/docs/dily.md`, logika stejných typů v TSSOP/SOIC, U9 SN74HCT273PWR, D1 SS14, USB-C + USBLC6, BOOTSEL),
   schéma ze skriptu (zapojení = DPI-1 rev 1.2, `smd/tools/net_compare.py`), deska 4 vrstvy naroutovaná Freeroutingem
   (`smd/tools/build_pcb.sh`, DRC 0 chyb). Popis `smd/docs/navrh.md`. Tlačítka Yuandi TS-1091C-A9 (hmatník 3,7 mm přes hranu),
-  Pico 2W jen 13 ks v JLCPCB (TP2 = D− Martin ověřil). Natočení v CPL opravené podle náhledu JLCPCB (`JLC_FIX`). Výrobní data pro JLCPCB 2026-11-05 (`smd/production/`, `python smd/tools/gen_jlc.py`), lokálně commitnutá.
+  Pico 2W jen 13 ks v JLCPCB (TP2 = D− Martin ověřil). Natočení v CPL opravené podle náhledu JLCPCB (`JLC_FIX`). Výrobní data pro JLCPCB 2026-11-05 (`smd/production/`, `python smd/tools/gen_jlc.py`), náhled osazení zkontrolovaný,
+  pushnuto; Martin DPI-1S 2026-11-05 objednává u JLCPCB.
   Freerouting 2.4.1 a Java 25 na tomto PC v `E:\SAPI_GIT\Tools\`.
