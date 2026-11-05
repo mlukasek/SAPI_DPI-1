@@ -289,7 +289,7 @@ def write():
     sch = [S('kicad_sch'), [S('version'), 20250114], [S('generator'), 'eeschema'], [S('generator_version'), '9.0'],
            [S('uuid'), g.ROOT_UUID], [S('paper'), 'A2'],
            [S('title_block'), [S('title'), 'DPI-1S - Raspberry Pi Pico 2 W pro SAPI-1 (SMD, osazení JLCPCB)'],
-            [S('date'), '2026-11-05'], [S('rev'), '1.0'], [S('company'), 'SAPI-1 / 8bity.cz'],
+            [S('date'), '2026-11-05'], [S('rev'), '1.2'], [S('company'), 'SAPI-1 / 8bity.cz'],
             [S('comment'), 1, 'Zapojení DPI-1 rev 1.2, SMD díly, USB-C. Popis: smd/docs/navrh.md, díly smd/docs/dily.md'],
             [S('comment'), 2, 'Pico 2 W: GP0-7 = PB (multiplex A/D/stav/latch), GP8-11 /OE+DIR, GP12-17 řízení']],
            lib_syms] + g.items + [[S('sheet_instances'), [S('path'), '/', [S('page'), '1']]],

@@ -7,6 +7,12 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "DPI-1S - Raspberry Pi Pico 2 W pro SAPI-1 (SMD, osazení JLCPCB)")
+		(date "2026-11-05")
+		(rev "1.2")
+		(company "SAPI-1 / 8bity.cz")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(4 "In1.Cu" power)
@@ -17542,7 +17548,7 @@
 			)
 		)
 	)
-	(gr_text "rev 1.0  2026-11  8bity.cz"
+	(gr_text "rev 1.2  2026-11  8bity.cz"
 		(at 157 179.8 0)
 		(layer "F.SilkS")
 		(uuid "b3dd7c37-263d-41d3-b72b-6ec5b8e7690f")

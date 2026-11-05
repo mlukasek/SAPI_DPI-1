@@ -10,7 +10,7 @@ dopájel jen konektor sběrnice FRB TY 517 62 11. Zapojení je stejné jako u DP
 
 | | |
 |---|---|
-| Návrh | **rev 1.0** (2026-11-05): schéma, výběr dílů, deska naroutovaná (DRC 0 chyb, 0 nespojených). Zatím nevyrobená, výrobní data pro JLCPCB ještě nejsou. |
+| Návrh | **rev 1.2** (2026-11-05, číslo revize jako DPI-1 rev 1.2, podle které je): schéma, výběr dílů, deska naroutovaná (DRC 0 chyb, 0 nespojených). Zatím nevyrobená, výrobní data pro JLCPCB ještě nejsou. |
 | Firmware | stejný jako DPI-1 (verze 0.5.3 a novější) |
 
 ## Proti DPI-1

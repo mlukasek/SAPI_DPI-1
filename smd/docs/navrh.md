@@ -1,7 +1,8 @@
 # DPI-1S – návrh
 
 DPI-1S je SMD varianta karty DPI-1 pro ty, kdo neumí pájet: celou desku osadí JLCPCB, uživatel dopájí jen konektor
-FRB TY 517 62 11. Zapojení je stejné jako u DPI-1 rev 1.2, firmware také (`.uf2` pro DPI-1, karta se hlásí jako DPI-1).
+FRB TY 517 62 11. Zapojení je stejné jako u DPI-1 rev 1.2, proto má DPI-1S také číslo revize 1.2. Firmware je
+stejný (`.uf2` pro DPI-1, karta se hlásí jako DPI-1).
 
 Zadání a rozhodnutí Martina (2026-11-05):
 

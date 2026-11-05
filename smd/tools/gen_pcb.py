@@ -26,6 +26,7 @@ CLI = KICAD + 'bin/kicad-cli.exe'
 PCB = os.path.join(SMD, 'DPI-1S.kicad_pcb')
 
 X0, Y0, W, H = 50.0, 50.0, 150.0, 140.0
+REV, DATE = '1.2', '2026-11-05'   # revision numbered as DPI-1 rev 1.2, whose circuit it has
 mm = pcbnew.FromMM
 
 
@@ -257,7 +258,7 @@ def main():
     # texts
     text(board, 'SAPI-1  DPI-1S', 157.0, 172.0, 3.0, thick=0.5)
     text(board, 'Raspberry Pi Pico 2 W interface, SMD', 157.0, 176.5, 1.5)
-    text(board, 'rev 1.0  2026-11  8bity.cz', 157.0, 179.8, 1.2, thick=0.18)
+    text(board, 'rev 1.2  2026-11  8bity.cz', 157.0, 179.8, 1.2, thick=0.18)
     text(board, 'SBERNICE', 69.0, 170.0, 1.2, rot=90, thick=0.18)
     text(board, 'DPI-1S', 53.2, 62.0, 3.0, rot=-90, thick=0.5)
     text(board, 'anténa', 189.5, 74.1, 1.0, rot=90, thick=0.15)
@@ -265,6 +266,11 @@ def main():
                      ('USB', 160.0)):
         text(board, label, 186.0 if label == 'USB' else 191.5, y, 1.0, thick=0.15, justify='right')
 
+    tb = board.GetTitleBlock()
+    tb.SetTitle('DPI-1S - Raspberry Pi Pico 2 W pro SAPI-1 (SMD, osazení JLCPCB)')
+    tb.SetRevision(REV)
+    tb.SetDate(DATE)
+    tb.SetCompany('SAPI-1 / 8bity.cz')
     apply_rules(board)
     pcbnew.SaveBoard(PCB, board)
     print('saved', PCB, 'footprints', len(comps), 'nets', len(netinfo))
