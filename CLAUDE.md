@@ -122,3 +122,9 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   na /INT1 (DNP). Deska upravená skriptem `tools/rev12_pcb.py` z rev 1.0, ERC a DRC čisté, BOM pro Mouser hotový.
   Výrobní data rev 1.2 vygenerovaná 2026-11-04 (Martin), zatím neobjednaná. Popis v `docs/navrh.md` (Rev 1.2). DPI-1L má totéž v `..\SAPI_DPI-1L`.
   `gen_pcb.py` / `build_pcb.sh` dělají dvouvrstvou rev 1.0 a přepíšou desku: na rev 1.2 nespouštět.
+- **2026-11-05: DPI-1S** (SMD varianta k osazení v JLCPCB, uživatel dopájí jen FRB) v `smd/`: díly se skladem
+  v JLCPCB (`smd/docs/dily.md`, logika stejných typů v TSSOP/SOIC, U9 SN74HCT273PWR, D1 SS14, USB-C + USBLC6, BOOTSEL),
+  schéma ze skriptu (zapojení = DPI-1 rev 1.2, `smd/tools/net_compare.py`), deska 4 vrstvy naroutovaná Freeroutingem
+  (`smd/tools/build_pcb.sh`, DRC 0 chyb). Popis `smd/docs/navrh.md`. Otevřené: tlačítka (SKRT v rovině hrany),
+  ověřit TP2 = D− / TP3 = D+ na Pico 2 W, Pico 2W jen 13 ks v JLCPCB. Výrobní data a push až na pokyn Martina.
+  Freerouting 2.4.1 a Java 25 na tomto PC v `E:\SAPI_GIT\Tools\`.

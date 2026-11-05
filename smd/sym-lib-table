@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "SAPI")(type "KiCad")(uri "${KIPRJMOD}/../lib/SAPI.kicad_sym")(options "")(descr "SAPI-1 projektova knihovna"))
+  (lib (name "DPI-1S")(type "KiCad")(uri "${KIPRJMOD}/lib/DPI-1S.kicad_sym")(options "")(descr "DPI-1S: Pico 2 W SMD"))
+)

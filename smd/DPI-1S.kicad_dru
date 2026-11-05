@@ -1,0 +1,10 @@
+(version 1)
+
+# Alps SKRTLAE010 side buttons at the front edge: mounting pads MP close to the edge, own pegs close to the pads
+# (Alps land pattern, KiCad footprint SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010)
+(rule "SKRT edge"
+  (condition "A.memberOfFootprint('SW*')")
+  (constraint edge_clearance (min 0.2mm)))
+(rule "SKRT pegs"
+  (condition "A.memberOfFootprint('SW*') && B.memberOfFootprint('SW*')")
+  (constraint hole_clearance (min 0.09mm)))
