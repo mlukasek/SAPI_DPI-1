@@ -37,12 +37,20 @@ sehnat jinde) a **C16** (220 pF na /INT1, neosazuje se, DNP).
 | Tooling holes | Added by JLCPCB |
 | Confirm Parts Placement | **Yes**: JLCPCB pošle náhled osazení k odsouhlasení |
 
-**Natočení dílů:** CPL má natočení z KiCadu. V náhledu osazení u JLCPCB zkontrolovat hlavně:
-- polaritu: pin 1 obvodů U1–U13, katodu D1 (SS14) a LED D3 a D4 (pad 1 = katoda, světlo k přední hraně);
-- modul Pico 2 W A1: USB k vnitřku desky, anténa nad výřezem u přední hrany;
-- USB-C J3 a boční tlačítka SW1–SW3 otvorem / hmatníkem k přední hraně, slot microSD J2 otvorem k přední hraně.
+**Natočení dílů:** knihovna JLCPCB má u některých pouzder jinou nulovou polohu než KiCad. CPL proto obsahuje
+korekce podle náhledu osazení JLCPCB z 2026-11-05 (tabulka `JLC_FIX` v `smd/tools/gen_jlc.py`):
 
-Kde náhled ukazuje díl otočený, opravit natočení v CPL (nebo v náhledu JLCPCB), ne na desce.
+| Díly | Pouzdro | Korekce |
+|---|---|---|
+| U1–U9 | TSSOP-20 | natočení −90° |
+| U10, U11 | SOIC-14 | natočení −90° |
+| U13 | SOT-23-6 | natočení −90° |
+| U12 | SOT-23-3 | natočení 180° |
+| A1 | Pico 2 W | natočení −90° (USB k vnitřku desky, anténa nad výřezem) |
+| J3 | USB-C HRO | posun o 1,55 mm dovnitř desky (vývody modelu JLCPCB byly vedle plošek) |
+
+Bez korekce sedí: pasivy, D1 (katoda vlevo), LED D3 a D4 (katoda nahoře, světlo k hraně), slot microSD J2 a boční
+tlačítka SW1–SW3. V náhledu osazení JLCPCB vše znovu zkontrolovat (pin 1, polarita, USB-C na ploškách).
 
 ## Díly
 
@@ -78,7 +86,8 @@ příplatku, za každý jiný Extended díl (12 druhů) se platí poplatek za za
 ## Regenerace
 
 ```
-python smd/tools/gen_jlc.py
+python smd/tools/gen_jlc.py               # vše
+python smd/tools/gen_jlc.py --no-gerber   # jen BOM a CPL (gerbery by se lišily jen datem)
 ```
 
 Skript vyexportuje gerbery a vrtání (`kicad-cli`, stejné volby jako u DPI-1, plochy přelité), zip, BOM ze schématu

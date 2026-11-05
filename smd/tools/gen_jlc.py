@@ -5,11 +5,14 @@ smd/production/DPI-1S_rev1.2_JLCPCB_gerber.zip  the same in one zip for the orde
 smd/production/DPI-1S_rev1.2_BOM_JLCPCB.csv     BOM: Comment, Designator, Footprint, JLCPCB Part #
 smd/production/DPI-1S_rev1.2_CPL_JLCPCB.csv     placement: Designator, Mid X, Mid Y, Layer, Rotation
 Parts without an LCSC number (J1, the FRB connector the user solders) and DNP parts (C16) are left out of the BOM and
-the placement. Rotations are KiCad's: check them in the JLCPCB placement preview (production/README.md).
+the placement. Rotations and positions are KiCad's with the corrections in JLC_FIX (from the JLCPCB placement preview);
+check the preview again after every change (production/README.md).
 """
 import csv
 import glob
+import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -28,6 +31,19 @@ SCH = os.path.join(SMD, NAME + '.kicad_sch')
 OUT = os.path.join(SMD, 'production')
 GERBER = os.path.join(OUT, 'gerber')
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts'
+
+# KiCad footprint -> JLCPCB part: (footprint name regex, rotation to add, origin offset in footprint coordinates
+# in mm, KiCad y down). From the JLCPCB placement preview of 2026-11-05: their TSSOP / SOIC / SOT-23-6 and the Pico
+# have the pins turned 90 degrees against KiCad, SOT-23-3 180 degrees, the HRO USB-C origin is 1.55 mm further to the
+# opening (leads 1.55 mm off the pads), so the placement point goes 1.55 mm to the back of the connector.
+JLC_FIX = [
+    (r'TSSOP-', -90, (0, 0)),
+    (r'SOIC-', -90, (0, 0)),
+    (r'SOT-23-6', -90, (0, 0)),
+    (r'SOT-23-3', 180, (0, 0)),
+    (r'RaspberryPi_Pico', -90, (0, 0)),
+    (r'USB_C_Receptacle_HRO_TYPE-C-31-M-12', 0, (0, -1.55)),
+]
 
 
 def run(*args):
@@ -100,23 +116,34 @@ def cpl(placed):
             '--exclude-dnp')
         rows = list(csv.DictReader(open(path, encoding='utf-8')))
     out = os.path.join(OUT, '%s_%s_CPL_JLCPCB.csv' % (NAME, REV))
-    n = 0
+    n, fixed = 0, []
     with open(out, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         for r in sorted(rows, key=lambda r: natural(r['Ref'])):
             if r['Ref'] not in placed:
                 continue
-            w.writerow([r['Ref'], '%.4fmm' % float(r['PosX']), '%.4fmm' % float(r['PosY']), 'Top',
-                        '%g' % (float(r['Rot']) % 360)])
+            x, y, rot = float(r['PosX']), float(r['PosY']), float(r['Rot'])
+            for pat, drot, (lx, ly) in JLC_FIX:
+                if re.match(pat, r['Package']):
+                    # offset given in footprint coordinates (KiCad, y down) -> board, the pos file has y up
+                    a = math.radians(rot)
+                    bx = lx * math.cos(a) + ly * math.sin(a)
+                    by = -lx * math.sin(a) + ly * math.cos(a)
+                    x, y, rot = x + bx, y - by, rot + drot
+                    fixed.append(r['Ref'])
+                    break
+            w.writerow([r['Ref'], '%.4fmm' % x, '%.4fmm' % y, 'Top', '%g' % (rot % 360)])
             n += 1
+    print('corrected for JLCPCB:', ' '.join(fixed))
     missing = placed - {r['Ref'] for r in rows}
     print(out, n, 'parts', ('MISSING in pos: ' + ' '.join(sorted(missing))) if missing else '')
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    gerbers()
+    if '--no-gerber' not in sys.argv:          # BOM and CPL only (gerbers differ just by their date)
+        gerbers()
     placed = bom(components())
     cpl(placed)
 

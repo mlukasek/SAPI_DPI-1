@@ -24,7 +24,7 @@ registru, napájení a SD karty jsou stejné. Rozdíly:
 | Co | DPI-1 rev 1.2 | DPI-1S |
 |---|---|---|
 | Pico 2 W | v dutinkových lištách (Pico 2 WH) | připájený modul (castellated), plošky na spodní straně TP1–TP6 a D1–D3 |
-| USB | micro-USB na Pico uvnitř karty | **USB-C J3** na přední hraně (HRO TYPE-C-31-M-12), D+/D− na TP3/TP2 modulu souběžně s jeho micro-USB, VBUS na pin 40, CC1/CC2 přes 5k1 (R8, R9) na GND |
+| USB | micro-USB na Pico uvnitř karty | **USB-C J3** na přední hraně (HRO TYPE-C-31-M-12), D+/D− na TP3/TP2 modulu souběžně s jeho micro-USB (TP2 = D− ověřil Martin 2026-11-05 na Pico 2 W), VBUS na pin 40, CC1/CC2 přes 5k1 (R8, R9) na GND |
 | ESD | – | **U13 USBLC6-2SC6** na D+, D− a VBUS |
 | BOOTSEL | tlačítko na Pico | **SW3** na plošce TP6 modulu (na přední hraně) |
 | Logika | DIL v paticích | TSSOP-20 (U1–U9), SOIC-14 (U10, U11), SOT-23 (U12) |
@@ -77,10 +77,8 @@ Popis v [../tools/README.md](../tools/README.md).
 
 ## Otevřené body
 
-- Před objednávkou ověřit na skutečném Pico 2 W, že ploška TP2 je D− a TP3 D+ (prozvonit na micro-USB: pin 2 D−,
-  pin 3 D+). Polohy plošek jsou z KiCadu a z datasheetu, ale čísla TP v obrázku footprintu nejsou.
 - Pico 2W má JLCPCB jen 13 ks (viz [dily.md](dily.md)).
 - Boční tlačítka: Alps SKRTLAE010 končí zhruba v rovině hrany. Jiná možnost je Korean Hroparts K2-1114SA-A4SW-06
   (C136662, 1 240 ks), hmatník přečnívá asi 0,9 mm, footprint by se kreslil podle výkresu výrobce. Rozhodne Martin.
-- Výrobní data pro JLCPCB jsou v [../production/](../production/README.md) (2026-11-05). Natočení dílů zkontrolovat
-  v náhledu osazení JLCPCB.
+- Výrobní data pro JLCPCB jsou v [../production/](../production/README.md) (2026-11-05), natočení dílů opravené
+  podle náhledu osazení JLCPCB.
