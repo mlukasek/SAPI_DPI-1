@@ -11,7 +11,8 @@ PCB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 mm = pcbnew.FromMM
 BOARD = (50.0, 50.0, 200.0, 190.0)
 # crowded front edge: fixed positions (x, y, angle, size)
-FIXED = {'D3': (196.6, 139.2, 0, 0.8), 'D4': (196.6, 145.2, 0, 0.8), 'U13': (187.5, 157.15, 0, 0.8)}
+USB_Y = 171.43                # as gen_pcb.py
+FIXED = {'D3': (196.6, USB_Y - 17.3, 0, 0.8), 'D4': (196.6, USB_Y - 11.3, 0, 0.8), 'U13': (187.5, USB_Y - 2.85, 0, 0.8)}
 
 
 def box(b, grow=0.0):

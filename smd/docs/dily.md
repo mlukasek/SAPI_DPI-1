@@ -48,8 +48,15 @@ Pico 2W má na spodní straně plošky TP2 (USB D−), TP3 (USB D+) a TP6 (BOOTS
 |---|---|---|---|---|---|---|
 | D3 | LED zelená Kingbright WP710A10GD | **Lite-On LTST-S270KGKT** (boční) | C125113 | Extended | 47 343 | svítí do strany, 1,6 × 1,2 mm |
 | D4 | LED žlutá Kingbright WP710A10YD | **Lite-On LTST-S270KSKT** (boční) | C133119 | Extended | 9 824 | footprint podle datasheetu do knihovny projektu |
-| SW1, SW2 | Omron B3F-3150 (úhlové) | **Alps SKRTLAE010** (boční SMD) | C110293 | Extended | 35 712 | RESET Pico, BTN; footprint v KiCadu |
-| SW3 (nový) | – | totéž | C110293 | | | BOOTSEL (ploška TP6 modulu) |
+| SW1, SW2 | Omron B3F-3150 (úhlové) | **Yuandi TS-1091C-A9B3-D2** (boční SMD 4,5 × 4,5 mm, H = 7,5 mm) | C2874589 | Extended | 454 | RESET Pico, BTN; footprint podle výkresu výrobce |
+| SW3 (nový) | – | totéž | C2874589 | | | BOOTSEL (ploška TP6 modulu) |
+| SW1–SW3 (náhrada) | | Ensheng ES414X-10XX-75X-26-B (H = 7,5 mm, stejný footprint) | C55271178 | Extended | 2 000 | |
+
+**Tlačítka (2026-11-05):** původně Alps SKRTLAE010 (C110293), hmatník ale končil v rovině hrany a delší provedení
+Alps nedělá. Martin zvažuje čelní panel 3 mm, proto boční tlačítko 4,5 × 4,5 mm s dlouhým hmatníkem: H je délka od
+zadní stěny těla po špičku hmatníku. Čelo těla je kvůli drážce pro kovový jazýček asi 0,9 mm za hranou desky, hmatník
+s H = 7,5 mm přečnívá přes hranu desky asi 3,7 mm. Mouser tato tlačítka nemá, kusově je prodává LCSC (lcsc.com).
+Stejný footprint a délky 3,8–8 mm mají řady Yuandi TS-1091C (A1–A10), G-Switch GT-TC072 (H038–H070) a Ensheng ES414X.
 
 ## Diody a pasivní součástky
 

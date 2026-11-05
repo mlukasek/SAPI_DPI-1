@@ -43,6 +43,7 @@ JLC_FIX = [
     (r'SOT-23-3', 180, (0, 0)),
     (r'RaspberryPi_Pico', -90, (0, 0)),
     (r'USB_C_Receptacle_HRO_TYPE-C-31-M-12', 0, (0, -1.55)),
+    (r'R_Array_Convex_4x0603', 90, (0, 0)),           # Martin, JLCPCB preview 2026-11-05
 ]
 
 

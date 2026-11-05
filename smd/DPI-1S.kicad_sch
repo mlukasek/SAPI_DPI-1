@@ -24522,7 +24522,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
+		(property "Footprint" "DPI-1S:SW_Yuandi_TS-1091C_Horizontal_H7.5"
 			(at 50.8 190.5 0)
 			(effects
 				(font
@@ -24540,7 +24540,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Alps Alpine"
+		(property "Manufacturer" "Yuandi"
 			(at 50.8 190.5 0)
 			(effects
 				(font
@@ -24549,7 +24549,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "SKRTLAE010"
+		(property "MPN" "TS-1091C-A9B3-D2"
 			(at 50.8 190.5 0)
 			(effects
 				(font
@@ -24558,7 +24558,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C110293"
+		(property "LCSC" "C2874589"
 			(at 50.8 190.5 0)
 			(effects
 				(font
@@ -24695,7 +24695,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
+		(property "Footprint" "DPI-1S:SW_Yuandi_TS-1091C_Horizontal_H7.5"
 			(at 50.8 205.74 0)
 			(effects
 				(font
@@ -24713,7 +24713,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Alps Alpine"
+		(property "Manufacturer" "Yuandi"
 			(at 50.8 205.74 0)
 			(effects
 				(font
@@ -24722,7 +24722,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "SKRTLAE010"
+		(property "MPN" "TS-1091C-A9B3-D2"
 			(at 50.8 205.74 0)
 			(effects
 				(font
@@ -24731,7 +24731,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C110293"
+		(property "LCSC" "C2874589"
 			(at 50.8 205.74 0)
 			(effects
 				(font
@@ -24868,7 +24868,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
+		(property "Footprint" "DPI-1S:SW_Yuandi_TS-1091C_Horizontal_H7.5"
 			(at 50.8 220.98 0)
 			(effects
 				(font
@@ -24886,7 +24886,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Alps Alpine"
+		(property "Manufacturer" "Yuandi"
 			(at 50.8 220.98 0)
 			(effects
 				(font
@@ -24895,7 +24895,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "SKRTLAE010"
+		(property "MPN" "TS-1091C-A9B3-D2"
 			(at 50.8 220.98 0)
 			(effects
 				(font
@@ -24904,7 +24904,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C110293"
+		(property "LCSC" "C2874589"
 			(at 50.8 220.98 0)
 			(effects
 				(font

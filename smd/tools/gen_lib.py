@@ -11,6 +11,11 @@ LED_LiteOn_LTST-S270
     Side-looking chip LED Lite-On LTST-S270xxKT (1.65 x 1.15 x 0.6 mm). Pads 1.1 x 1.1 mm, gap 0.9 mm (datasheet,
     "Suggest Soldering Pad Dimensions"). Pad 1 = cathode, pad 2 = anode. Body 0.68 mm deep centred on the pads, the
     lens sticks out 0.47 mm to -y: the light goes to -y.
+SW_Yuandi_TS-1091C_Horizontal_H7.5
+    Side-push SMD tact switch 4.5 x 4.5 mm, Yuandi TS-1091C-A9B3-D2 (H = 7.5 mm from the body back to the actuator
+    tip; the same pattern: Ensheng ES414X, G-Switch GT-TC072). From the Yuandi drawing: pads 1, 2 1.0 x 1.9 mm,
+    3.0 mm apart, and the plated slot 1.1 x 0.5 mm (pad 1.8 x 1.1 mm) for the front metal tab, 1.8 mm in front of the
+    pads. Origin = centre of the body (2.83 mm deep incl. the front plate), the actuator (dia 2.4 mm) goes to +y.
 
 Run:  python smd/tools/gen_lib.py
 """
@@ -145,6 +150,48 @@ def gen_led():
     print('wrote', path)
 
 
+SW_H = 7.5              # TS-1091C-A9: body back to actuator tip
+
+
+def gen_switch():
+    """Yuandi TS-1091C, along the mounting axis u from the lead tips: body back u = 0.47, lead ends 1.30, front plate
+    outer face 3.30 (0.25 mm thick, its tab goes into the slot), actuator tip 0.47 + H. Origin at u = 1.885."""
+    name = 'SW_Yuandi_TS-1091C_Horizontal_H%g' % SW_H
+    u0 = 1.885
+    back, front, tip = 0.47 - u0, 3.30 - u0, 0.47 + SW_H - u0
+    slot_y = 3.30 - 0.125 - u0                 # the tab in the middle of the front plate
+    pad_y = slot_y - 1.80 - 0.95               # pad centre: pad length 1.9, its front edge 1.8 behind the slot centre
+    fp = [S('footprint'), name, [S('version'), 20251024], [S('generator'), 'dpi1s_gen_lib'],
+          [S('generator_version'), '10.0'], [S('layer'), 'F.Cu'],
+          [S('descr'), 'Side-push SMD tact switch 4.5x4.5mm, Yuandi TS-1091C-A9B3-D2 (H=%gmm), actuator towards +y, '
+                       'https://www.lcsc.com/datasheet/C2874587.pdf' % SW_H],
+          [S('tags'), 'switch tact side push right angle SMD 4.5x4.5 Yuandi TS-1091C'],
+          txt('Reference', 'REF**', 0, back - 1.6, 'F.SilkS', 0.8, 0.12),
+          txt('Value', name, 0, tip + 1.0, 'F.Fab', 0.6, 0.09),
+          [S('attr'), S('smd')]]
+    fp.append(rect(-2.25, back, 2.25, front, 'F.Fab', 0.1))
+    fp.append(rect(-1.2, front, 1.2, tip, 'F.Fab', 0.1))
+    # silk: the body sides between the pads and the slot, and the front plate beside the slot
+    for x in (-2.35, 2.35):
+        fp.append(line(x, pad_y + 1.15, x, front + 0.1, 'F.SilkS'))
+    fp.append(line(-2.35, front + 0.1, -1.1, front + 0.1, 'F.SilkS'))
+    fp.append(line(1.1, front + 0.1, 2.35, front + 0.1, 'F.SilkS'))
+    fp.append(rect(-2.6, pad_y - 1.2, 2.6, tip + 0.25, 'F.CrtYd', 0.05))
+    fp.append(txt('user', '${REFERENCE}', 0, 0, 'F.Fab', 0.6, 0.09))
+    for num, x in (('1', -1.5), ('2', 1.5)):
+        fp.append([S('pad'), num, S('smd'), S('roundrect'), [S('at'), x, round(pad_y, 4)], [S('size'), 1.0, 1.9],
+                   [S('layers'), 'F.Cu', 'F.Mask', 'F.Paste'], [S('roundrect_rratio'), 0.1]])
+    fp.append([S('pad'), 'MP', S('thru_hole'), S('oval'), [S('at'), 0, round(slot_y, 4)], [S('size'), 1.8, 1.1],
+               [S('drill'), S('oval'), 1.1, 0.5], [S('layers'), '*.Cu', '*.Mask']])
+    fp.append([S('embedded_fonts'), S('no')])
+    d = os.path.join(SMD, 'lib', LIB + '.pretty')
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, name + '.kicad_mod')
+    with open(path, 'w', encoding='utf8', newline='\n') as f:
+        f.write(dump(fp) + '\n')
+    print('wrote', path, 'pads y %.3f, slot y %.3f, front %.3f, tip %.3f' % (pad_y, slot_y, front, tip))
+
+
 def gen_pico_fp():
     """KiCad Module:RaspberryPi_Pico_W_SMD without the zones 'RF Copper Keep Out' and 'Board Keep Out Suggestion RF'
     (10 mm beyond the module end, outside the card here: the antenna sits over the notch at the front edge).
@@ -175,3 +222,4 @@ if __name__ == '__main__':
     gen_symbols()
     gen_led()
     gen_pico_fp()
+    gen_switch()

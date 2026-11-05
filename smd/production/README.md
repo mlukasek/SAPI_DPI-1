@@ -23,7 +23,7 @@ sehnat jinde) a **C16** (220 pF na /INT1, neosazuje se, DNP).
 | Min track / spacing | 0.15 / 0.15 mm (cesty většinou 0.2 mm) |
 | Inner copper | 0.5 oz (plochy GND a +3V3, bez cest) |
 | Surface finish | ENIG (rovné plošky pro TSSOP 0,65 mm a modul Pico), případně HASL lead-free |
-| Via covering | Tented (prokovy zakryté maskou, 29 jich je pod modulem Pico) |
+| Via covering | Tented (prokovy zakryté maskou, 22 jich je pod modulem Pico) |
 | Castellated / Gold fingers | ne |
 | Mark on PCB | „Remove Mark“, nebo nechat náhodně |
 
@@ -48,9 +48,11 @@ korekce podle náhledu osazení JLCPCB z 2026-11-05 (tabulka `JLC_FIX` v `smd/to
 | U12 | SOT-23-3 | natočení 180° |
 | A1 | Pico 2 W | natočení −90° (USB k vnitřku desky, anténa nad výřezem) |
 | J3 | USB-C HRO | posun o 1,55 mm dovnitř desky (vývody modelu JLCPCB byly vedle plošek) |
+| RN1–RN4 | pole 4 × 0603 | natočení 90° (Martin) |
 
-Bez korekce sedí: pasivy, D1 (katoda vlevo), LED D3 a D4 (katoda nahoře, světlo k hraně), slot microSD J2 a boční
-tlačítka SW1–SW3. V náhledu osazení JLCPCB vše znovu zkontrolovat (pin 1, polarita, USB-C na ploškách).
+Bez korekce sedí: pasivy, D1 (katoda vlevo), LED D3 a D4 (katoda nahoře, světlo k hraně) a slot microSD J2.
+Boční tlačítka SW1–SW3 jsou od 2026-11-05 jiná (Yuandi TS-1091C), jejich natočení v náhledu ještě nebylo vidět:
+hmatník musí mířit k přední hraně. V náhledu osazení JLCPCB vše znovu zkontrolovat (pin 1, polarita, USB-C na ploškách).
 
 ## Díly
 
@@ -69,7 +71,7 @@ příplatku, za každý jiný Extended díl (12 druhů) se platí poplatek za za
 | Hirose DM3AT-SF-PEJM5 (J2) | C114218 | Extended | 17 469 |
 | HRO TYPE-C-31-M-12 (J3) | C165948 | Extended | 153 437 |
 | Lite-On LTST-S270KGKT / KSKT (D3 / D4) | C125113 / C133119 | Extended | 47 303 / 9 824 |
-| Alps SKRTLAE010 (SW1–SW3) | C110293 | Extended | 35 670 |
+| Yuandi TS-1091C-A9B3-D2 (SW1–SW3) | C2874589 | Extended | 454 |
 | SS14, odpory 0603, pole 4 × 0603, kondenzátory | viz BOM | Basic | statisíce až miliony |
 
 **Pico 2W má JLCPCB jen 13 kusů.** Na víc desek moduly předem koupit do vlastní knihovny dílů JLCPCB

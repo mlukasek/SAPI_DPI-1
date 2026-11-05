@@ -59,7 +59,7 @@ part('J3', 'Korean Hroparts Elec', 'TYPE-C-31-M-12', 'C165948')
 part('D1', 'MDD', 'SS14', 'C2480')
 part('D3', 'Lite-On', 'LTST-S270KGKT', 'C125113')
 part('D4', 'Lite-On', 'LTST-S270KSKT', 'C133119')
-part('SW1 SW2 SW3', 'Alps Alpine', 'SKRTLAE010', 'C110293')
+part('SW1 SW2 SW3', 'Yuandi', 'TS-1091C-A9B3-D2', 'C2874589')
 part('C1', 'Samsung', 'CL31A226KAHNNNE', 'C12891')
 part('C2', 'Samsung', 'CL21A106KAYNNNE', 'C15850')
 part('C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C15', 'Yageo', 'CC0603KRX7R9BB104', 'C14663')
@@ -78,7 +78,7 @@ FP_SOIC14 = 'Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'
 FP_R = 'Resistor_SMD:R_0603_1608Metric'
 FP_C = 'Capacitor_SMD:C_0603_1608Metric'
 FP_RN = 'Resistor_SMD:R_Array_Convex_4x0603'
-FP_SW = 'Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010'
+FP_SW = 'DPI-1S:SW_Yuandi_TS-1091C_Horizontal_H7.5'
 FP_LED = 'DPI-1S:LED_LiteOn_LTST-S270'
 PB = g.PB
 

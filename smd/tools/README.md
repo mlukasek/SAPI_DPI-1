@@ -14,7 +14,8 @@ Spouštět z kořene repa SAPI_DPI-1. Skripty používají pomocné moduly z `..
 | `gen_jlc.py` | `python smd/tools/gen_jlc.py` | Výrobní data do `smd/production/`: gerbery, vrtání, zip, BOM a CPL ve formátu JLCPCB (bez J1 a DNP) |
 | `dsn_planes.py` | `python smd/tools/dsn_planes.py x.dsn` | V DSN pro Freerouting vyřadí sítě GND a +3V3, prokovy do rovin převede na keep-outy |
 | `stitch.py` | KiCad python: `stitch.py fanout` / `stitch.py stitch` | Prokovy plošek GND a +3V3 do rovin před routováním, po něm doplnění a prošívání GND |
-| `build_pcb.sh` | `JAVA=... FREEROUTING=... TMP=... ./smd/tools/build_pcb.sh` | Celá DPS znovu: `gen_pcb.py`, `stitch.py fanout`, export, `dsn_planes.py`, Freerouting, import, `stitch.py stitch`, potisk, DRC. **Přepíše desku.** |
+| `patch_vbus.py` | KiCad python | Po routování spojí druhou plošku VBUS konektoru USB-C (B4/A9), pokud zůstala nespojená |
+| `build_pcb.sh` | `JAVA=... FREEROUTING=... TMP=... ./smd/tools/build_pcb.sh` | Celá DPS znovu: `gen_pcb.py`, `stitch.py fanout`, export, `dsn_planes.py`, Freerouting, import, `stitch.py stitch`, `patch_vbus.py`, potisk, DRC. **Přepíše desku.** |
 
 Freerouting 2.4.1 a Java 25 (přenosná Temurin JRE) jsou na PC autora v `E:\SAPI_GIT\Tools\`:
 

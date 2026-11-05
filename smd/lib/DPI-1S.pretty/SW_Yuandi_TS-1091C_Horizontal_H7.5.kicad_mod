@@ -1,0 +1,124 @@
+(footprint "SW_Yuandi_TS-1091C_Horizontal_H7.5"
+	(version 20251024)
+	(generator "dpi1s_gen_lib")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Side-push SMD tact switch 4.5x4.5mm, Yuandi TS-1091C-A9B3-D2 (H=7.5mm), actuator towards +y, https://www.lcsc.com/datasheet/C2874587.pdf")
+	(tags "switch tact side push right angle SMD 4.5x4.5 Yuandi TS-1091C")
+	(property "Reference" "REF**"
+		(at 0 -3.015 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "SW_Yuandi_TS-1091C_Horizontal_H7.5"
+		(at 0 7.085 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -2.25 -1.415)
+		(end 2.25 1.415)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -1.2 1.415)
+		(end 1.2 6.085)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.35 -0.31)
+		(end -2.35 1.515)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.35 -0.31)
+		(end 2.35 1.515)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.35 1.515)
+		(end -1.1 1.515)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 1.1 1.515)
+		(end 2.35 1.515)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -2.6 -2.66)
+		(end 2.6 6.335)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.5 -1.46)
+		(size 1 1.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+	)
+	(pad "2" smd roundrect
+		(at 1.5 -1.46)
+		(size 1 1.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+	)
+	(pad "MP" thru_hole oval
+		(at 0 1.29)
+		(size 1.8 1.1)
+		(drill oval 1.1 0.5)
+		(layers "*.Cu" "*.Mask")
+	)
+	(embedded_fonts no)
+)

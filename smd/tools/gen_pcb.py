@@ -48,7 +48,9 @@ def dip14(x, y):
 ROW = (90.0, 125.0, 160.0)
 PICO_C = (174.13, 74.11)          # module centre: same outline as the Pico in the DPI-1 socket
 EDGE = 200.0
-SW_X = EDGE - 0.25 - 1.7      # Alps SKRT: mounting pads MP reach 1.7 mm in front of the origin
+SW_X = EDGE - 0.5 - 1.845     # Yuandi TS-1091C: slot pad (front tab) 1.845 mm in front of the origin, 0.5 mm from
+                              # the edge; the actuator (H 7.5) goes 3.7 mm over the edge (for a 3 mm front panel)
+USB_Y = 171.43                # USB-C and the LEDs at the level of U3, U6, U9 (Martin)
 PLACE = {
     'J1': (60.0, 82.5, 0),
     'A1': (PICO_C[0], PICO_C[1], 90),
@@ -78,20 +80,20 @@ PLACE = {
     'U12': (141.0, 150.0, 0),
     # SD card at the front edge (as DPI-1 rev 1.2)
     'J2': (191.1, 101.0, 90),
-    'RN3': (177.0, 106.0, 90),       # SD pull-ups next to the slot pins
+    'RN3': (176.0, 107.0, 90),       # SD pull-ups next to the slot pins
     'C15': (180.0, 102.0, 270),
-    # front edge: side buttons (mounting pads 0.25 mm from the edge, actuator about flush with it), side LEDs, USB-C
-    'SW1': (SW_X, 116.0, 90),
-    'SW3': (SW_X, 122.0, 90),
-    'SW2': (SW_X, 128.0, 90),
-    'D3': (198.9, 141.0, 270),
-    'D4': (198.9, 147.0, 270),
-    'R4': (194.5, 141.0, 0),
-    'R5': (194.5, 147.0, 0),
-    'J3': (EDGE - 3.65, 160.0, 90),
-    'U13': (187.5, 160.0, 90),
-    'R8': (187.5, 155.5, 0),
-    'R9': (187.5, 164.5, 0),
+    # front edge: side buttons 10 mm apart, side LEDs and USB-C at the level of the bottom IC row
+    'SW1': (SW_X, 118.0, 90),
+    'SW3': (SW_X, 128.0, 90),
+    'SW2': (SW_X, 138.0, 90),
+    'D3': (198.9, USB_Y - 15.5, 270),
+    'D4': (198.9, USB_Y - 9.5, 270),
+    'R4': (194.5, USB_Y - 15.5, 0),
+    'R5': (194.5, USB_Y - 9.5, 0),
+    'J3': (EDGE - 3.65, USB_Y, 90),
+    'U13': (187.5, USB_Y, 90),
+    'R8': (187.5, USB_Y - 4.5, 0),
+    'R9': (187.5, USB_Y + 4.5, 0),
 }
 # decoupling capacitors next to the VCC pin
 DECOUPLE = {'C3': 'U1', 'C4': 'U2', 'C5': 'U3', 'C6': 'U4', 'C7': 'U5', 'C8': 'U6',
@@ -262,9 +264,10 @@ def main():
     text(board, 'SBERNICE', 69.0, 170.0, 1.2, rot=90, thick=0.18)
     text(board, 'DPI-1S', 53.2, 62.0, 3.0, rot=-90, thick=0.5)
     text(board, 'anténa', 189.5, 74.1, 1.0, rot=90, thick=0.15)
-    for label, y in (('RESET', 116.0), ('BOOT', 122.0), ('BTN', 128.0), ('LED', 141.0), ('PWR', 147.0),
-                     ('USB', 160.0)):
-        text(board, label, 186.0 if label == 'USB' else 191.5, y, 1.0, thick=0.15, justify='right')
+    for label, y in (('RESET', 118.0), ('BOOT', 128.0), ('BTN', 138.0), ('LED', USB_Y - 15.5),
+                     ('PWR', USB_Y - 9.5), ('USB', USB_Y)):
+        text(board, label, 186.0 if label == 'USB' else 192.5 if label in ('LED', 'PWR') else 194.0, y, 1.0,
+             thick=0.15, justify='right')
 
     tb = board.GetTitleBlock()
     tb.SetTitle('DPI-1S - Raspberry Pi Pico 2 W pro SAPI-1 (SMD, osazení JLCPCB)')

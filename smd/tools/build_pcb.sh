@@ -19,6 +19,7 @@ python tools/dsn_planes.py "$TMP/dpi1s.dsn"         # Freerouting routes the sig
 grep -E "Auto-routing stage completed" "$TMP/freerouting_dpi1s.log" | sed 's/.*final score/final score/'
 "$KI/python.exe" tools/route.py import "$TMP/dpi1s.ses"
 "$KI/python.exe" tools/stitch.py stitch          # remaining plane pads, GND stitching vias
+"$KI/python.exe" tools/patch_vbus.py           # second VBUS pad of the USB-C, if left open
 "$KI/python.exe" tools/silk.py
 "$KI/kicad-cli.exe" pcb drc DPI-1S.kicad_pcb --schematic-parity --refill-zones --save-board -o "$TMP/drc_dpi1s.rpt" > /dev/null
 grep -E "Found" "$TMP/drc_dpi1s.rpt"

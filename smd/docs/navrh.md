@@ -35,7 +35,7 @@ registru, napájení a SD karty jsou stejné. Rozdíly:
 | CFG1, CFG2 | propojky JP1, JP2 | bez propojek, trvale H (pull-up) |
 | Měření | lišty J3–J8, očka TP1–TP4 | nic |
 | LED | Kingbright WP710A10 (THT) | boční SMD Lite-On LTST-S270KGKT / KSKT, stejné předřadné odpory |
-| Tlačítka | Omron B3F-3150 (THT úhlová) | boční SMD Alps SKRTLAE010 |
+| Tlačítka | Omron B3F-3150 (THT úhlová) | boční SMD Yuandi TS-1091C-A9B3-D2 (4,5 × 4,5 mm, hmatník 3,7 mm přes hranu desky) |
 | Deska | 4 vrstvy (rev 1.2) | 4 vrstvy: In1 GND, In2 celá +3V3, +5V/VSYS/VBUS vedené cestami |
 
 ## Deska
@@ -48,12 +48,14 @@ registru, napájení a SD karty jsou stejné. Rozdíly:
   stranu B (sběrnice) obráceně než ostatní 74LVC245, u TSSOP to bránilo naroutování /P_IOR. Všechny SMD díly jsou
   nahoře (JLCPCB osazuje jednu stranu).
 - Pull-upy RN1 a RN4 jsou pod kanálem pod řadou vývodů 11–20 Pico (v kanálu blokovaly cesty), RN3 u slotu SD.
-- Přední hrana shora: výřez antény, slot microSD (jako rev 1.2), RESET (SW1, y = 116 jako DPI-1), BOOTSEL (SW3,
-  y = 122), BTN (SW2, y = 128 jako DPI-1), LED zelená (D3) a žlutá (D4) na místě LED DPI-1, USB-C (J3, y = 160).
-- Boční tlačítka Alps SKRT mají montážní plošky až u čela pouzdra, proto jsou 0,25 mm od hrany desky (vlastní pravidlo
-  v `DPI-1S.kicad_dru`) a hmatník končí zhruba v rovině hrany (u DPI-1 přečnívá asi 0,5 mm).
+- Přední hrana shora: výřez antény, slot microSD (jako rev 1.2), RESET (SW1, y = 118), BOOTSEL (SW3, y = 128), BTN
+  (SW2, y = 138), LED zelená (D3, y = 155,9) a žlutá (D4, y = 161,9), USB-C (J3, y = 171,4 na úrovni U3, U6, U9).
+  Rozestup tlačítek 10 mm a poloha LED a USB-C podle Martina (2026-11-05).
+- Boční tlačítka Yuandi TS-1091C mají vpředu kovový jazýček do pokovené drážky 1,1 × 0,5 mm. Drážka je 0,5 mm od hrany,
+  čelo těla tedy 0,9 mm za hranou a hmatník (H = 7,5 mm) přečnívá přes hranu desky 3,7 mm: počítá se s čelním panelem
+  3 mm. Footprint `DPI-1S:SW_Yuandi_TS-1091C_Horizontal_H7.5` podle výkresu Yuandi (`smd/tools/gen_lib.py`).
 - Pravidla (`smd/tools/rules.py`): cesty 0,2 mm, mezery 0,15 mm, prokovy 0,6/0,3 mm, +5V a VSYS 0,8 mm, VBUS 0,5 mm
-  (plošky USB-C jsou široké 0,6 mm). Prokovy jsou zakryté maskou (pod modulem Pico jich je 29).
+  (plošky USB-C jsou široké 0,6 mm). Prokovy jsou zakryté maskou (pod modulem Pico jich je 22).
 
 ### Routování
 
@@ -64,12 +66,14 @@ dal jediný prokov. Proto (`smd/tools/build_pcb.sh`):
 2. `stitch.py fanout`: každá SMD ploška GND a +3V3 dostane krátkou cestu a prokov do své roviny (113 prokovů, zamčené).
 3. `route.py export` a `dsn_planes.py`: v DSN pro Freerouting chybí sítě GND a +3V3 (jejich plošky jsou překážky),
    prokovy z bodu 2 jsou keep-outy. Freerouting routuje jen signály, +5V, VSYS a VBUS.
-4. Freerouting (deterministický): **všech 182 spojů naroutovaných**.
+4. Freerouting (deterministický): signály, +5V, VSYS a VBUS (zbylé jednotlivé spoje řeší posun dílu nebo `patch_vbus.py`).
 5. `route.py import` (zamčené prokovy zůstanou), plochy GND na F.Cu a B.Cu, `stitch.py stitch`: prošívací prokovy GND
-   v mřížce 7,5 mm (229), `silk.py`: označení dílů.
+   v mřížce 7,5 mm, `patch_vbus.py`, `silk.py`: označení dílů.
 
-Výsledek 2026-11-05: **DRC 0 chyb, 0 nespojených**, parita se schématem bez chyb. Zbývají 2 varování: potisk
-footprintu USB-C (KiCad) zasahuje za hranu desky. 539 prokovů (307 GND, 33 +3V3), 1644 úseků cest (10 m).
+Výsledek 2026-11-05 (tlačítka Yuandi, LED a USB-C dole): **DRC 0 chyb, 0 nespojených**, parita se schématem bez
+chyb. Zbývají 2 varování: potisk footprintu USB-C (KiCad) zasahuje za hranu desky. 574 prokovů (326 GND, 33 +3V3),
+1660 úseků cest (10 m). Freerouting nechal nespojenou druhou plošku VBUS konektoru USB-C (B4/A9), spojuje ji
+`patch_vbus.py` (cesta 0,3 mm a prokov na B.Cu).
 
 ## Skripty
 
@@ -78,7 +82,5 @@ Popis v [../tools/README.md](../tools/README.md).
 ## Otevřené body
 
 - Pico 2W má JLCPCB jen 13 ks (viz [dily.md](dily.md)).
-- Boční tlačítka: Alps SKRTLAE010 končí zhruba v rovině hrany. Jiná možnost je Korean Hroparts K2-1114SA-A4SW-06
-  (C136662, 1 240 ks), hmatník přečnívá asi 0,9 mm, footprint by se kreslil podle výkresu výrobce. Rozhodne Martin.
 - Výrobní data pro JLCPCB jsou v [../production/](../production/README.md) (2026-11-05), natočení dílů opravené
   podle náhledu osazení JLCPCB.
