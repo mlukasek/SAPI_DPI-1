@@ -81,6 +81,8 @@ Popis v [../tools/README.md](../tools/README.md).
 
 ## Otevřené body
 
+- Oživení a stav vyrobených kusů: [oziveni.md](oziveni.md). Plošky TP2 (D−), TP3 (D+) a TP6 (BOOTSEL) ověřené na
+  skutečném Pico 2 W (2026-11-18).
 - Pico 2W má JLCPCB jen 13 ks (viz [dily.md](dily.md)).
 - Výrobní data pro JLCPCB jsou v [../production/](../production/README.md) (2026-11-05), natočení dílů opravené
   podle náhledu osazení JLCPCB.

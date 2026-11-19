@@ -10,7 +10,8 @@ dopájel jen konektor sběrnice FRB TY 517 62 11. Zapojení je stejné jako u DP
 
 | | |
 |---|---|
-| Návrh | **rev 1.2** (2026-11-05, číslo revize jako DPI-1 rev 1.2, podle které je): schéma, výběr dílů, deska naroutovaná (DRC 0 chyb, 0 nespojených), zatím nevyrobená. |
+| Návrh | **rev 1.2** (2026-11-05, číslo revize jako DPI-1 rev 1.2, podle které je): schéma, výběr dílů, deska naroutovaná (DRC 0 chyb, 0 nespojených). |
+| Výroba a oživení | 5 kusů z JLCPCB 2026-11-18. Deska č. 1 na stole (bez SAPI, před zapájením FRB) v pořádku, 2 z 5 se ohlásí na USB, 3 ne (podezření na pájení). Postup a výsledky: [docs/oziveni.md](docs/oziveni.md) |
 | Výrobní data | [production/](production/README.md): gerbery, BOM a CPL pro JLCPCB (deska i osazení) |
 | Firmware | stejný jako DPI-1 (verze 0.5.3 a novější) |
 

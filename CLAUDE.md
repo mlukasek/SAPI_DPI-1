@@ -128,4 +128,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   (`smd/tools/build_pcb.sh`, DRC 0 chyb). Popis `smd/docs/navrh.md`. Tlačítka Yuandi TS-1091C-A9 (hmatník 3,7 mm přes hranu),
   Pico 2W jen 13 ks v JLCPCB (TP2 = D− Martin ověřil). Natočení v CPL opravené podle náhledu JLCPCB (`JLC_FIX`). Výrobní data pro JLCPCB 2026-11-05 (`smd/production/`, `python smd/tools/gen_jlc.py`), náhled osazení zkontrolovaný,
   pushnuto; Martin DPI-1S 2026-11-05 objednává u JLCPCB.
+  **2026-11-18: 5 kusů DPI-1S z JLCPCB.** 2 z 5 se ohlásí na USB, 3 ne (podezření na pájení). Deska č. 1
+  (Pico `CF38E8E7DE03ECEA`, COM25/COM24) na stole v pořádku: kontrola desky, U6, BTN, RESET, karta SD, +5 V ze zdroje
+  (60 mA, LED D3 přes latch U9); BOOT nešel kvůli studenému spoji zemního vývodu SW3 (Martin propájel). Další krok:
+  lupa, zapájet FRB, zkoušky v SAPI. Vše v `smd/docs/oziveni.md`.
   Freerouting 2.4.1 a Java 25 na tomto PC v `E:\SAPI_GIT\Tools\`.
