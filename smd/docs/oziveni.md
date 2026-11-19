@@ -48,7 +48,7 @@ Poznámky:
   se do PC půjčuje příkazem `sd pc`), ne disk BOOTSEL `RP2350`.
 - Pico 2 WH **není** stejná deska jako Pico 2 W: WH má na místě ladicího rozhraní SWD konektor JST, Pico 2 W tři
   prokovené díry.
-- Konzole ze skriptu: `python tools/hwtest/con.py COM25 "status" "dpi"` ve firmwaru, sledování tlačítka
+- Konzole ze skriptu: `python tools/hwtest/dpi_con.py COM25 "status" "dpi"` ve firmwaru, sledování tlačítka
   `tools/hwtest/btn_watch.py COM25 40` (obojí v SAPI_DPI-firmware).
 
 ## Další kroky (deska č. 1)
