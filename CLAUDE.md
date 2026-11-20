@@ -134,7 +134,11 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   **2026-11-20 v noci: deska č. 1 s FRB v SAPI, hardwarový test vše PASS** (`smd/docs/oziveni.md`). Postup a skript pro
   každou novou kartu (i novou DPI-1 rev 1.2): `docs/oziveni.md`, skript `tools/hwtest/board_test.py` a program
   `tests/z80/hwbus.asm` ve firmwaru (jen USB, dva COM porty). Neověřené zůstaly jen výstupy MAP1/MAP2 (U11, jen
-  s RAM-1V venku); Wi-Fi a web po doplnění `SECRET.INI` (Martin) v pořádku. **V rámu teď DPI-1S č. 1** (USB-C: COM25
-  konzole, COM24 DSM-1V A; web `dpi.local`, 192.168.1.226), DPI-1 rev 1.0 i DPI-1L venku; další na řadě **nová DPI-1 rev 1.2** (Martin chystá SD) podle
-  `docs/oziveni.md`. Stav pracoviště: firmware `docs/pracoviste.md`.
+  s RAM-1V venku); Wi-Fi a web po doplnění `SECRET.INI` (Martin) v pořádku. DPI-1S č. 1: USB-C COM25 konzole, COM24 DSM-1V A,
+  web `dpi.local` 192.168.1.226.
   Freerouting 2.4.1 a Java 25 na tomto PC v `E:\SAPI_GIT\Tools\`.
+- **2026-11-20 ~02 h: nová DPI-1 rev 1.2 č. 1 (THT) hardwarový test vše PASS** (`docs/oziveni.md`), v rámu ona (micro
+  USB COM27 konzole, COM28 DSM-1V A, web `dpi.local` 192.168.1.173), DPI-1S a stará DPI-1 venku. Pozor: push-push
+  slot microSD na rev 1.2 vysune kartu při zasouvání do rámu. Ve firmwaru zapsané nálezy z testů: `docs/plan.md`
+  body 15 a 16 (16: DPI občas hlásí „SAPI vypnuté“ a pak resetuje SAPI, nejspíš latch U9 s hodnotou U6, HOLD).
+  Stav pracoviště: firmware `docs/pracoviste.md`.

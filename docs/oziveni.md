@@ -35,7 +35,10 @@ po signálech.
 
 ## 2. V SAPI
 
-1. SAPI vypnuté, karta do slotu, USB do PC (oba COM porty volné, žádný Tera Term).
+1. SAPI vypnuté, karta do slotu, USB do PC (oba COM porty volné, žádný Tera Term). **Rev 1.2 má slot microSD
+   push-push:** při zasouvání karty do rámu na kartu SD netlačit, snadno se vysune (2026-11-20 nová DPI-1). Bez karty
+   DPI nenačte `DPI.INI` a neemuluje DSM-1V a ECMON pak po zapnutí čeká na port 11h bez obrazu, stejně jako
+   SAPI bez karty DSM-1. Pomůže zasunout kartu, `dpi restart`, `sapi reset`. Skript to hlásí v etapě `desk`.
 2. Zapnout SAPI. DPI podrží Z80, zkontroluje karty a pustí ho, ECMON ukáže menu: na klávesnici **3** (CP/M ze ZRMD-1).
 3. `python tools/hwtest/board_test.py --con COMx --line COMy` (všechny automatické etapy, asi 5 minut, výpis i do
    `board_test_<datum>.log`). Během testu na nic nesahat. Skript resetuje SAPI přes /RTL s otevřeným druhým COM
@@ -92,3 +95,26 @@ Zapsané ve firmwaru (`docs/plan.md`, bod 15), desky se netýkají:
 | Karta | Datum | Výsledek | Podrobnosti |
 |---|---|---|---|
 | DPI-1S č. 1 (Pico `CF38E8E7DE03ECEA`) | 2026-11-20 | **vše PASS** (automaticky i ručně, napájení jen ze SAPI, Wi-Fi a web se `SECRET.INI`); neověřené jen výstupy MAP1/MAP2 (U11) | `smd/docs/oziveni.md` |
+| DPI-1 rev 1.2 č. 1 (THT, Pico `0F8B9233990EF2F1`) | 2026-11-20 | **vše PASS** (29 z 30 v první jízdě, IM 2 pak 4 × 100/100); neověřené jen výstupy MAP1/MAP2 (U11) | níže |
+
+### DPI-1 rev 1.2 č. 1 (2026-11-20 v noci)
+
+Prázdné Pico 2 W, firmware z `main` (`build-dpi1/dpi.elf`, picotool). USB micro USB modulu: **COM27 konzole, COM28
+DSM-1V A**. Karta SD „DPI1R12“ s kopií obsahu SD staré DPI-1 (Wi-Fi s `SECRET.INI`, web `dpi.local`, 192.168.1.173,
+−60 dBm). Propojky JP1 a JP2 nasazené (CFG1 = CFG2 = 0, firmware je nepoužívá).
+
+| Zkouška | Výsledek |
+|---|---|
+| Na stole (`desk sd wifi`) | kontrola desky `400F00`, VSYS 4,65 V, U6 budí PB (`20`), /RES = 0 (R7), `sd stress 10` 12 MB bez chyby, `wifi scan` 29 odpovědí (−56 dBm) |
+| JP1, JP2 | sundání a nasazení: CFG1 i CFG2 v U6 0 → 1 → 0 (pull-upy RN1 piny 7 a 8) |
+| BTN, RESET | BTN v U6 (`20` ↔ `00`), RESET (SW1) restartuje Pico |
+| V SAPI `board_test.py --con COM27 --line COM28` | 29 z 30 PASS: U6 `23`, U9, /RTL → /RES, /HOLD → /HLDA 1,9–2,1 µs, bus master (data, putující adresy, OUT 63h), sniffer HWBUS R/W/I bit po bitu, NMI, IN 8255 2 × 4096 bez rozdílu, OUT BFh 00h–FFh, /INT0 + /INTA, okno C000h, DIR B:–E:, `sd stress` se SAPI, Wi-Fi; VSYS 4,83 V (+5 V přes D1) |
+| IM 2 | v jízdě 100 dobrých a 2 chybné vektory, pak 4 × 100/100 bez chyby (možná souvisí s bodem 16 plánu firmwaru) |
+| LED D3 | `bus led on` svítí, `off` zhasne (Martin) |
+
+Poznámky:
+- **Push-push slot microSD** vysunul kartu při zasouvání desky do rámu: bez karty ECMON po zapnutí čekal na port 11h
+  bez obrazu (jako SAPI bez DSM-1). Karta zpět, `dpi restart`, `sapi reset`, pak v pořádku.
+- Po celé jízdě DPI asi 49 s hlásilo „SAPI not running“ (U6 jako bez SAPI) a pak resetovalo SAPI (menu ECMONu). Totéž
+  se stalo na DPI-1S, schválně se to nepodařilo vyvolat: podle všeho firmware (latch U9 dostane hodnotu U6, HOLD),
+  firmware `docs/plan.md` bod 16.
