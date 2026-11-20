@@ -3,6 +3,8 @@
 Shrnutí, co bylo uděláno a jak navázat na jiném počítači. Podrobnosti:
 - [navrh.md](navrh.md) – rozhodnutí, bloky, mapa GPIO, bity latche, pravidla pro firmware, otevřené body
 - [podklady.md](podklady.md) – rešerše
+- [oziveni.md](oziveni.md) – oživení a hardwarový test každé nové karty DPI-1 / DPI-1S (skript
+  `tools/hwtest/board_test.py` ve firmwaru), výsledky po kartách
 
 ## Rev 1.2 (2026-11-04, větev `rev-1.2`)
 

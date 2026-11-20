@@ -51,14 +51,29 @@ Poznámky:
 - Konzole ze skriptu: `python tools/hwtest/dpi_con.py COM25 "status" "dpi"` ve firmwaru, sledování tlačítka
   `tools/hwtest/btn_watch.py COM25 40` (obojí v SAPI_DPI-firmware).
 
-## Další kroky (deska č. 1)
+## Deska č. 1 v SAPI (2026-11-19/20 v noci)
 
-1. **Lupa:** všechny TSSOP (U1–U9) a SOIC (U10, U11), **zemní vývody SW1 a SW2** (stejný typ jako SW3), LED D3/D4,
-   USB-C, slot microSD, okraje modulu Pico.
-2. Multimetr bez napájení: +5 V (díry FRB 15–18) a +3,3 V proti GND, nesmí být blízko nuly.
-3. Zapájet FRB.
-4. V SAPI jen s nutnými kartami, USB připojené (COM25): `status`, `bus pins` (/RES, /HLDA, /AEN ze sběrnice),
-   `bench check`, reset přes /RTL (`rtl`), CP/M s emulovanou PMD32-SD a `DPI.COM`, sniffer (`bus cycles`),
-   bus master (`bus peek`, `bus poke`), `bus nmi`, `bus int0`. Wi-Fi po doplnění `/DPI/SECRET.INI` (web, signál
-   antény nad výřezem).
-5. Vadné kusy 2–5: postup výše.
+FRB zapájený, v rámu JPR-1V, RAM-1V, CGA-1V, AND-1V, ZRMD-1, MPH-1V; USB COM25 (konzole) a COM24 (DSM-1V A).
+Postup a skript pro každou novou kartu: [docs/oziveni.md](../../docs/oziveni.md) (`tools/hwtest/board_test.py`
+ve firmwaru).
+
+| Zkouška | Výsledek |
+|---|---|
+| Zapnutí SAPI | brána: Z80 ve WAIT, `bench check` bus masterem, ECMON menu, CP/M ze ZRMD-1 |
+| `board_test.py` (všechny automatické etapy) | **vše PASS**: U6 (/RES, /HLDA, /AEN, ~BTN), latch U9, /RTL → /RES, /HOLD → /HLDA (1,8–4,6 µs), bus master 512 B a putující adresy bez zrcadlení, `OUT 63h` bus masterem, sniffer A0–A15 a D0–D7 v M1, MR, MW, IN, OUT bit po bitu (`HWBUS.COM`), NMI, IN 8255 2 × 4096 bez rozdílu (RDY), OUT BFh 00h–FFh, /INT0 a /INTA (IM 1, IM 2 s vektorem 40h), okno C000h 16 KB, `sd stress 10` při běžícím SAPI (12 MB, 0 chyb), `wifi scan` (36 odpovědí, nejlépe −54 dBm) |
+| LED D3 | `bus led on` svítí, `off` zhasne (Martin) |
+| BTN (SW2) | 4 stisky v U6 (`E3` ↔ `C3`); dlouhý stisk půjčil kartu SD do PC (`sd sapi` zpět, 0 chyb) |
+| Napájení jen ze SAPI | USB 22 s vytažené: Pico běželo dál, VSYS nejníž 4,67 V (+5 V přes D1) |
+| Zátěž emulace | Martin: `PIP B:=D:*.*[V]` (PMD32-SD → IDE-1) a programy z B: běží |
+
+Poznámky:
+- Jedna chyba čtení SD (FatFs 1) při prvním `DIR B:` po resetu; DPI kartu obnovila za 38 ms, ale IDE-1 čtení
+  nezopakovala a BIOS visel (firmware `docs/plan.md` bod 15). Dál bez chyby.
+- Kód 47 ve Windows (USB DPI „připravené k odebrání“) po omylem vysunutém USB disku DPI odpojí i oba COM porty;
+  pomůže přepojit USB.
+
+## Další kroky
+
+1. Výstupy MAP1/MAP2 (U11) s kartou RAM-1V venku a její emulací (docs/oziveni.md, „Co skript neověří“).
+2. Wi-Fi spojení po doplnění `/DPI/SECRET.INI`.
+3. Vadné kusy 2–5: postup výše, pak `board_test.py`.

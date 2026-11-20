@@ -130,6 +130,9 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   pushnuto; Martin DPI-1S 2026-11-05 objednává u JLCPCB.
   **2026-11-18: 5 kusů DPI-1S z JLCPCB.** 2 z 5 se ohlásí na USB, 3 ne (podezření na pájení). Deska č. 1
   (Pico `CF38E8E7DE03ECEA`, COM25/COM24) na stole v pořádku: kontrola desky, U6, BTN, RESET, karta SD, +5 V ze zdroje
-  (60 mA, LED D3 přes latch U9); BOOT nešel kvůli studenému spoji zemního vývodu SW3 (Martin propájel). Další krok:
-  lupa, zapájet FRB, zkoušky v SAPI. Vše v `smd/docs/oziveni.md`.
+  (60 mA, LED D3 přes latch U9); BOOT nešel kvůli studenému spoji zemního vývodu SW3 (Martin propájel).
+  **2026-11-20 v noci: deska č. 1 s FRB v SAPI, hardwarový test vše PASS** (`smd/docs/oziveni.md`). Postup a skript pro
+  každou novou kartu (i novou DPI-1 rev 1.2): `docs/oziveni.md`, skript `tools/hwtest/board_test.py` a program
+  `tests/z80/hwbus.asm` ve firmwaru (jen USB, dva COM porty). Neověřené zůstaly výstupy MAP1/MAP2 (U11, jen s RAM-1V
+  venku) a Wi-Fi spojení (chybí `SECRET.INI`).
   Freerouting 2.4.1 a Java 25 na tomto PC v `E:\SAPI_GIT\Tools\`.
