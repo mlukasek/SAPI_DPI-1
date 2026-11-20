@@ -134,5 +134,7 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   **2026-11-20 v noci: deska č. 1 s FRB v SAPI, hardwarový test vše PASS** (`smd/docs/oziveni.md`). Postup a skript pro
   každou novou kartu (i novou DPI-1 rev 1.2): `docs/oziveni.md`, skript `tools/hwtest/board_test.py` a program
   `tests/z80/hwbus.asm` ve firmwaru (jen USB, dva COM porty). Neověřené zůstaly výstupy MAP1/MAP2 (U11, jen s RAM-1V
-  venku) a Wi-Fi spojení (chybí `SECRET.INI`).
+  venku) a Wi-Fi spojení (chybí `SECRET.INI`). **V rámu teď DPI-1S č. 1** (USB-C: COM25 konzole, COM24 DSM-1V A,
+  bez Wi-Fi), DPI-1 rev 1.0 i DPI-1L venku; další na řadě **nová DPI-1 rev 1.2** (Martin chystá SD) podle
+  `docs/oziveni.md`. Stav pracoviště: firmware `docs/pracoviste.md`.
   Freerouting 2.4.1 a Java 25 na tomto PC v `E:\SAPI_GIT\Tools\`.
