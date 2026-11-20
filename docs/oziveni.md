@@ -91,4 +91,4 @@ Zapsané ve firmwaru (`docs/plan.md`, bod 15), desky se netýkají:
 
 | Karta | Datum | Výsledek | Podrobnosti |
 |---|---|---|---|
-| DPI-1S č. 1 (Pico `CF38E8E7DE03ECEA`) | 2026-11-20 | **vše PASS** (automaticky i ručně, napájení jen ze SAPI) | `smd/docs/oziveni.md` |
+| DPI-1S č. 1 (Pico `CF38E8E7DE03ECEA`) | 2026-11-20 | **vše PASS** (automaticky i ručně, napájení jen ze SAPI, Wi-Fi a web se `SECRET.INI`); neověřené jen výstupy MAP1/MAP2 (U11) | `smd/docs/oziveni.md` |

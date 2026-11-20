@@ -65,6 +65,7 @@ ve firmwaru).
 | BTN (SW2) | 4 stisky v U6 (`E3` ↔ `C3`); dlouhý stisk půjčil kartu SD do PC (`sd sapi` zpět, 0 chyb) |
 | Napájení jen ze SAPI | USB 22 s vytažené: Pico běželo dál, VSYS nejníž 4,67 V (+5 V přes D1) |
 | Zátěž emulace | Martin: `PIP B:=D:*.*[V]` (PMD32-SD → IDE-1) a programy z B: běží |
+| Wi-Fi | Martin doplnil `/DPI/SECRET.INI`: připojení, NTP, web `dpi.local` (192.168.1.226) v pořádku, signál −60 dBm |
 
 Poznámky:
 - Jedna chyba čtení SD (FatFs 1) při prvním `DIR B:` po resetu; DPI kartu obnovila za 38 ms, ale IDE-1 čtení
@@ -75,5 +76,4 @@ Poznámky:
 ## Další kroky
 
 1. Výstupy MAP1/MAP2 (U11) s kartou RAM-1V venku a její emulací (docs/oziveni.md, „Co skript neověří“).
-2. Wi-Fi spojení po doplnění `/DPI/SECRET.INI`.
-3. Vadné kusy 2–5: postup výše, pak `board_test.py`.
+2. Vadné kusy 2–5: postup výše, pak `board_test.py`.
