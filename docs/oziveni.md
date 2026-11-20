@@ -28,7 +28,8 @@ po signálech.
 4. **Skript, etapa desk:** `python tools/hwtest/board_test.py --con COMx --line COMy desk`. Ověří kontrolu desky
    (`400F00`: pull-upy a pull-downy GP8–11 a GP18–22), VSYS, že U6 budí PB a že /RES je bez SAPI v 0 (R7).
 5. **Ručně:** RESET (SW1) restartuje Pico, BOOT (SW3) s RESET dá disk `RP2350`, LED D4 (PWR) svítí, BTN (SW2)
-   etapou `btn`. LED D3 svítí jen s +5 V: zdroj 5 V do děr FRB 15–18 a 19/20 (DPI-1S před zapájením FRB),
+   etapou `btn`. Pohodlněji `python tools/hwtest/u6_watch.py COMx 180`: vypisuje každou změnu bitu v U6 a restart
+   Pico. Během něj sundat a nasadit JP1, pak JP2 (DPI-1; CFG1/CFG2 0 → 1 → 0), 3× krátce BTN, 1× RESET. LED D3 svítí jen s +5 V: zdroj 5 V do děr FRB 15–18 a 19/20 (DPI-1S před zapájením FRB),
    odběr ~60 mA, D3 pomalu bliká (bez Wi-Fi).
 6. **Karta SD:** v konzoli `sd stress 20` (0 chyb) a `sd pc` (karta jako disk v PC), `sd sapi` zpět.
 7. DPI-1S: FRB zapájet až potom.

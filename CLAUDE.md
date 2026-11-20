@@ -32,6 +32,10 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - Freerouting je deterministický. Když zůstane nespojená síť nebo zkrat, posunout nepatrně některou součástku
   v `tools/gen_pcb.py` (např. RN2) a spustit znovu.
 - Náhledy PDF/PNG: `kicad-cli … export pdf` a `kicad-cli pcb render`.
+- Hardwarový test nové karty (`docs/oziveni.md`): Python 3 + `pyserial`, klon SAPI_DPI-firmware
+  (`tools/hwtest/board_test.py`, `u6_watch.py`), pasmo 0.5.3 (`E:\SAPI_GIT\Tools\pasmo-0.5.3`) pro `tests/z80/*.asm`,
+  picotool z `~/.pico-sdk` pro nahrání firmwaru, z88dk-nightly pro `DPI.COM`. COM porty karty se na každém PC
+  liší: první port karty = konzole DPI, druhý = linka DSM-1V A (`--con`, `--line`).
 
 ## Stav a další kroky
 
@@ -142,3 +146,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   slot microSD na rev 1.2 vysune kartu při zasouvání do rámu. Ve firmwaru zapsané nálezy z testů: `docs/plan.md`
   body 15 a 16 (16: DPI občas hlásí „SAPI vypnuté“ a pak resetuje SAPI, nejspíš latch U9 s hodnotou U6, HOLD).
   Stav pracoviště: firmware `docs/pracoviste.md`.
+- **Na co navázat (2026-11-20, Martin: obě karty otestované a fungují, pokračovat na jiném PC):**
+  1. firmware `docs/plan.md` bod 16 (DPI občas vidí SAPI jako vypnuté a resetuje ho; Saleae, místa zápisu latche),
+  2. bod 15 (trace, `bus int0` IM 1, `bus cycles all`, IDE-1 po chybě SD) a bod 17 („později“: verze `DPI.COM`,
+     Wi-Fi/IP v `DPI INFO`),
+  3. výstupy MAP1/MAP2 (U11) s kartou RAM-1V venku, vadné kusy DPI-1S 2–5 (`smd/docs/oziveni.md`).
