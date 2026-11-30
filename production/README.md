@@ -1,7 +1,7 @@
 # Výrobní data DPI-1 (JLCPCB)
 
 **Rev 1.2 (2026-11-04).** `DPI-1_rev1.2_JLCPCB_gerber.zip` nahrát na https://cart.jlcpcb.com/quote (obsah zipu je
-i ve složce `gerber/`). BOM pro Mouser (`DPI-1_BOM_Mouser.csv`) je pro rev 1.2, `.xlsx` je objednávka rev 1.0.
+i ve složce `gerber/`). BOM pro Mouser (`DPI-1_BOM_Mouser.xlsx` a `.csv`) je pro rev 1.2.
 Rev 1.0 (2026-10-01, dvouvrstvá, vyrobená a ověřená) je v historii gitu.
 
 ## Parametry objednávky
@@ -30,10 +30,12 @@ C114218, takže jde nechat osadit i u JLCPCB (jediný SMD díl).
 
 ## BOM pro Mouser
 
-`DPI-1_BOM_Mouser.csv` se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/), `DPI-1_BOM_Mouser.xlsx` je
-Martinova verze z objednávky (2026-10-17). Obsahuje i díly, které
-nejsou ve schématu: patice DIP, dutinkové lišty pod Pico a propojky. Generuje se skriptem
-`python tools/gen_bom.py` z polí Manufacturer, MPN a Mouser ve schématu.
+`DPI-1_BOM_Mouser.xlsx` (nebo `.csv`) se nahrává do Mouser BOM Tool (https://www.mouser.com/bom/). Obsahuje i díly,
+které nejsou ve schématu: patice DIP, dutinkové lišty pod Pico a propojky. Oba soubory i tabulku v README generuje
+skript `python tools/gen_bom.py` z polí Manufacturer, MPN a Mouser ve schématu (XLSX bez dalších knihoven,
+`tools/xlsx.py`). Do 2026-11-30 bylo XLSX ruční z objednávky rev 1.0.
+
+- Všechna čísla ověřená na cz.mouser.com 2026-11-30 (sklad a ceny v README, oddíl Součástky).
 
 - Objednací čísla byla ověřena vyhledáváním 2026-10. Některá (CD74HCT273E, SC1634, odporové sítě Bourns, Yageo
   4k7/680R) jen podle shodné řady, potvrdí je košík Mouseru.

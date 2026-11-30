@@ -10,7 +10,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
 - Rešerše (pinout sběrnice FRB, formát karty, mapa I/O a paměti, DTR-1, MZPico): `docs/podklady.md`.
 - KiCad 10 projekt: `DPI-1.kicad_pro/.kicad_sch/.kicad_pcb`, projektová knihovna `lib/` (symbol SAPI_Bus_62,
   footprint FRB_TY5176211_SAPI).
-- Výrobní data: `production/` (gerber zip pro JLCPCB, `DPI-1_BOM_Mouser.csv`, README s parametry objednávky).
+- Výrobní data: `production/` (gerber zip pro JLCPCB, `DPI-1_BOM_Mouser.csv` a `.xlsx`, README s parametry objednávky).
+  BOM: `python tools/gen_bom.py` zapíše CSV, XLSX (`tools/xlsx.py`, bez knihoven) a tabulku v `README.md` mezi značkami BOM.
 - Generační skripty: `tools/` (popis v `tools/README.md`).
 - Sousední projekty v `..\` (ARB-1C_8slot, JPR-1V, ZRD-1V, SAPI_DTR-1, MZPico-800-*), pokud jsou na daném PC naklonované.
 
@@ -151,3 +152,7 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   2. bod 15 (trace, `bus int0` IM 1, `bus cycles all`, IDE-1 po chybě SD) a bod 17 („později“: verze `DPI.COM`,
      Wi-Fi/IP v `DPI INFO`),
   3. výstupy MAP1/MAP2 (U11) s kartou RAM-1V venku, vadné kusy DPI-1S 2–5 (`smd/docs/oziveni.md`).
+- **2026-11-30:** README s tabulkou součástek (DPI-1 z `gen_bom.py`, DPI-1S z BOM pro JLCPCB) a XLSX pro Mouser BOM Tool
+  ze skriptu (staré ruční XLSX bylo rev 1.0). Díly ověřené na cz.mouser.com, asi 1 330 Kč za kartu; skladem nebyly U12
+  MCP100-450DI/TO (dodávka 2027-04-26, náhrada MCP100-460DI/TO), D3 WP710A10GD (2026-12-07) a RN2 jen 1 ks. Martin:
+  BOM nechat beze změny, jen poznámka v README.
