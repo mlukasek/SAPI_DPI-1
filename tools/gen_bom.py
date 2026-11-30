@@ -71,16 +71,16 @@ def write_outputs(lines):
     os.makedirs(os.path.dirname(base), exist_ok=True)
     with open(base + '.csv', 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f)
-        w.writerow(['Mouser Part Number', 'Manufacturer', 'Manufacturer Part Number', 'Quantity',
+        w.writerow(['Mouser Part Number', 'Manufacturer Name', 'Manufacturer Part Number', 'Quantity 1',
                     'Description', 'References'])
         for line in lines:
             w.writerow(line)
     print('wrote', base + '.csv')
     write_xlsx(base + '.xlsx', BOARD + '_BOM_Mouser',
-               ['Quantity', 'References', 'Mouser Part Number', 'Manufacturer', 'Manufacturer Part Number',
-                'Description'],
+               ['Quantity 1', 'References', 'Mouser Part Number', 'Manufacturer Name', 'Manufacturer Part Number',
+                'Description'],      # header names of the Mouser BOM template: the BOM Tool maps them itself
                [(q, refs, m, mfr, mpn, d) for m, mfr, mpn, q, d, refs in lines],
-               [9, 26, 22, 18, 26, 75])
+               [11, 26, 22, 20, 26, 75])
     print('wrote', base + '.xlsx')
     readme = os.path.join(ROOT, 'README.md')
     text = open(readme, encoding='utf-8').read()
