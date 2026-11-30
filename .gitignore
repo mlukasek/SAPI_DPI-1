@@ -15,3 +15,5 @@ __pycache__/
 Transcode Report.txt
 # lokální historie KiCadu 10
 .history/
+# pracovní snímky obrazovky (náhled osazení JLCPCB)
+smd/work/
