@@ -156,3 +156,8 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   ze skriptu (staré ruční XLSX bylo rev 1.0). Díly ověřené na cz.mouser.com, asi 1 330 Kč za kartu; skladem nebyly U12
   MCP100-450DI/TO (dodávka 2027-04-26, náhrada MCP100-460DI/TO), D3 WP710A10GD (2026-12-07) a RN2 jen 1 ks. Martin:
   BOM nechat beze změny, jen poznámka v README.
+- **2026-12-03:** v rámu DPI-1 rev 1.2 (Debug Probe na ní), od odpoledne **`http://dpi1.local/`** (`[web] name=dpi1`,
+  192.168.1.173), MCP `dpi1` v Claude Code míří sem; PMD32-SD na DPP-1 kanál 2 podle BIOSu ECMONu v rámu. Firmware po
+  0.5.3 (nevydáno): `bench check` ověří fyzickou ZRD-1V (256 čtení 60h v bráně při startu), popisky tlačítek na webu,
+  FTP podle Unicardu (MLSD, MFMT, obraz v použití čitelný, 1 MB/s), MCP `write_file`, `ini_set`, `move`, `mkdir`,
+  `copy`. Podrobně firmware `CLAUDE.md`, `docs/pracoviste.md`, `docs/mereni.md`.
