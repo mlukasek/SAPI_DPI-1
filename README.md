@@ -24,7 +24,7 @@ do patic.
 | | |
 |---|---|
 | Hardware | **rev 1.2** (2026-11-04): čtyřvrstvá deska (vnitřní vrstvy zem a napájení), slot microSD push-push, 330 Ω v sérii s /RTL, pull-down na /RES a místo pro kondenzátor na /INT1. **Vyrobená, první kus od 2026-11-20 v SAPI-1, hardwarový test vše PASS** ([docs/oziveni.md](docs/oziveni.md)). Signálové cesty jsou stejné jako u **rev 1.0**, která je vyrobená a od 2026-10-17 běží v SAPI-1 ([docs/navrh.md](docs/navrh.md), oddíl Rev 1.2). |
-| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), společný s DPI-1L, verze **0.6.0** (2026-12-05, [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.6.0) s `.uf2`, tabulkou oddílů, vzorovou SD kartou a programy pro CP/M): mimo jiné aktualizace firmwaru po síti z webu, FTP, víc sítí Wi-Fi a `wifi add` z konzole. Rev 1.2 nepotřebuje jiný firmware než rev 1.0. |
+| Firmware | [SAPI_DPI-firmware](https://github.com/mlukasek/SAPI_DPI-firmware), společný s DPI-1L, verze **0.6.1** (2026-12-05, [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.6.1) s `.uf2`, tabulkou oddílů, vzorovou SD kartou a `DPI.COM` pro CP/M; 0.6.1 opravuje nahrávání přes web), od 0.6.0 mimo jiné aktualizace firmwaru po síti z webu, FTP, víc sítí Wi-Fi a `wifi add` z konzole. Rev 1.2 nepotřebuje jiný firmware než rev 1.0. |
 | Výrobní data | [production/](production/README.md): gerbery pro JLCPCB, BOM pro Mouser (XLSX a CSV) |
 | DPI-1S | SMD varianta pro osazení v JLCPCB, [smd/](smd/README.md): rev 1.2 (2026-11-05), 5 kusů z JLCPCB (2026-11-18), **deska č. 1 v SAPI-1 hardwarový test vše PASS** (2026-11-20) |
 
@@ -123,11 +123,11 @@ Mouser posílá zdarma většinu objednávek nad 1 800 Kč.
    sehnat jinde.
 3. **Osazení** ručně: microSD jako první, obvody do patic, Pico zatím mimo patici. Bez Pico zkontrolovat zkraty +5 V
    a +3,3 V proti GND.
-4. **Firmware:** z [vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/tag/v0.6.0) napřed tabulku oddílů, pak firmware. Podržet BOOTSEL na Pico, připojit USB
+4. **Firmware:** z [posledního vydání](https://github.com/mlukasek/SAPI_DPI-firmware/releases/latest) napřed tabulku oddílů, pak firmware. Podržet BOOTSEL na Pico, připojit USB
    (SAPI vypnuté) a na disk `RP2350` přetáhnout `SAPI_DPI_partitions.uf2`; disk zůstane připojený, na něj pak
-   přetáhnout `SAPI_DPI-1_v0.6.0.uf2` (platí i pro DPI-1S). Další verze firmwaru se nahrávají po síti z webu DPI
+   přetáhnout `SAPI_DPI-1_v….uf2` (platí i pro DPI-1S). Další verze firmwaru se nahrávají po síti z webu DPI
    (Update firmware).
-5. **SD karta:** obsah `DPI_SD_DEMO-0.6.0.zip` z téhož vydání zkopírovat do kořene microSD (FAT32 nebo exFAT).
+5. **SD karta:** obsah `DPI_SD_DEMO-….zip` z téhož vydání zkopírovat do kořene microSD (FAT32 nebo exFAT).
    Wi-Fi: v konzoli na USB `wifi add`, návod je v `README.TXT` na kartě.
 6. Do vypnutého SAPI zasunout a zapnout. Konzole na USB (`status`, `help`), web `http://dpi.local/`.
 

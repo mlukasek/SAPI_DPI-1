@@ -165,3 +165,5 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   **veřejná** (historie repa firmwaru přepsaná: na jiném počítači ho znovu naklonovat, ne `git pull`). Večer DPI-1
   zpět v rámu a celá na 0.6.0: firmware z vydání po síti, SD karta na vzorovou kartu 0.6.0, na fyzické ZRMD-1 (A:)
   `DPI.COM` 0.6.0 a nové programy. Podrobně firmware `docs/mereni.md`.
+- **2026-12-05 pozdě večer:** firmware **0.6.1 vydaný** (oprava nahrávání přes web), DPI-1 v rámu s ním běží; README
+  odkazuje na poslední vydání.
