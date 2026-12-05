@@ -161,3 +161,7 @@ na vnitřní sběrnici. Autor: Martin Lukášek (mlukasek, 8bity.cz). Komunikace
   0.5.3 (nevydáno): `bench check` ověří fyzickou ZRD-1V (256 čtení 60h v bráně při startu), popisky tlačítek na webu,
   FTP podle Unicardu (MLSD, MFMT, obraz v použití čitelný, 1 MB/s), MCP `write_file`, `ini_set`, `move`, `mkdir`,
   `copy`. Podrobně firmware `CLAUDE.md`, `docs/pracoviste.md`, `docs/mereni.md`.
+- **2026-12-05:** firmware **0.6.0 vydaný** (první veřejné vydání), repa SAPI_DPI-1, SAPI_DPI-1L a SAPI_DPI-firmware
+  **veřejná** (historie repa firmwaru přepsaná: na jiném počítači ho znovu naklonovat, ne `git pull`). Večer DPI-1
+  zpět v rámu a celá na 0.6.0: firmware z vydání po síti, SD karta na vzorovou kartu 0.6.0, na fyzické ZRMD-1 (A:)
+  `DPI.COM` 0.6.0 a nové programy. Podrobně firmware `docs/mereni.md`.
