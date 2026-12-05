@@ -17,7 +17,7 @@ Postup pro vadné kusy (zatím neprověřené):
 ## Deska č. 1 (Pico `CF38E8E7DE03ECEA`)
 
 Pico 2 W s RP2350 **A2**, při dodání prázdná flash. Nahraný firmware pro DPI-1 z `main` SAPI_DPI-firmware
-(`193d2d7`, 0.5.3 a další úpravy, s opravou hlídání dlouhého /RES, který na stole drží R7):
+(`94783a6`, 0.5.3 a další úpravy, s opravou hlídání dlouhého /RES, který na stole drží R7):
 `picotool load -x build-dpi1/dpi.elf -f`. USB: **COM25 konzole**, COM24 linka DSM-1. Karta SD „DPI1S1“ (14 GB,
 FAT32) se vzorovým obsahem 0.5.3, bez `/DPI/SECRET.INI` (Wi-Fi zatím nenastavená).
 
